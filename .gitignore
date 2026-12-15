@@ -1,0 +1,26 @@
+# Model / dataset caches
+.cache/
+hf_cache/
+huggingface/
+**/models--*/
+**/datasets--*/
+nltk_data/
+*.safetensors
+*.bin
+
+# Run outputs (large tensors stay local; CSV/JSON results in results/ can be committed)
+LTO_out/
+*.temp.pt
+results/*.pt
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+executed_*.ipynb
+
+# Secrets
+.env
+*.token
+.huggingface_token

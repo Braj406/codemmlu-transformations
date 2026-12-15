@@ -1,0 +1,18 @@
+# Install PyTorch FIRST with the CUDA 12.1 wheel (works with the CUDA 12.2 driver and still ships Pascal / sm_61 kernels):
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+# Then:  pip install -r requirements.txt
+transformers>=4.51.0,<5     # 4.51+ is needed for Qwen3
+accelerate
+datasets
+nltk
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+tqdm
+huggingface_hub
+jupyter
+ipykernel
+nbconvert
+# Not needed on the P6000: no flash-attn (Pascal is unsupported) and no bitsandbytes (LOAD_IN_4BIT = False).

@@ -1,0 +1,19 @@
+{
+  "reward_primary": "r_lrm",
+  "beta_primary": 0.01,
+  "betas": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "lrm_cfg": {
+    "heads": 32,
+    "ff": 8192,
+    "lr": 5e-06,
+    "epochs": 10,
+    "bs": 32
+  },
+  "folds": 5,
+  "split": "StratifiedGroupKFold by question, stratified by subset",
+  "seconds": 576.4181323051453
+}

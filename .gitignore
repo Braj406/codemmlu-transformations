@@ -24,3 +24,7 @@ executed_*.ipynb
 .env
 *.token
 .huggingface_token
+
+# Nested run tensors (latents) and audit zips stay local
+results/**/*.pt
+results/bundles/

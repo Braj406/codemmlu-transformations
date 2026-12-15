@@ -1,0 +1,4 @@
+[NbConvertApp] Converting notebook run_v4_p6000_smoke.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 611310 bytes to executed_v4_smoke.ipynb
+EXIT=0

@@ -1,0 +1,2 @@
+subset,n,correct_rate,fragile_rate,auc_correct_L4,auc_fragile_L4,auc_correct_L8,auc_fragile_L8,auc_correct_L12,auc_fragile_L12,auc_correct_L16,auc_fragile_L16
+ALL,25,0.36,0.8,0.7083333333333334,0.73,0.6666666666666666,0.74,0.6111111111111112,0.61,0.6805555555555556,0.5900000000000001

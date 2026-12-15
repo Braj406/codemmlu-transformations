@@ -1,0 +1,28 @@
+{
+  "model": "meta-llama/Llama-3.2-1B-Instruct",
+  "dtype": "float32",
+  "subsets": [
+    "software_principles",
+    "dbms_sql",
+    "others",
+    "programming_syntax",
+    "api_frameworks",
+    "code_completion",
+    "fill_in_the_middle",
+    "code_repair",
+    "execution_prediction"
+  ],
+  "n_eval": 32,
+  "k_samples": 12,
+  "max_new_tokens": 384,
+  "temperature": 0.7,
+  "demo_pool": 64,
+  "seed": 0,
+  "codemmlu_commit": "2999a6a888734a9dc48cc84d8a77a8311e9ca245",
+  "gpu": "Quadro P6000",
+  "torch": "2.5.1+cu121",
+  "latent": "hidden states of layers 1..L, mean-pooled over output tokens (LTO App. E/G.2)",
+  "answer": "Kojima stage-2 trigger; P(L)=P(' L')+P(' (')P('L'|' (') over the item's labels",
+  "started": "2026-12-14 20:33:14",
+  "finished": "2026-12-14 22:00:46"
+}

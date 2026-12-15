@@ -1,0 +1,17 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+[software_principles] 32 q x 12 = 384 samples in 448s | CoT acc 0.359 | direct acc 0.469 | hit cap 0.17 | median len 251
+[dbms_sql] 32 q x 12 = 384 samples in 370s | CoT acc 0.479 | direct acc 0.500 | hit cap 0.05 | median len 178
+[others] 32 q x 12 = 384 samples in 399s | CoT acc 0.464 | direct acc 0.344 | hit cap 0.04 | median len 183
+[programming_syntax] 32 q x 12 = 384 samples in 405s | CoT acc 0.375 | direct acc 0.250 | hit cap 0.07 | median len 212
+[api_frameworks] 32 q x 12 = 384 samples in 263s | CoT acc 0.581 | direct acc 0.719 | hit cap 0.01 | median len 146
+[code_completion] 32 q x 12 = 384 samples in 892s | CoT acc 0.247 | direct acc 0.344 | hit cap 0.39 | median len 352
+[fill_in_the_middle] 32 q x 12 = 384 samples in 853s | CoT acc 0.365 | direct acc 0.500 | hit cap 0.45 | median len 370
+[code_repair] 32 q x 12 = 384 samples in 684s | CoT acc 0.307 | direct acc 0.531 | hit cap 0.49 | median len 382
+[execution_prediction] 32 q x 12 = 384 samples in 938s | CoT acc 0.286 | direct acc 0.281 | hit cap 0.50 | median len 380
+output -> /home/diversity_project/codemmlu/results/lto/llama32_1b__n32_k12
+EXIT=0

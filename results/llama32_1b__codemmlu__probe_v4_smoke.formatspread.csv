@@ -1,0 +1,6 @@
+subset,fmt0,fmt1,fmt2,original,spread
+code_completion,0.2,0.2,0.2,0.4,0.2
+dbms_sql,0.0,0.2,0.0,0.2,0.2
+execution_prediction,0.0,0.2,0.2,0.0,0.2
+others,0.8,0.2,0.4,0.8,0.6000000000000001
+programming_syntax,0.2,0.0,0.2,0.4,0.4

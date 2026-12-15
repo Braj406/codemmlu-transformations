@@ -1,0 +1,156 @@
+{
+  "timing_runs": [
+    {
+      "seconds_per_question": {
+        "original": 2.915952081680298,
+        "ctrl_formatspread": 7.315873031616211,
+        "option_rotate": 7.00569827079773,
+        "re2": 2.8503018188476563,
+        "rar_2step": 7.915089197158814,
+        "rar_1step": 5.912935752868652,
+        "echo_zs": 3.483922529220581,
+        "gkp": 14.094784984588623,
+        "llm_stepback": 5.680988187789917,
+        "ablation_rephrase_only": 1.6753219223022462
+      },
+      "questions_timed": {
+        "original": 25,
+        "ctrl_formatspread": 25,
+        "option_rotate": 25,
+        "re2": 25,
+        "rar_2step": 25,
+        "rar_1step": 25,
+        "echo_zs": 25,
+        "gkp": 25,
+        "llm_stepback": 25,
+        "ablation_rephrase_only": 25
+      },
+      "gpu": "Quadro P6000",
+      "finished": "2026-12-14T20:06:51.756916"
+    }
+  ],
+  "model": "meta-llama/Llama-3.2-1B-Instruct",
+  "dataset": "Fsoft-AIC/CodeMMLU",
+  "codemmlu_commit": "2999a6a888734a9dc48cc84d8a77a8311e9ca245",
+  "subsets": [
+    "dbms_sql",
+    "others",
+    "programming_syntax",
+    "execution_prediction",
+    "code_completion"
+  ],
+  "n_per_subset": 5,
+  "dataset_info": {
+    "dbms_sql": {
+      "full_rows": 389,
+      "picked_rows": [
+        192,
+        281,
+        384,
+        62,
+        266
+      ]
+    },
+    "others": {
+      "full_rows": 1371,
+      "picked_rows": [
+        598,
+        143,
+        505,
+        653,
+        934
+      ]
+    },
+    "programming_syntax": {
+      "full_rows": 6216,
+      "picked_rows": [
+        3211,
+        1219,
+        3255,
+        2162,
+        1385
+      ]
+    },
+    "execution_prediction": {
+      "full_rows": 6006,
+      "picked_rows": [
+        3994,
+        2766,
+        2410,
+        2880,
+        5999
+      ]
+    },
+    "code_completion": {
+      "full_rows": 164,
+      "picked_rows": [
+        139,
+        36,
+        150,
+        159,
+        96
+      ]
+    }
+  },
+  "answer_style": "codemmlu_zeroshot",
+  "answer_extraction": "Kojima stage-2 trigger, argmax over ' X' letter tokens (pred); CodeMMLU parse_answer (pred_codemmlu); direct-answer probe after 'The answer is' (probs_first)",
+  "transforms": [
+    {
+      "type": "format_jitter",
+      "k": 3
+    },
+    {
+      "type": "option_rotate",
+      "k": "all"
+    },
+    {
+      "type": "re2"
+    },
+    {
+      "type": "rar_2step",
+      "rephrase_tokens": 384
+    },
+    {
+      "type": "rar_1step",
+      "max_new_tokens": 384
+    },
+    {
+      "type": "echo_zs",
+      "k": 4,
+      "max_new_tokens": 300
+    },
+    {
+      "type": "llm_knowledge",
+      "M": 20,
+      "full_k": 3,
+      "top_p": 0.5,
+      "temperature": 1.0,
+      "max_tokens": 60
+    },
+    {
+      "type": "llm_stepback",
+      "attempts": 2
+    },
+    {
+      "type": "llm_paraphrase",
+      "k": 1,
+      "attempts": 3
+    }
+  ],
+  "variant_keys": [
+    "ctrl_formatspread",
+    "option_rotate",
+    "re2",
+    "rar_2step",
+    "rar_1step",
+    "echo_zs",
+    "gkp",
+    "llm_stepback",
+    "ablation_rephrase_only"
+  ],
+  "seed": 0,
+  "inference": "greedy / temperature=0 (deterministic)",
+  "hidden_pooling": "mean",
+  "max_new_tokens": 128,
+  "created": "2026-12-14T19:42:12.436562"
+}

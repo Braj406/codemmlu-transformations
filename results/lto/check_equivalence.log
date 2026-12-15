@@ -1,0 +1,29 @@
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+[gen] prompt 232 tok: batched vs single greedy token agreement 1.00
+[gen] prompt 267 tok: batched vs single greedy token agreement 1.00
+[gen] prompt 224 tok: batched vs single greedy token agreement 1.00
+[gen] prompt 522 tok: batched vs single greedy token agreement 1.00
+[gen] prompt 623 tok: batched vs single greedy token agreement 1.00
+[score] max |dP| 2.64e-06  rel d(mass) 4.93e-07  pooled rel diff 4.66e-05  shape (16, 2048)
+[score] max |dP| 5.64e-06  rel d(mass) 5.41e-06  pooled rel diff 4.54e-05  shape (16, 2048)
+[score] max |dP| 5.05e-08  rel d(mass) 2.25e-06  pooled rel diff 9.68e-05  shape (16, 2048)
+[score] max |dP| 3.31e-06  rel d(mass) 3.24e-06  pooled rel diff 1.07e-04  shape (16, 2048)
+[score] max |dP| 4.99e-06  rel d(mass) 4.41e-06  pooled rel diff 3.37e-04  shape (16, 2048)
+[prompt] one-shot CoT prompt OK; tail:
+
+FROM R, S
+
+Is guaranteed to be same as R, if
+(A) R has no duplicates and S is non-empty
+(B) R and S have no duplicates
+(C) S has no duplicates and R is non-empty
+(D) R and S have the same number of tuples
+
+Answer: Let's think step by step.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+FAILURES: none

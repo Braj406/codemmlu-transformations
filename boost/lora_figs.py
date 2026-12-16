@@ -106,81 +106,91 @@ def main():
     json.dump(data, open(os.path.join(OUT, "summary.json"), "w"), indent=1)
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.edgecolor": TXT2, "axes.labelcolor": TXT, "xtick.color": TXT2, "ytick.color": TXT2})
+                         "axes.edgecolor": TXT2, "axes.labelcolor": TXT, "xtick.color": TXT2, "ytick.color": TXT2,
+                         "axes.titlesize": 11.5, "axes.titleweight": "bold", "axes.titlelocation": "left"})
+    from matplotlib.patches import Patch
+    short = [n.replace("Qwen2.5-Coder ", "") for _, n in MODELS]
+    x = np.arange(len(MODELS))
+    grid = dict(color="#e6e6e6", lw=0.8)
 
-    # ---- fig 1: accuracy per model: zero-shot, B12, LoRA main
-    fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    x = np.arange(len(MODELS)); wdt = 0.26
-    series = [("Zero-shot (B0)", C_B0, [data[m]["B0"] for m, _ in MODELS]),
-              ("B12: zero-shot + format-shortcut features", C_B12, [data[m]["B12"] for m, _ in MODELS]),
-              ("LoRA (M5)", C_RUN[0], [data[m]["runs"]["lora_s0"]["acc"] for m, _ in MODELS])]
+    # ---- fig 1: accuracy per model
+    fig, ax = plt.subplots(figsize=(7, 4.6))
+    wdt = 0.26
+    series = [("Zero-shot", C_B0, [data[m]["B0"] for m, _ in MODELS]),
+              ("B12 (shortcut baseline)", C_B12, [data[m]["B12"] for m, _ in MODELS]),
+              ("LoRA", C_RUN[0], [data[m]["runs"]["lora_s0"]["acc"] for m, _ in MODELS])]
     for i, (lab, col, v) in enumerate(series):
-        bars = ax.bar(x + (i - 1) * wdt, v, wdt - 0.03, color=col, label=lab)
+        bars = ax.bar(x + (i - 1) * wdt, v, wdt - 0.04, color=col, label=lab)
         for b_, val in zip(bars, v):
             ax.text(b_.get_x() + b_.get_width() / 2, val + 0.8, f"{val:.1f}", ha="center", fontsize=8.5, color=TXT)
-    ax.set_xticks(x, [n for _, n in MODELS]); ax.set_ylabel("Accuracy on lora_dev (%)"); ax.set_ylim(0, 80)
-    ax.grid(axis="y", color="#e6e6e6", lw=0.8); ax.set_axisbelow(True)
-    ax.legend(frameon=False, loc="upper left", fontsize=8.5)
-    ax.set_title("LoRA readout fine-tuning vs baselines (held-out TRAIN fold, n=953; TEST still sealed)",
-                 fontsize=10, color=TXT, loc="left")
+    ax.set_xticks(x, short); ax.set_xlabel("Qwen2.5-Coder model size")
+    ax.set_ylabel("Accuracy (%)"); ax.set_ylim(0, 80)
+    ax.grid(axis="y", **grid); ax.set_axisbelow(True)
+    ax.set_title("Accuracy on held-out questions (n=953)")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, fontsize=9)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig1_accuracy.png"), dpi=200); plt.close(fig)
 
-    # ---- fig 2: gain vs B12 with 95% CI, all items and knowledge subsets, per variant
-    fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
-    for ax, sl, title in ((axs[0], "all", "All 9 subsets"), (axs[1], "know", "5 knowledge subsets (format-artifact-light)")):
-        for j, (tag, lab) in enumerate(RUNS):
-            xs = x + (j - 1) * 0.22
+    # ---- fig 2: gain vs B12 with 95% CI
+    RLAB = ["LoRA (main)", "No shuffling", "Plain objective"]
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4.8), sharey=True)
+    for ax, sl, title in ((axs[0], "all", "Gain over B12: all subsets"), (axs[1], "know", "Knowledge subsets only")):
+        ax.axhspan(4, 8, color="#257de0", alpha=0.07, lw=0)
+        for j, (tag, _) in enumerate(RUNS):
+            xs = x + (j - 1) * 0.24
             d = [data[m]["runs"][tag][f"d_B12_{sl}"] for m, _ in MODELS]
             lo = [data[m]["runs"][tag][f"lo_B12_{sl}"] for m, _ in MODELS]
             hi = [data[m]["runs"][tag][f"hi_B12_{sl}"] for m, _ in MODELS]
-            ax.errorbar(xs, d, yerr=[np.subtract(d, lo), np.subtract(hi, d)], fmt="o", ms=8, color=C_RUN[j],
-                        mec="white", mew=1.5, elinewidth=2, capsize=0, label=lab)
+            ax.errorbar(xs, d, yerr=[np.subtract(d, lo), np.subtract(hi, d)], fmt="o", ms=7, color=C_RUN[j],
+                        mec="white", mew=1.2, elinewidth=2, capsize=0, label=RLAB[j])
         ax.axhline(0, color=TXT2, lw=1)
-        ax.axhspan(4, 8, color="#257de0", alpha=0.06, lw=0)
-        ax.text(0.5, 7.8, "NLP-venue\nrange (4-8)", fontsize=7.5, color=TXT2, ha="center", va="top")
-        ax.set_xticks(x, [n.replace("Qwen2.5-Coder ", "") for _, n in MODELS]); ax.set_title(title, fontsize=10, loc="left", color=TXT)
-        ax.grid(axis="y", color="#e6e6e6", lw=0.8); ax.set_axisbelow(True)
-    axs[0].set_ylabel("Gain over B12 (accuracy points, 95% CI)")
+        ax.set_xticks(x, short); ax.set_xlim(-0.5, 2.5); ax.set_title(title)
+        ax.grid(axis="y", **grid); ax.set_axisbelow(True)
+    axs[0].set_ylabel("Gain over B12 (points, 95% CI)")
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=8.5, loc="lower center", ncol=3)
-    fig.suptitle("Gain over the honest baseline B12 on lora_dev (paired cluster bootstrap)", fontsize=10.5, x=0.01, ha="left", color=TXT)
-    fig.tight_layout(rect=(0, 0.07, 1, 0.95)); fig.savefig(os.path.join(OUT, "fig2_gain_vs_b12.png"), dpi=200); plt.close(fig)
+    h.append(Patch(color="#257de0", alpha=0.15)); l.append("NLP-venue target (4-8)")
+    fig.legend(h, l, frameon=False, fontsize=9, loc="lower center", ncol=4)
+    fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(os.path.join(OUT, "fig2_gain_vs_b12.png"), dpi=200); plt.close(fig)
 
-    # ---- fig 3: 0.5B robustness: seeds + held-out execution_prediction
+    # ---- fig 3: 0.5B repeat runs
     d5 = data["qwen05"]
-    tags = [("lora_s0", "seed 0 (main)"), ("lora_s1", "seed 1"), ("lora_s2", "seed 2"),
-            ("lora_noexec_s0", "no exec-prediction\nin training")]
+    tags = [("lora_s0", "Seed 0\n(main)"), ("lora_s1", "Seed 1"), ("lora_s2", "Seed 2"),
+            ("lora_noexec_s0", "No exec.\nprediction")]
     tags = [t for t in tags if t[0] in d5["runs"]]
-    fig, ax = plt.subplots(figsize=(7, 3.6))
+    fig, ax = plt.subplots(figsize=(6.5, 4.2))
     for i, (tag, lab) in enumerate(tags):
         r = d5["runs"][tag]
         ax.errorbar(i, r["d_B12_all"], yerr=[[r["d_B12_all"] - r["lo_B12_all"]], [r["hi_B12_all"] - r["d_B12_all"]]],
-                    fmt="o", ms=8, color=C_RUN[0] if i < 3 else C_RUN[2], mec="white", mew=1.5, elinewidth=2)
-        ax.text(i + 0.08, r["d_B12_all"], f"{r['d_B12_all']:+.1f}", va="center", fontsize=8.5, color=TXT)
+                    fmt="o", ms=7, color=C_RUN[0] if i < 3 else C_RUN[2], mec="white", mew=1.2, elinewidth=2)
+        ax.text(i + 0.1, r["d_B12_all"], f"{r['d_B12_all']:+.1f}", va="center", fontsize=9, color=TXT)
     seeds = [d5["runs"][t]["d_B12_all"] for t in ("lora_s0", "lora_s1", "lora_s2") if t in d5["runs"]]
-    ax.axhline(np.mean(seeds), color=C_RUN[0], lw=1, ls="--")
-    ax.text(0.5, np.mean(seeds) + 0.25, f"seed mean {np.mean(seeds):+.1f}", fontsize=8, color=C_RUN[0], ha="center")
+    ax.axhline(np.mean(seeds), color=C_RUN[0], lw=1, ls="--", label=f"Seed average ({np.mean(seeds):+.1f})")
     ax.axhline(0, color=TXT2, lw=1)
-    ax.set_xticks(range(len(tags)), [l for _, l in tags]); ax.set_ylabel("Gain over B12 (points, 95% CI)")
-    ax.grid(axis="y", color="#e6e6e6", lw=0.8); ax.set_axisbelow(True)
-    ax.set_title("Qwen2.5-Coder 0.5B: seed spread and held-out-subset run (lora_dev)", fontsize=10, loc="left", color=TXT)
+    ax.set_xticks(range(len(tags)), [l for _, l in tags]); ax.set_xlim(-0.5, len(tags) - 0.4)
+    ax.set_ylabel("Gain over B12 (points, 95% CI)")
+    ax.grid(axis="y", **grid); ax.set_axisbelow(True)
+    ax.set_title("0.5B: repeat runs")
+    ax.legend(frameon=False, fontsize=9, loc="upper right")
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "fig3_qwen05_seeds.png"), dpi=200); plt.close(fig)
 
-    # ---- fig 4: per-subset gain of LoRA over B0 and over B12 (small multiples, one per model)
-    subs = sorted({r["subset"] for r in per_sub})
-    fig, axs = plt.subplots(1, 3, figsize=(12, 4.4), sharey=True)
-    for ax, (m, name) in zip(axs, MODELS):
+    # ---- fig 4: per-subset gain (one panel per model, shared axes)
+    NICE = {"api_frameworks": "API frameworks", "code_completion": "Code completion", "code_repair": "Code repair",
+            "dbms_sql": "DBMS / SQL", "execution_prediction": "Exec. prediction", "fill_in_the_middle": "Fill-in-middle",
+            "others": "Others", "programming_syntax": "Syntax", "software_principles": "SW principles"}
+    subs = sorted({r["subset"] for r in per_sub}, key=lambda s: NICE[s])[::-1]
+    fig, axs = plt.subplots(1, 3, figsize=(11, 5.2), sharey=True, sharex=True)
+    for ax, (m, _), nm in zip(axs, MODELS, short):
         ps = {r["subset"]: r for r in per_sub if r["model"] == m}
         y = np.arange(len(subs))
-        ax.barh(y + 0.2, [ps[s]["LoRA"] - ps[s]["B0"] for s in subs], 0.38, color=C_B0, label="LoRA - zero-shot")
-        ax.barh(y - 0.2, [ps[s]["LoRA"] - ps[s]["B12"] for s in subs], 0.38, color=C_RUN[0], label="LoRA - B12")
+        ax.barh(y + 0.2, [ps[s]["LoRA"] - ps[s]["B0"] for s in subs], 0.36, color=C_B0, label="vs zero-shot")
+        ax.barh(y - 0.2, [ps[s]["LoRA"] - ps[s]["B12"] for s in subs], 0.36, color=C_RUN[0], label="vs B12")
         ax.axvline(0, color=TXT2, lw=1)
-        ax.set_yticks(y, [f"{s} (n={ps[s]['n']})" for s in subs], fontsize=8); ax.set_title(name, fontsize=10, loc="left", color=TXT)
-        ax.grid(axis="x", color="#e6e6e6", lw=0.8); ax.set_axisbelow(True); ax.set_xlabel("Gain (points)")
+        ax.set_title(nm); ax.grid(axis="x", **grid); ax.set_axisbelow(True)
+    n0 = {r["subset"]: r["n"] for r in per_sub if r["model"] == MODELS[0][0]}
+    axs[0].set_yticks(np.arange(len(subs)), [f"{NICE[s]} ({n0[s]})" for s in subs], fontsize=9)
+    axs[1].set_xlabel("LoRA gain (points)")
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=8.5, loc="upper right", ncol=2)
-    fig.suptitle("Per-subset gain of LoRA on lora_dev (small subsets are noisy; x-scales differ)", fontsize=10.5, x=0.01, ha="left", color=TXT)
-    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(os.path.join(OUT, "fig4_per_subset.png"), dpi=200); plt.close(fig)
+    fig.legend(h, l, frameon=False, fontsize=9, loc="lower center", ncol=2)
+    fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.savefig(os.path.join(OUT, "fig4_per_subset.png"), dpi=200); plt.close(fig)
 
     # ---- markdown summary
     L = ["# M5 LoRA full run: dev results (lora_dev, n=953; TEST sealed)", "",

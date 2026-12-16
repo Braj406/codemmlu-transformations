@@ -1,0 +1,20 @@
+{
+ "method": "m1_probe_ans__abl_lensonly",
+ "cfg_raw": {
+  "blocks": [
+   "lens"
+  ],
+  "P": "p",
+  "S": [
+   1,
+   2,
+   3
+  ],
+  "lam": 0.1,
+  "head": "multinomial"
+ },
+ "cv_acc": 0.342463317029791,
+ "cv_ce": 1.3332669734954834,
+ "written": "2026-12-16 03:38:47",
+ "split_sha256": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4"
+}

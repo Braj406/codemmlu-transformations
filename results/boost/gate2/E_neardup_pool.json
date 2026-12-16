@@ -1,0 +1,153 @@
+{
+ "cos_max": 0.8,
+ "n_lora_train": 3798,
+ "n_dropped": 36,
+ "n_keep": 3762,
+ "n_E": 953,
+ "dropped": {
+  "api_frameworks/k00251": [
+   "api_frameworks/k00246",
+   0.8382
+  ],
+  "api_frameworks/k00252": [
+   "api_frameworks/k00246",
+   0.8416
+  ],
+  "api_frameworks/k00006": [
+   "api_frameworks/k00361",
+   0.8848
+  ],
+  "api_frameworks/k00033": [
+   "api_frameworks/k00361",
+   0.8848
+  ],
+  "api_frameworks/k00050": [
+   "api_frameworks/k00361",
+   0.8397
+  ],
+  "api_frameworks/k00438": [
+   "api_frameworks/k00464",
+   0.8719
+  ],
+  "api_frameworks/k00676": [
+   "api_frameworks/k00588",
+   0.9589
+  ],
+  "dbms_sql/k07851": [
+   "dbms_sql/k07845",
+   0.8876
+  ],
+  "dbms_sql/k07891": [
+   "dbms_sql/k07845",
+   0.8876
+  ],
+  "dbms_sql/k08005": [
+   "dbms_sql/k08007",
+   0.899
+  ],
+  "dbms_sql/k08023": [
+   "dbms_sql/k08007",
+   0.947
+  ],
+  "dbms_sql/k08042": [
+   "dbms_sql/k08007",
+   0.8065
+  ],
+  "dbms_sql/k07974": [
+   "dbms_sql/k08018",
+   0.8557
+  ],
+  "dbms_sql/k08105": [
+   "dbms_sql/k08018",
+   0.8641
+  ],
+  "dbms_sql/k07904": [
+   "dbms_sql/k08043",
+   0.8483
+  ],
+  "dbms_sql/k08049": [
+   "dbms_sql/k08043",
+   0.8779
+  ],
+  "dbms_sql/k08178": [
+   "dbms_sql/k08182",
+   0.8676
+  ],
+  "dbms_sql/k08180": [
+   "dbms_sql/k08182",
+   0.8676
+  ],
+  "dbms_sql/k08199": [
+   "dbms_sql/k08201",
+   0.8946
+  ],
+  "dbms_sql/k08198": [
+   "dbms_sql/k08209",
+   0.8134
+  ],
+  "execution_prediction/rt02386": [
+   "execution_prediction/rt02383",
+   0.9107
+  ],
+  "execution_prediction/rt04787": [
+   "execution_prediction/rt02574",
+   0.8172
+  ],
+  "execution_prediction/rt02870": [
+   "execution_prediction/rt02872",
+   0.8473
+  ],
+  "execution_prediction/rt05862": [
+   "execution_prediction/rt05865",
+   0.807
+  ],
+  "execution_prediction/rt05897": [
+   "execution_prediction/rt05896",
+   0.9058
+  ],
+  "execution_prediction/rt06478": [
+   "execution_prediction/rt06476",
+   0.9059
+  ],
+  "others/k10331": [
+   "others/k10332",
+   0.8231
+  ],
+  "others/k10385": [
+   "others/k10387",
+   0.8193
+  ],
+  "others/k10386": [
+   "others/k10387",
+   0.8413
+  ],
+  "others/k10579": [
+   "others/k10647",
+   0.9155
+  ],
+  "others/k10835": [
+   "others/k10647",
+   0.9155
+  ],
+  "others/k10935": [
+   "others/k10647",
+   0.9155
+  ],
+  "others/k10734": [
+   "others/k10899",
+   0.8432
+  ],
+  "programming_syntax/k01768": [
+   "programming_syntax/k01760",
+   0.8171
+  ],
+  "software_principles/k08274": [
+   "software_principles/k08273",
+   0.9138
+  ],
+  "software_principles/k08275": [
+   "software_principles/k08273",
+   0.8844
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+== 2026-12-15 01:55:43 model=qwen3 view=direct part=pilot N=200 budget=8192 hidden=True
+[shard 000] 200 items 200 seqs 31757 tok 35.1s 906 tok/s 5.71 q/s peak 13.29 GB budget 8192
+[pilot] {"a_tokens_mismatch": 0, "b_max_abs_dlogp_batched_vs_bs1": 8.046627044677734e-05, "b_max_rel_dh": 8.18062835605815e-05, "c_fp16_lens_vs_letter_prob_maxabs": 0.0001897298573731998, "c_lens_vs_letter_logp": 4.318426718441515e-07, "d_opt_ok_frac": 1.0, "d_opt_spill_frac": 0.3087855297157623, "e_qwen_tokenizers_equal": true, "f_hookL_vs_last": 0.0, "PASS": true}
+[train-part B0 acc] 0.730 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [106, 0.858, 0.902, 0.845], "code_completion": [25, 0.48, 0.883, 0.836], "code_repair": [12, 0.5, 0.902, 0.884], "dbms_sql": [57, 0.649, 0.909, 0.844]}
+[done] /home/diversity_project/codemmlu/results/boost/qwen3/pilot/direct_pilot.pt 41.5 MB | fwd 31757 tok in 35s = 906 tok/s, 5.71 q/s | wall 58s

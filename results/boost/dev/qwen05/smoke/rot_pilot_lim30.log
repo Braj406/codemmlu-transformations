@@ -1,0 +1,4 @@
+== 2026-12-15 01:59:56 model=qwen05 view=rot part=pilot_lim30 N=30 budget=16384 hidden=False
+[shard 000] 30 items 72 seqs 6761 tok 2.0s 3398 tok/s 15.08 q/s peak 2.50 GB budget 16384
+[warn] results/boost/dev/qwen05/smoke/direct_pilot.pt missing: rot row 0 left NaN (run the direct view first, then re-run to merge)
+[done] results/boost/dev/qwen05/smoke/rot_pilot_lim30.pt 0.0 MB | fwd 6761 tok in 2s = 3398 tok/s, 15.08 q/s | wall 10s

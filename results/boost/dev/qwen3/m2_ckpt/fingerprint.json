@@ -1,0 +1,10 @@
+{
+ "inputs": {
+  "direct_trainx_nps40.pt": "69228944:2026-12-15 01:59:06"
+ },
+ "folds_sha": "afff5dd4eeb79456",
+ "code_version": 2,
+ "epochs": 30,
+ "lr": 0.001,
+ "pca": 512
+}

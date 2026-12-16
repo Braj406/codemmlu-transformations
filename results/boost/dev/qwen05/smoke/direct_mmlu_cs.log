@@ -1,0 +1,3 @@
+== 2026-12-15 02:03:11 model=qwen05 view=direct part=mmlu_cs N=412 budget=16384 hidden=False
+[shard 000] 412 items 412 seqs 57075 tok 11.7s 4865 tok/s 35.12 q/s peak 3.23 GB budget 16384
+[done] results/boost/dev/qwen05/smoke/direct_mmlu_cs.pt 0.8 MB | fwd 57075 tok in 12s = 4865 tok/s, 35.12 q/s | wall 22s

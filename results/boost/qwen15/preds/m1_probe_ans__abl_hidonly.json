@@ -1,0 +1,23 @@
+{
+ "method": "m1_probe_ans__abl_hidonly",
+ "cfg_raw": {
+  "blocks": [
+   "hid"
+  ],
+  "P": "p",
+  "S": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "lam": 0.1,
+  "head": "multinomial"
+ },
+ "cv_acc": 0.5272565584704313,
+ "cv_ce": 1.0944123268127441,
+ "written": "2026-12-16 04:02:27",
+ "split_sha256": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4"
+}

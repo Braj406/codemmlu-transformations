@@ -1,0 +1,5 @@
+== 2026-12-15 16:54:21 model=qwen15 view=knn part=dev N=953 budget=16384 hidden=False
+[shard 000] 512 items 512 seqs 271052 tok 118.5s 2287 tok/s 4.32 q/s peak 7.21 GB budget 16384
+[shard 001] 441 items 441 seqs 113294 tok 49.3s 2299 tok/s 8.95 q/s peak 7.21 GB budget 16384
+[train-part B0 acc] 0.497 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [106, 0.811, 0.999, 0.999], "code_completion": [25, 0.36, 0.999, 0.999], "code_repair": [12, 0.083, 0.999, 0.999], "dbms_sql": [59, 0.729, 0.999, 0.999], "execution_prediction": [150, 0.393, 0.999, 0.999], "fill_in_the_middle": [150, 0.34, 0.999, 0.999], "others": [146, 0.527, 0.999, 0.998], "programming_syntax": [153, 0.444, 1.0, 0.999], "software_principles": [152, 0.526, 0.999, 0.998]}
+[done] results/boost/gate2/qwen15/base/knn_dev.pt 0.3 MB | fwd 384346 tok in 168s = 2291 tok/s, 5.68 q/s | wall 174s

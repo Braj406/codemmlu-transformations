@@ -1,0 +1,3 @@
+[qwen05] n=953 methods=['b0_zeroshot', 'cbstar', 'b11_textprior', 'b12_artifact_plus', 'm1_probe_ans', 'm2_probe_opt', 'm3_stack_norot', 'm4_knn_icl', 'b6_knnrand', 'm5_lora_aug'] (7s)
+[qwen15] n=953 methods=['b0_zeroshot', 'cbstar', 'b11_textprior', 'b12_artifact_plus', 'm1_probe_ans', 'm2_probe_opt', 'm3_stack_norot', 'm4_knn_icl', 'b6_knnrand', 'm5_lora_aug'] (11s)
+[done] results/boost/gate2/gate2.md (11s)

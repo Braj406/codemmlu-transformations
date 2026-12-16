@@ -1,0 +1,5 @@
+== 2026-12-15 16:57:20 model=qwen15 view=knnrand part=dev N=953 budget=16384 hidden=False
+[shard 000] 512 items 512 seqs 304823 tok 133.8s 2278 tok/s 3.83 q/s peak 7.21 GB budget 16384
+[shard 001] 441 items 441 seqs 120728 tok 51.9s 2324 tok/s 8.49 q/s peak 7.21 GB budget 16384
+[train-part B0 acc] 0.509 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [106, 0.802, 0.999, 0.998], "code_completion": [25, 0.32, 0.999, 0.999], "code_repair": [12, 0.167, 0.999, 0.999], "dbms_sql": [59, 0.831, 0.999, 0.998], "execution_prediction": [150, 0.413, 0.999, 0.999], "fill_in_the_middle": [150, 0.367, 0.999, 0.999], "others": [146, 0.514, 0.999, 0.998], "programming_syntax": [153, 0.425, 0.999, 0.999], "software_principles": [152, 0.553, 0.999, 0.998]}
+[done] results/boost/gate2/qwen15/base/knnrand_dev.pt 0.3 MB | fwd 425551 tok in 186s = 2291 tok/s, 5.13 q/s | wall 192s

@@ -1,0 +1,35 @@
+{
+ "best": "ckpt_100",
+ "dev": {
+  "ckpt_050": {
+   "acc": 0.27129337539432175
+  },
+  "ckpt_100": {
+   "acc": 0.2902208201892745
+  }
+ },
+ "meta": {
+  "event": "start",
+  "model": "qwen05",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "variant": "aug",
+  "seed": 0,
+  "tag": "lora_s0",
+  "exclude_subset": null,
+  "n_train": 512,
+  "n_dev": 317,
+  "trainable_params": 8798208,
+  "lr": 0.0001,
+  "chunk": 16,
+  "micro_budget": 4096,
+  "epochs": 1,
+  "device": "cpu",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.57.6",
+  "peft": "0.13.2",
+  "split_sha256": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4",
+  "lora_train_sha256": "f4755af652a016b22da005033a89d236ed90e7afb381c90412366c04e67c2b2c",
+  "t": "2026-12-15 02:46:43"
+ },
+ "note": "regenerated from train_log.jsonl after the set-serialisation bug truncated the original"
+}

@@ -1,0 +1,21 @@
+device=cpu dtype=torch.float16 gpu=cpu
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+[load] 19877 items in 11s
+[groups] {"n_groups": 16774, "size_hist": {"1": 14621, "2": 1602, "3": 327, "4": 145, "5": 37, "6": 27, "7": 5, "8": 6, "9": 1, "10": 1, "12": 1, "30": 1}, "largest": 30, "n_cross_subset": 43, "cross_subset_pairs": {"dbms_sql | software_principles": 4, "dbms_sql | others": 1, "dbms_sql | programming_syntax | software_principles": 1, "others | programming_syntax": 18, "others | software_principles": 4, "others | programming_syntax | software_principles": 1, "programming_syntax | software_principles": 14}, "cross_subset_sizes": {"3": 10, "2": 30, "12": 1, "4": 1, "8": 1}}
+              subset          n      train       test    train_x     rotsub    testsub lora_train   lora_dev     refers tok_trainx   tok_test
+      api_frameworks        701        669         32        669        200         32        535        134        114      63794       2867
+     code_completion        164        157          7        157        157          7        124         32          0      65830       2651
+         code_repair         76         72          4         72         72          4         57         15          0      23396        884
+            dbms_sql        389        370         19        370        198         19        294         75         31      49755       2688
+execution_prediction       6006       5685        321        553        200        321        416        106          0     225009     126428
+  fill_in_the_middle       2129       2040         89       2040        201         89        600        150          1     800288      35581
+              others       1370       1310         60       1307        196         60        587        149        161     175844       7230
+  programming_syntax       6216       5930        286        564        201        286        449        105        195      78224      40124
+ software_principles       2826       2670        156       2659        207        156        607        151        203     406934      24620
+               TOTAL      19877      18903        974       8391       1632        974       3669        917        705    1889074     243073
+[split] sha256(split_v1.json) = dc7c95a0d8fd63b6fc1d032e10bc3f2fd48470a8996d919de50278702c5bdace
+[leak] near_dup_free / test per subset: {"api_frameworks": [31, 32], "code_completion": [7, 7], "code_repair": [3, 4], "dbms_sql": [17, 19], "execution_prediction": [222, 321], "fill_in_the_middle": [87, 89], "others": [58, 60], "programming_syntax": [238, 286], "software_principles": [134, 156]}
+[done] 54s

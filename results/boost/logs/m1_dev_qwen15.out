@@ -1,0 +1,96 @@
+[dev qwen15] N=317 B0 acc=0.4416
+  pca fold=0 P=a 1.8s
+  pca fold=1 P=a 1.0s
+  pca fold=2 P=a 1.3s
+  pca fold=3 P=a 2.6s
+  pca fold=4 P=a 1.2s
+  pca fold=0 P=p 0.9s
+  pca fold=1 P=p 0.8s
+  pca fold=2 P=p 1.4s
+  pca fold=3 P=p 2.0s
+  pca fold=4 P=p 2.8s
+  logp+lens+hid|P=a|S=L0|lam=0.0001             acc=0.3407 ce=6.3199
+  logp+lens+hid|P=a|S=L0|lam=0.001              acc=0.3407 ce=3.8261
+  logp+lens+hid|P=a|S=L0|lam=0.01               acc=0.3533 ce=2.0693
+  logp+lens+hid|P=a|S=L0|lam=0.1                acc=0.4038 ce=1.3466
+  logp+lens+hid|P=a|S=L1|lam=0.0001             acc=0.4069 ce=5.7000
+  logp+lens+hid|P=a|S=L1|lam=0.001              acc=0.3943 ce=3.4283
+  logp+lens+hid|P=a|S=L1|lam=0.01               acc=0.4069 ce=1.8730
+  logp+lens+hid|P=a|S=L1|lam=0.1                acc=0.4637 ce=1.2716
+  logp+lens+hid|P=a|S=L2|lam=0.0001             acc=0.4227 ce=6.7206
+  logp+lens+hid|P=a|S=L2|lam=0.001              acc=0.4448 ce=3.7562
+  logp+lens+hid|P=a|S=L2|lam=0.01               acc=0.4574 ce=2.0442
+  logp+lens+hid|P=a|S=L2|lam=0.1                acc=0.4795 ce=1.2907
+  logp+lens+hid|P=a|S=L3|lam=0.0001             acc=0.4385 ce=5.7755
+  logp+lens+hid|P=a|S=L3|lam=0.001              acc=0.4637 ce=3.5143
+  logp+lens+hid|P=a|S=L3|lam=0.01               acc=0.4543 ce=1.9186
+  logp+lens+hid|P=a|S=L3|lam=0.1                acc=0.4795 ce=1.2571
+  logp+lens+hid|P=a|S=L4|lam=0.0001             acc=0.4132 ce=6.1770
+  logp+lens+hid|P=a|S=L4|lam=0.001              acc=0.4069 ce=3.7636
+  logp+lens+hid|P=a|S=L4|lam=0.01               acc=0.4196 ce=2.0325
+  logp+lens+hid|P=a|S=L4|lam=0.1                acc=0.4637 ce=1.3188
+  logp+lens+hid|P=a|S=L5|lam=0.0001             acc=0.4101 ce=5.0552
+  logp+lens+hid|P=a|S=L5|lam=0.001              acc=0.4038 ce=3.2788
+  logp+lens+hid|P=a|S=L5|lam=0.01               acc=0.4101 ce=1.8383
+  logp+lens+hid|P=a|S=L5|lam=0.1                acc=0.4763 ce=1.2640
+  logp+lens+hid|P=a|S=mid3|lam=0.0001           acc=0.4511 ce=6.0487
+  logp+lens+hid|P=a|S=mid3|lam=0.001            acc=0.4227 ce=3.6398
+  logp+lens+hid|P=a|S=mid3|lam=0.01             acc=0.4416 ce=2.1199
+  logp+lens+hid|P=a|S=mid3|lam=0.1              acc=0.4795 ce=1.3632
+  logp+lens+hid|P=a|S=all6|lam=0.0001           acc=0.4322 ce=5.3449
+  logp+lens+hid|P=a|S=all6|lam=0.001            acc=0.4101 ce=3.4307
+  logp+lens+hid|P=a|S=all6|lam=0.01             acc=0.4322 ce=2.1501
+  logp+lens+hid|P=a|S=all6|lam=0.1              acc=0.4606 ce=1.4405
+  logp+lens+hid|P=p|S=L0|lam=0.0001             acc=0.3912 ce=6.8358
+  logp+lens+hid|P=p|S=L0|lam=0.001              acc=0.3975 ce=4.1943
+  logp+lens+hid|P=p|S=L0|lam=0.01               acc=0.4006 ce=2.2266
+  logp+lens+hid|P=p|S=L0|lam=0.1                acc=0.4132 ce=1.3960
+  logp+lens+hid|P=p|S=L1|lam=0.0001             acc=0.3880 ce=6.6107
+  logp+lens+hid|P=p|S=L1|lam=0.001              acc=0.3880 ce=3.6704
+  logp+lens+hid|P=p|S=L1|lam=0.01               acc=0.4038 ce=2.0613
+  logp+lens+hid|P=p|S=L1|lam=0.1                acc=0.4227 ce=1.3273
+  logp+lens+hid|P=p|S=L2|lam=0.0001             acc=0.4069 ce=6.3302
+  logp+lens+hid|P=p|S=L2|lam=0.001              acc=0.4290 ce=3.2935
+  logp+lens+hid|P=p|S=L2|lam=0.01               acc=0.4322 ce=1.8549
+  logp+lens+hid|P=p|S=L2|lam=0.1                acc=0.4669 ce=1.2459
+  logp+lens+hid|P=p|S=L3|lam=0.0001             acc=0.4385 ce=6.1248
+  logp+lens+hid|P=p|S=L3|lam=0.001              acc=0.4448 ce=3.3911
+  logp+lens+hid|P=p|S=L3|lam=0.01               acc=0.4543 ce=1.8936
+  logp+lens+hid|P=p|S=L3|lam=0.1                acc=0.4637 ce=1.2707
+  logp+lens+hid|P=p|S=L4|lam=0.0001             acc=0.4101 ce=6.5652
+  logp+lens+hid|P=p|S=L4|lam=0.001              acc=0.4101 ce=3.5905
+  logp+lens+hid|P=p|S=L4|lam=0.01               acc=0.4259 ce=1.9714
+  logp+lens+hid|P=p|S=L4|lam=0.1                acc=0.4385 ce=1.2955
+  logp+lens+hid|P=p|S=L5|lam=0.0001             acc=0.4038 ce=5.5341
+  logp+lens+hid|P=p|S=L5|lam=0.001              acc=0.3975 ce=3.2949
+  logp+lens+hid|P=p|S=L5|lam=0.01               acc=0.4227 ce=1.8495
+  logp+lens+hid|P=p|S=L5|lam=0.1                acc=0.4574 ce=1.2863
+  logp+lens+hid|P=p|S=mid3|lam=0.0001           acc=0.4385 ce=5.1426
+  logp+lens+hid|P=p|S=mid3|lam=0.001            acc=0.4259 ce=3.3672
+  logp+lens+hid|P=p|S=mid3|lam=0.01             acc=0.4227 ce=2.0555
+  logp+lens+hid|P=p|S=mid3|lam=0.1              acc=0.4606 ce=1.3636
+  logp+lens+hid|P=p|S=all6|lam=0.0001           acc=0.4574 ce=4.6500
+  logp+lens+hid|P=p|S=all6|lam=0.001            acc=0.4353 ce=3.1709
+  logp+lens+hid|P=p|S=all6|lam=0.01             acc=0.4259 ce=2.1415
+  logp+lens+hid|P=p|S=all6|lam=0.1              acc=0.4290 ce=1.4723
+  grid of 64 cfgs x 5 folds: 67.2s
+  logp+lens+hid|P=a|S=L3|lam=1                  acc=0.4416 ce=1.1732 (73.7s)
+  lens|lam=0.0001                               acc=0.3912 ce=1.3511
+  lens|lam=0.001                                acc=0.3975 ce=1.3409
+  lens|lam=0.01                                 acc=0.4038 ce=1.2751
+  lens|lam=0.1                                  acc=0.4196 ce=1.2048
+  grid of 4 cfgs x 5 folds: 2.5s
+  lens|lam=1                                    acc=0.4416 ce=1.1917 (9.3s)
+  lens|lam=10                                   acc=0.4038 ce=1.2667 (2.5s)
+  logp|lam=0.0001                               acc=0.4353 ce=1.1685
+  logp|lam=0.001                                acc=0.4322 ce=1.1674
+  logp|lam=0.01                                 acc=0.4322 ce=1.1648
+  logp|lam=0.1                                  acc=0.4448 ce=1.1963
+  grid of 4 cfgs x 5 folds: 1.8s
+  logp|lam=1                                    acc=0.3849 ce=1.2932 (2.3s)
+[dev] flat best {'cfg': 'logp+lens+hid|P=a|S=L3|lam=0.1', 'acc': 0.4794952681388013, 'ce': 1.2570618391036987, 'edge': {'extended': [1.0], 'at_edge_final': False}}
+[dev nested] m1         acc=0.4543 delta=+0.0126 CI=[-0.040,+0.066] chosen=['logp+lens+hid|P=p|S=all6|lam=1', 'logp+lens+hid|P=p|S=mid3|lam=0.1', 'logp+lens+hid|P=a|S=L5|lam=0.1', 'logp+lens+hid|P=a|S=mid3|lam=1', 'logp+lens+hid|P=p|S=L2|lam=0.1']
+[dev nested] lens_only  acc=0.3912 delta=-0.0505 CI=[-0.103,+0.003] chosen=['lens|lam=1', 'lens|lam=0.1', 'lens|lam=0.001', 'lens|lam=0.01', 'lens|lam=0.1']
+[dev nested] hid_only   acc=0.3596 delta=-0.0820 CI=[-0.148,-0.016] chosen=['hid|P=a|S=L5|lam=0.0001', 'hid|P=p|S=L3|lam=1', 'hid|P=a|S=L4|lam=0.1', 'hid|P=p|S=L4|lam=0.01', 'hid|P=p|S=L4|lam=1']
+[dev nested] logp_bias  acc=0.4606 delta=+0.0189 CI=[-0.032,+0.072] chosen=[]
+wrote /home/diversity_project/codemmlu/results/boost/dev/qwen15/m1_probe_ans_dev.json

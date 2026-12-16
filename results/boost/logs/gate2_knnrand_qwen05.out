@@ -1,0 +1,29 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+== 2026-12-15 16:42:35 model=qwen05 view=knnrand part=dev N=953 budget=16384 hidden=False
+[shard 000] 512 items 512 seqs 304823 tok 42.9s 7103 tok/s 11.93 q/s peak 2.60 GB budget 16384
+[shard 001] 441 items 441 seqs 120728 tok 16.3s 7391 tok/s 27.00 q/s peak 2.59 GB budget 16384
+[train-part B0 acc] 0.295 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [106, 0.387, 0.997, 0.996], "code_completion": [25, 0.32, 0.997, 0.996], "code_repair": [12, 0.333, 0.997, 0.996], "dbms_sql": [59, 0.492, 0.996, 0.99], "execution_prediction": [150, 0.187, 0.996, 0.995], "fill_in_the_middle": [150, 0.193, 0.997, 0.996], "others": [146, 0.349, 0.995, 0.992], "programming_syntax": [153, 0.346, 0.995, 0.991], "software_principles": [152, 0.25, 0.995, 0.991]}
+[done] results/boost/gate2/qwen05/base/knnrand_dev.pt 0.3 MB | fwd 425551 tok in 59s = 7183 tok/s, 16.09 q/s | wall 69s

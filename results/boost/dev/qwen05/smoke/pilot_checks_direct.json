@@ -1,0 +1,12 @@
+{
+ "a_tokens_mismatch": 0,
+ "b_max_abs_dlogp_batched_vs_bs1": 7.033348083496094e-06,
+ "b_max_rel_dh": 0.0003436426050029695,
+ "c_fp16_lens_vs_letter_prob_maxabs": 0.00014348281192677614,
+ "c_lens_vs_letter_logp": 1.1628095686333495e-07,
+ "d_opt_ok_frac": 1.0,
+ "d_opt_spill_frac": 0.2318840579710145,
+ "e_qwen_tokenizers_equal": true,
+ "f_hookL_vs_last": 0.0,
+ "PASS": true
+}

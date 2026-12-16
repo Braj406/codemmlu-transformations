@@ -1,0 +1,16 @@
+{
+ "method": "m1_probe_ans__abl_logpbias",
+ "cfg_raw": {
+  "blocks": [
+   "logp"
+  ],
+  "P": null,
+  "S": [],
+  "lam": 0.0,
+  "head": "logp_bias"
+ },
+ "cv_acc": 0.5630947087594487,
+ "cv_ce": 1.0256428718566895,
+ "written": "2026-12-16 04:26:57",
+ "split_sha256": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4"
+}

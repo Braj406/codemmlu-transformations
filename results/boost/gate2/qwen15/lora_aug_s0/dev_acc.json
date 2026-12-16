@@ -1,0 +1,75 @@
+{
+ "best": "ckpt_100",
+ "dev": {
+  "init": {
+   "acc": 0.49842602308499473,
+   "step": 0
+  },
+  "ckpt_050": {
+   "acc": 0.6159496327387198,
+   "step": 114
+  },
+  "ckpt_100": {
+   "acc": 0.6547743966421826,
+   "step": 227
+  }
+ },
+ "meta": {
+  "model": "qwen15",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "variant": "aug",
+  "seed": 0,
+  "tag": "lora_s0",
+  "exclude_subset": null,
+  "n_train": 3622,
+  "n_dev": 953,
+  "lora": {
+   "peft_type": "LORA",
+   "auto_mapping": null,
+   "base_model_name_or_path": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "revision": null,
+   "task_type": "CAUSAL_LM",
+   "inference_mode": false,
+   "r": 16,
+   "target_modules": [
+    "down_proj",
+    "gate_proj",
+    "k_proj",
+    "o_proj",
+    "q_proj",
+    "up_proj",
+    "v_proj"
+   ],
+   "lora_alpha": 32,
+   "lora_dropout": 0.05,
+   "fan_in_fan_out": false,
+   "bias": "none",
+   "use_rslora": false,
+   "modules_to_save": null,
+   "init_lora_weights": true,
+   "layers_to_transform": null,
+   "layers_pattern": null,
+   "rank_pattern": {},
+   "alpha_pattern": {},
+   "megatron_config": null,
+   "megatron_core": "megatron.core",
+   "loftq_config": {},
+   "use_dora": false,
+   "layer_replication": null
+  },
+  "n_excluded_test_neardup": 140,
+  "lora_exclude_sha256": "a4418bff6117eafedbffc5ad8c4292aaab4885052532e61a8918513af9904e4f",
+  "trainable_params": 18464768,
+  "lr": 0.0001,
+  "chunk": 16,
+  "micro_budget": 2048,
+  "epochs": 1,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "transformers": "4.57.6",
+  "peft": "0.13.2",
+  "split_sha256": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4",
+  "lora_train_sha256": "85ce6be93ff6d17d01882751bb9fcbab1e0842de4c12444f183b795d242e51ab",
+  "selection": "fixed:ckpt_100"
+ }
+}

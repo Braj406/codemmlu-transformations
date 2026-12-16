@@ -1,0 +1,120 @@
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+device=cpu dtype=torch.float16 gpu=cpu
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+[05:33:38] [qwen05] baselines done (8s); CB* per fold ['b2ii_biasvs', 'b2ii_biasvs', 'b2ii_biasvs', 'b2ii_biasvs', 'b2ii_biasvs']
+[05:33:38] [qwen05] m1 done
+[05:33:38] [qwen05] m2 done
+[05:33:39] [qwen05] scored (9s)
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+[05:33:43] [qwen15] baselines done (4s); CB* per fold ['b2ii_biasvs', 'b2ii_biasvs', 'b2ii_biasvs', 'b2ii_biasvs', 'b2ii_biasvs']
+[05:33:43] [qwen15] m1 done
+[05:33:43] [qwen15] m2 done
+[05:33:44] [qwen15] scored (5s)
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+[05:33:50] [qwen3] baselines done (5s); CB* per fold ['b0_zeroshot', 'b2ii_biasvs', 'b2ii_biasvs', 'b0_zeroshot', 'b2ii_biasvs']
+[05:33:50] [qwen3] m1 done
+[05:33:50] [qwen3] m2 done
+[05:33:50] [qwen3] scored (5s)
+[05:33:50] wrote /home/diversity_project/codemmlu/results/boost/dev/eval_dev/{summary.csv, per_subset.csv, predictions.csv, eval_results.json}
+DEV (nested 5-fold grouped CV on TRAIN_X fold-0 dev items)
+model   method                 kind         n    acc  macro   balL           dB0 [95% CI]  p_perm          dCB* [95% CI]    dB7          dB12 [95% CI]
+qwen05  b0_zeroshot            baseline   317   29.0   29.0   27.8                            nan     -7.6 [-14.2, -0.9]   -5.0    -16.7 [-23.1,-10.3]
+qwen05  b11_textprior          baseline   317   44.8   50.1   38.7    +15.8 [ +8.5,+22.9]  0.0002     +8.2 [ +3.7,+12.9]  +10.7     -0.9 [ -5.3, +3.4]
+qwen05  b12_artifact_plus      baseline   317   45.7   51.4   41.2    +16.7 [+10.3,+23.1]  0.0001     +9.1 [ +4.9,+13.4]  +11.7                       
+qwen05  b1_prior               baseline   317   31.2   31.1   27.6     +2.2 [ -4.7, +9.3]  0.6140     -5.4 [ -9.4, -1.2]   -2.8    -14.5 [-19.8, -9.1]
+qwen05  b2i_batchcal           baseline   317   30.6   29.2   30.0     +1.6 [ -3.2, +6.3]  0.6221     -6.0 [-12.9, +0.9]   -3.5    -15.1 [-21.4, -9.1]
+qwen05  b2ii_biasvs            baseline   317   36.6   35.8   31.4     +7.6 [ +0.9,+14.2]  0.0407     +0.0 [ +0.0, +0.0]   +2.5     -9.1 [-13.4, -4.9]
+qwen05  b2iii_contextual       baseline   317   25.6   25.6   25.6     -3.5 [ -7.4, +0.3]  0.1188    -11.0 [-18.2, -3.8]   -8.5    -20.2 [-27.0,-13.2]
+qwen05  b5_choicesonly         baseline   317   36.3   34.4   30.2     +7.3 [ +0.0,+14.4]  0.0800     -0.3 [ -4.7, +4.0]   +2.2     -9.5 [-14.2, -4.7]
+qwen05  b6_randdemo            baseline   317   31.2   30.8   29.1     +2.2 [ -3.5, +7.7]  0.5136     -5.4 [-11.9, +1.3]   -2.8    -14.5 [-20.6, -8.5]
+qwen05  b7_artifact            baseline   317   34.1   33.4   28.7     +5.0 [ -1.3,+11.2]  0.1593     -2.5 [ -6.3, +1.3]   +nan    -11.7 [-16.0, -7.4]
+qwen05  cbstar                 baseline   317   36.6   35.8   31.4     +7.6 [ +0.9,+14.2]  0.0407                          +2.5     -9.1 [-13.4, -4.9]
+qwen05  m1_probe_ans           method     317   31.9   34.6   29.9     +2.8 [ -3.8, +9.5]  0.4909     -4.7 [-11.2, +1.6]   -2.2    -13.9 [-20.2, -7.6]
+qwen05  m2_probe_opt           method     317   41.6   46.3   40.0    +12.6 [ +6.7,+18.6]  0.0002     +5.0 [ -1.3,+11.4]   +7.6     -4.1 [-10.3, +1.9]
+qwen05  m3_stack               method     317   36.6   36.3   31.6     +7.6 [ +0.9,+14.2]  0.0410     +0.0 [ -1.6, +1.6]   +2.5     -9.1 [-13.2, -5.0]
+qwen05  m4_knn_icl             method     317   34.1   33.1   31.3     +5.0 [ +0.0,+10.0]  0.0707     -2.5 [ -9.0, +3.9]   +0.0    -11.7 [-17.9, -5.4]
+qwen05  m5_lora                method     317   37.9   36.3   36.0     +8.8 [ +3.1,+14.5]  0.0050     +1.3 [ -6.3, +8.8]   +3.8     -7.9 [-15.0, -0.6]
+qwen05  m5_lora_lm             control    317   29.3   28.3   28.0     +0.3 [ -5.4, +6.1]  1.0000     -7.3 [-13.3, -1.0]   -4.7    -16.4 [-22.2,-10.5]
+qwen05  m5_lora_noaug          control    317   40.4   39.6   38.2    +11.4 [ +5.2,+17.5]  0.0007     +3.8 [ -3.2,+10.9]   +6.3     -5.4 [-11.8, +1.0]
+qwen15  b0_zeroshot            baseline   317   44.2   42.2   45.6                            nan     -3.2 [ -8.9, +2.5]   -4.4    -12.6 [-18.1, -7.3]
+qwen15  b11_textprior          baseline   317   44.8   50.1   38.7     +0.6 [ -7.6, +9.0]  0.9471     -2.5 [ -9.4, +4.4]   -3.8    -12.0 [-18.2, -5.7]
+qwen15  b12_artifact_plus      baseline   317   56.8   60.9   54.8    +12.6 [ +7.3,+18.1]  0.0001     +9.5 [ +5.2,+13.7]   +8.2                       
+qwen15  b1_prior               baseline   317   31.2   31.1   27.6    -12.9 [-20.4, -5.4]  0.0037    -16.1 [-22.2, -9.8]  -17.4    -25.6 [-31.7,-19.3]
+qwen15  b2i_batchcal           baseline   317   42.0   39.1   41.6     -2.2 [ -6.3, +1.6]  0.3504     -5.4 [-10.3, -0.6]   -6.6    -14.8 [-19.6,-10.1]
+qwen15  b2ii_biasvs            baseline   317   47.3   45.9   44.5     +3.2 [ -2.5, +8.9]  0.3225     +0.0 [ +0.0, +0.0]   -1.3     -9.5 [-13.7, -5.2]
+qwen15  b5_choicesonly         baseline   317   36.3   34.4   30.2     -7.9 [-15.9, +0.0]  0.0879    -11.0 [-17.4, -4.5]  -12.3    -20.5 [-26.9,-14.2]
+qwen15  b6_randdemo            baseline   317   46.4   43.1   47.6     +2.2 [ -1.9, +6.1]  0.3789     -0.9 [ -7.3, +5.4]   -2.2    -10.4 [-16.3, -4.6]
+qwen15  b7_artifact            baseline   317   48.6   47.4   46.2     +4.4 [ -1.2,+10.1]  0.1667     +1.3 [ -2.2, +4.8]   +nan     -8.2 [-11.9, -4.5]
+qwen15  cbstar                 baseline   317   47.3   45.9   44.5     +3.2 [ -2.5, +8.9]  0.3225                          -1.3     -9.5 [-13.7, -5.2]
+qwen15  m1_probe_ans           method     317   45.4   43.4   43.2     +1.3 [ -4.0, +6.6]  0.7221     -1.9 [ -7.4, +3.7]   -3.2    -11.4 [-17.4, -5.3]
+qwen15  m2_probe_opt           method     317   57.4   61.5   57.2    +13.2 [ +7.1,+19.5]  0.0001    +10.1 [ +4.0,+16.1]   +8.8     +0.6 [ -5.1, +6.4]
+qwen15  m3_stack               method     317   45.7   43.4   43.8     +1.6 [ -3.5, +6.6]  0.6127     -1.6 [ -4.2, +1.0]   -2.8    -11.0 [-15.3, -6.7]
+qwen15  m4_knn_icl             method     317   46.7   43.6   48.3     +2.5 [ -2.2, +7.0]  0.3639     -0.6 [ -7.5, +6.1]   -1.9    -10.1 [-16.3, -3.8]
+qwen3   b0_zeroshot            baseline   317   51.7   51.4   51.2                            nan     -1.3 [ -4.4, +1.9]   -3.8    -10.1 [-14.4, -5.8]
+qwen3   b11_textprior          baseline   317   44.8   50.1   38.7     -6.9 [-14.6, +0.6]  0.1178     -8.2 [-15.3, -0.7]  -10.7    -17.0 [-23.8,-10.3]
+qwen3   b12_artifact_plus      baseline   317   61.8   65.6   60.6    +10.1 [ +5.8,+14.4]  0.0003     +8.8 [ +5.0,+12.7]   +6.3                       
+qwen3   b1_prior               baseline   317   31.2   31.1   27.6    -20.5 [-27.5,-13.3]  0.0001    -21.8 [-28.6,-14.8]  -24.3    -30.6 [-37.3,-23.9]
+qwen3   b2i_batchcal           baseline   317   49.8   49.1   50.7     -1.9 [ -5.4, +1.6]  0.3932     -3.2 [ -7.0, +0.9]   -5.7    -12.0 [-16.6, -7.4]
+qwen3   b2ii_biasvs            baseline   317   56.2   54.1   54.0     +4.4 [ +0.3, +8.6]  0.0680     +3.2 [ +0.3, +5.9]   +0.6     -5.7 [ -9.5, -1.9]
+qwen3   b5_choicesonly         baseline   317   36.3   34.4   30.2    -15.5 [-23.0, -7.9]  0.0002    -16.7 [-23.8, -9.6]  -19.2    -25.6 [-32.2,-18.8]
+qwen3   b6_randdemo            baseline   317   55.2   54.8   54.4     +3.5 [ -0.3, +7.1]  0.1055     +2.2 [ -2.0, +6.5]   -0.3     -6.6 [-11.3, -1.9]
+qwen3   b7_artifact            baseline   317   55.5   53.3   53.8     +3.8 [ -0.3, +7.9]  0.1112     +2.5 [ -0.6, +5.7]   +nan     -6.3 [-10.3, -2.2]
+qwen3   cbstar                 baseline   317   53.0   51.7   51.5     +1.3 [ -1.9, +4.4]  0.5757                          -2.5     -8.8 [-12.7, -5.0]
+qwen3   m1_probe_ans           method     317   54.3   52.9   52.3     +2.5 [ -2.3, +7.5]  0.3967     +1.3 [ -3.4, +6.0]   -1.3     -7.6 [-12.5, -2.6]
+qwen3   m2_probe_opt           method     317   61.5   65.3   60.8     +9.8 [ +5.2,+14.4]  0.0005     +8.5 [ +4.1,+12.9]   +6.0     -0.3 [ -4.4, +3.8]
+qwen3   m3_stack               method     317   55.2   55.3   53.6     +3.5 [ +0.3, +6.7]  0.0569     +2.2 [ +0.3, +4.4]   -0.3     -6.6 [-10.4, -2.8]
+qwen3   m4_knn_icl             method     317   60.3   59.3   58.9     +8.5 [ +4.6,+12.4]  0.0003     +7.3 [ +3.0,+11.6]   +4.7     -1.6 [ -6.6, +3.4]

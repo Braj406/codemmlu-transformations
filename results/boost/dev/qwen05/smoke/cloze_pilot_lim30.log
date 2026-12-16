@@ -1,0 +1,3 @@
+== 2026-12-15 02:00:32 model=qwen05 view=cloze part=pilot_lim30 N=30 budget=16384 hidden=False
+[shard 000] 30 items 102 seqs 7492 tok 2.1s 3546 tok/s 14.20 q/s peak 2.30 GB budget 16384
+[done] results/boost/dev/qwen05/smoke/cloze_pilot_lim30.pt 0.0 MB | fwd 7492 tok in 2s = 3546 tok/s, 14.20 q/s | wall 12s

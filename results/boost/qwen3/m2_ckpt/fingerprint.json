@@ -1,0 +1,11 @@
+{
+ "inputs": {
+  "direct_trainx.pt": "2484836472:2026-12-15 12:58:49",
+  "direct_test.pt": "1098567344:2026-12-15 13:19:44"
+ },
+ "folds_sha": "a0e8f34d7790c2f2",
+ "code_version": 2,
+ "epochs": 30,
+ "lr": 0.001,
+ "pca": 512
+}

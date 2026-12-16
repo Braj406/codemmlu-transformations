@@ -1,0 +1,5 @@
+[2026-12-15 12:58:43] queue started; waiting for DIRECT stage
+[2026-12-15 13:20:44] DIRECT done; waiting for audit sign-off (results/boost/gate_ready)
+[2026-12-15 13:20:44] START gate (CPU)
+[2026-12-15 15:41:32] DONE gate -> results/boost/gate/
+GATE_EXIT=0

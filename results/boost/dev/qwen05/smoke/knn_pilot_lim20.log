@@ -1,0 +1,4 @@
+== 2026-12-15 02:01:09 model=qwen05 view=knn part=pilot_lim20 N=20 budget=16384 hidden=False
+[shard 000] 20 items 20 seqs 3378 tok 1.3s 2573 tok/s 15.23 q/s peak 2.29 GB budget 16384
+[train-part B0 acc] 0.300 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [20, 0.3, 0.998, 0.996]}
+[done] results/boost/dev/qwen05/smoke/knn_pilot_lim20.pt 0.0 MB | fwd 3378 tok in 1s = 2573 tok/s, 15.23 q/s | wall 10s

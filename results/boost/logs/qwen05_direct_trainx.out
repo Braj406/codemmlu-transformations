@@ -1,0 +1,49 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+== 2026-12-15 11:12:41 model=qwen05 view=direct part=trainx N=11245 budget=16384 hidden=True
+[shard 000] 512 items 512 seqs 48511 tok 9.5s 5082 tok/s 53.63 q/s peak 2.83 GB budget 16384
+[shard 001] 512 items 512 seqs 117429 tok 21.8s 5398 tok/s 23.54 q/s peak 3.33 GB budget 16384
+[shard 002] 512 items 512 seqs 162646 tok 28.8s 5657 tok/s 17.81 q/s peak 3.33 GB budget 16384
+[shard 003] 512 items 512 seqs 175746 tok 32.4s 5432 tok/s 15.82 q/s peak 3.33 GB budget 16384
+[shard 004] 512 items 512 seqs 226311 tok 42.4s 5331 tok/s 12.06 q/s peak 3.33 GB budget 16384
+[shard 005] 512 items 512 seqs 266451 tok 49.8s 5347 tok/s 10.27 q/s peak 3.35 GB budget 16384
+[shard 006] 512 items 512 seqs 285388 tok 52.5s 5433 tok/s 9.75 q/s peak 3.37 GB budget 16384
+[shard 007] 512 items 512 seqs 192757 tok 34.2s 5633 tok/s 14.96 q/s peak 3.34 GB budget 16384
+[shard 008] 512 items 512 seqs 206251 tok 36.0s 5730 tok/s 14.22 q/s peak 3.34 GB budget 16384
+[shard 009] 512 items 512 seqs 197268 tok 34.6s 5701 tok/s 14.80 q/s peak 3.34 GB budget 16384
+[shard 010] 512 items 512 seqs 72974 tok 14.4s 5070 tok/s 35.58 q/s peak 3.32 GB budget 16384
+[shard 011] 512 items 512 seqs 62770 tok 12.5s 5012 tok/s 40.88 q/s peak 3.30 GB budget 16384
+[shard 012] 512 items 512 seqs 75811 tok 14.3s 5303 tok/s 35.81 q/s peak 3.30 GB budget 16384
+[shard 013] 512 items 512 seqs 89774 tok 17.0s 5266 tok/s 30.04 q/s peak 3.27 GB budget 16384
+[shard 014] 512 items 512 seqs 63772 tok 12.5s 5122 tok/s 41.12 q/s peak 3.25 GB budget 16384
+[shard 015] 512 items 512 seqs 61145 tok 12.2s 4992 tok/s 41.80 q/s peak 3.27 GB budget 16384
+[shard 016] 512 items 512 seqs 78507 tok 14.9s 5267 tok/s 34.35 q/s peak 3.30 GB budget 16384
+[shard 017] 512 items 512 seqs 60355 tok 12.4s 4885 tok/s 41.44 q/s peak 3.34 GB budget 16384
+[shard 018] 512 items 512 seqs 69441 tok 13.7s 5085 tok/s 37.49 q/s peak 3.32 GB budget 16384
+[shard 019] 512 items 512 seqs 101475 tok 19.5s 5197 tok/s 26.22 q/s peak 3.33 GB budget 16384
+[shard 020] 512 items 512 seqs 72082 tok 14.5s 4960 tok/s 35.23 q/s peak 3.31 GB budget 16384
+[shard 021] 493 items 493 seqs 68056 tok 13.7s 4964 tok/s 35.96 q/s peak 3.30 GB budget 16384
+[train-part B0 acc] 0.303 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [526, 0.456, 0.866, 0.833], "code_completion": [123, 0.309, 0.835, 0.81], "code_repair": [57, 0.193, 0.823, 0.805], "dbms_sql": [292, 0.432, 0.863, 0.826], "execution_prediction": [2500, 0.261, 0.88, 0.865], "fill_in_the_middle": [1597, 0.226, 0.809, 0.779], "others": [1024, 0.323, 0.858, 0.812], "programming_syntax": [3008, 0.307, 0.891, 0.845], "software_principles": [2118, 0.339, 0.863, 0.824]}
+[done] /home/diversity_project/codemmlu/results/boost/qwen05/base/direct_trainx.pt 1045.3 MB | fwd 2754920 tok in 514s = 5363 tok/s, 21.89 q/s | wall 558s

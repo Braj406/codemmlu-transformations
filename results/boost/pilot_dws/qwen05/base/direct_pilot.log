@@ -1,0 +1,5 @@
+== 2026-12-15 11:12:07 model=qwen05 view=direct part=pilot N=200 budget=16384 hidden=True
+[shard 000] 200 items 200 seqs 31753 tok 7.5s 4207 tok/s 26.50 q/s peak 3.30 GB budget 16384
+[pilot] {"a_tokens_mismatch": 0, "b_max_abs_dlogp_batched_vs_bs1": 7.033348083496094e-06, "b_max_rel_dh": 0.0003436426050029695, "c_fp16_lens_vs_letter_prob_maxabs": 0.00020454810968811854, "c_lens_vs_letter_logp": 1.1628095686333495e-07, "d_opt_ok_frac": 1.0, "d_opt_spill_frac": 0.3165374677002584, "e_qwen_tokenizers_equal": true, "f_hookL_vs_last": 0.0, "PASS": true}
+[train-part B0 acc] 0.440 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [106, 0.434, 0.867, 0.836], "code_completion": [25, 0.4, 0.838, 0.799], "code_repair": [12, 0.25, 0.821, 0.804], "dbms_sql": [57, 0.509, 0.864, 0.818]}
+[done] results/boost/pilot_dws/qwen05/base/direct_pilot.pt 18.3 MB | fwd 31753 tok in 8s = 4207 tok/s, 26.50 q/s | wall 18s

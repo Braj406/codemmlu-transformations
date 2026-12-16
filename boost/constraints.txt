@@ -1,0 +1,4 @@
+# pins for any pip install in the codemmlu env (protocol section 5, M5)
+torch==2.5.1+cu121
+transformers==4.57.6
+accelerate==1.15.0

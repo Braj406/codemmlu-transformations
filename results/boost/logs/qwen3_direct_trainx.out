@@ -1,0 +1,50 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.63it/s]
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+== 2026-12-15 12:09:21 model=qwen3 view=direct part=trainx N=11245 budget=8192 hidden=True
+[shard 000] 512 items 512 seqs 48511 tok 45.5s 1067 tok/s 11.26 q/s peak 13.30 GB budget 8192
+[shard 001] 512 items 512 seqs 117429 tok 112.5s 1044 tok/s 4.55 q/s peak 13.33 GB budget 8192
+[shard 002] 512 items 512 seqs 162646 tok 153.6s 1059 tok/s 3.33 q/s peak 13.32 GB budget 8192
+[shard 003] 512 items 512 seqs 175746 tok 173.5s 1013 tok/s 2.95 q/s peak 13.33 GB budget 8192
+[shard 004] 512 items 512 seqs 226311 tok 222.3s 1018 tok/s 2.30 q/s peak 13.32 GB budget 8192
+[shard 005] 512 items 512 seqs 266451 tok 250.8s 1062 tok/s 2.04 q/s peak 13.33 GB budget 8192
+[shard 006] 512 items 512 seqs 285388 tok 265.5s 1075 tok/s 1.93 q/s peak 13.34 GB budget 8192
+[shard 007] 512 items 512 seqs 192757 tok 199.7s 965 tok/s 2.56 q/s peak 13.33 GB budget 8192
+[shard 008] 512 items 512 seqs 206251 tok 371.1s 556 tok/s 1.38 q/s peak 13.32 GB budget 8192
+[shard 009] 512 items 512 seqs 197268 tok 253.0s 780 tok/s 2.02 q/s peak 13.33 GB budget 8192
+[shard 010] 512 items 512 seqs 72974 tok 71.0s 1027 tok/s 7.21 q/s peak 13.33 GB budget 8192
+[shard 011] 512 items 512 seqs 62770 tok 61.6s 1019 tok/s 8.31 q/s peak 13.30 GB budget 8192
+[shard 012] 512 items 512 seqs 75811 tok 74.2s 1022 tok/s 6.90 q/s peak 13.32 GB budget 8192
+[shard 013] 512 items 512 seqs 89774 tok 87.7s 1023 tok/s 5.84 q/s peak 13.33 GB budget 8192
+[shard 014] 512 items 512 seqs 63772 tok 62.1s 1026 tok/s 8.24 q/s peak 13.33 GB budget 8192
+[shard 015] 512 items 512 seqs 61145 tok 60.0s 1020 tok/s 8.54 q/s peak 13.32 GB budget 8192
+[shard 016] 512 items 512 seqs 78507 tok 75.8s 1036 tok/s 6.76 q/s peak 13.33 GB budget 8192
+[shard 017] 512 items 512 seqs 60355 tok 58.2s 1037 tok/s 8.79 q/s peak 13.33 GB budget 8192
+[shard 018] 512 items 512 seqs 69441 tok 67.2s 1033 tok/s 7.62 q/s peak 13.32 GB budget 8192
+[shard 019] 512 items 512 seqs 101475 tok 97.1s 1045 tok/s 5.27 q/s peak 13.33 GB budget 8192
+[shard 020] 512 items 512 seqs 72082 tok 71.9s 1002 tok/s 7.12 q/s peak 13.31 GB budget 8192
+[shard 021] 493 items 493 seqs 68056 tok 65.8s 1034 tok/s 7.49 q/s peak 13.33 GB budget 8192
+[train-part B0 acc] 0.563 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [526, 0.844, 0.903, 0.836], "code_completion": [123, 0.52, 0.888, 0.859], "code_repair": [57, 0.421, 0.907, 0.889], "dbms_sql": [292, 0.603, 0.909, 0.836], "execution_prediction": [2500, 0.463, 0.925, 0.901], "fill_in_the_middle": [1597, 0.643, 0.913, 0.888], "others": [1024, 0.613, 0.922, 0.859], "programming_syntax": [3008, 0.544, 0.944, 0.874], "software_principles": [2118, 0.555, 0.928, 0.871]}
+[done] /home/diversity_project/codemmlu/results/boost/qwen3/base/direct_trainx.pt 2369.7 MB | fwd 2754920 tok in 2900s = 950 tok/s, 3.88 q/s | wall 3000s

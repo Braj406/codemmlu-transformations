@@ -1,0 +1,300 @@
+[02:16:59] M2 qwen3 dev=True N_train=317 N_test=0 fold sizes=[67, 63, 65, 63, 59]
+[02:17:04] PCA: k=512 per layer, rows train=1233 test=0 (5s)
+[02:17:04] B0 (zero-shot) TRAIN accuracy=0.5174
+[02:17:05]   linear_S0_wd1e-04 fold 0: 1.1s
+[02:17:06]   linear_S0_wd1e-04 fold 1: 0.1s
+[02:17:06]   linear_S0_wd1e-04 fold 2: 0.1s
+[02:17:06]   linear_S0_wd1e-04 fold 3: 0.1s
+[02:17:06]   linear_S0_wd1e-04 fold 4: 0.1s
+[02:17:06] linear_S0_wd1e-04            cv_acc=0.5773 cv_ce=1.1271
+[02:17:06]   linear_S0_wd1e-03 fold 0: 0.1s
+[02:17:06]   linear_S0_wd1e-03 fold 1: 0.1s
+[02:17:06]   linear_S0_wd1e-03 fold 2: 0.1s
+[02:17:06]   linear_S0_wd1e-03 fold 3: 0.1s
+[02:17:06]   linear_S0_wd1e-03 fold 4: 0.1s
+[02:17:06] linear_S0_wd1e-03            cv_acc=0.5773 cv_ce=1.1271
+[02:17:06]   linear_S0_wd1e-02 fold 0: 0.1s
+[02:17:06]   linear_S0_wd1e-02 fold 1: 0.1s
+[02:17:07]   linear_S0_wd1e-02 fold 2: 0.1s
+[02:17:07]   linear_S0_wd1e-02 fold 3: 0.1s
+[02:17:07]   linear_S0_wd1e-02 fold 4: 0.1s
+[02:17:07] linear_S0_wd1e-02            cv_acc=0.5773 cv_ce=1.1263
+[02:17:07]   linear_S0_wd1e-01 fold 0: 0.1s
+[02:17:07]   linear_S0_wd1e-01 fold 1: 0.1s
+[02:17:07]   linear_S0_wd1e-01 fold 2: 0.1s
+[02:17:07]   linear_S0_wd1e-01 fold 3: 0.1s
+[02:17:07]   linear_S0_wd1e-01 fold 4: 0.1s
+[02:17:07] linear_S0_wd1e-01            cv_acc=0.5773 cv_ce=1.1196
+[02:17:07]   linear_S1_wd1e-04 fold 0: 0.1s
+[02:17:07]   linear_S1_wd1e-04 fold 1: 0.1s
+[02:17:07]   linear_S1_wd1e-04 fold 2: 0.1s
+[02:17:08]   linear_S1_wd1e-04 fold 3: 0.1s
+[02:17:08]   linear_S1_wd1e-04 fold 4: 0.1s
+[02:17:08] linear_S1_wd1e-04            cv_acc=0.5584 cv_ce=1.1334
+[02:17:08]   linear_S1_wd1e-03 fold 0: 0.1s
+[02:17:08]   linear_S1_wd1e-03 fold 1: 0.1s
+[02:17:08]   linear_S1_wd1e-03 fold 2: 0.1s
+[02:17:08]   linear_S1_wd1e-03 fold 3: 0.1s
+[02:17:08]   linear_S1_wd1e-03 fold 4: 0.1s
+[02:17:08] linear_S1_wd1e-03            cv_acc=0.5584 cv_ce=1.1333
+[02:17:08]   linear_S1_wd1e-02 fold 0: 0.1s
+[02:17:08]   linear_S1_wd1e-02 fold 1: 0.1s
+[02:17:08]   linear_S1_wd1e-02 fold 2: 0.2s
+[02:17:09]   linear_S1_wd1e-02 fold 3: 0.7s
+[02:17:09]   linear_S1_wd1e-02 fold 4: 0.1s
+[02:17:09] linear_S1_wd1e-02            cv_acc=0.5584 cv_ce=1.1325
+[02:17:09]   linear_S1_wd1e-01 fold 0: 0.1s
+[02:17:10]   linear_S1_wd1e-01 fold 1: 0.1s
+[02:17:10]   linear_S1_wd1e-01 fold 2: 0.1s
+[02:17:10]   linear_S1_wd1e-01 fold 3: 0.2s
+[02:17:10]   linear_S1_wd1e-01 fold 4: 0.1s
+[02:17:10] linear_S1_wd1e-01            cv_acc=0.5647 cv_ce=1.1250
+[02:17:10]   linear_S2_wd1e-04 fold 0: 0.2s
+[02:17:10]   linear_S2_wd1e-04 fold 1: 0.1s
+[02:17:10]   linear_S2_wd1e-04 fold 2: 0.1s
+[02:17:11]   linear_S2_wd1e-04 fold 3: 0.5s
+[02:17:11]   linear_S2_wd1e-04 fold 4: 0.3s
+[02:17:11] linear_S2_wd1e-04            cv_acc=0.5804 cv_ce=1.0692
+[02:17:11]   linear_S2_wd1e-03 fold 0: 0.3s
+[02:17:11]   linear_S2_wd1e-03 fold 1: 0.2s
+[02:17:12]   linear_S2_wd1e-03 fold 2: 0.2s
+[02:17:12]   linear_S2_wd1e-03 fold 3: 0.3s
+[02:17:12]   linear_S2_wd1e-03 fold 4: 0.1s
+[02:17:12] linear_S2_wd1e-03            cv_acc=0.5804 cv_ce=1.0692
+[02:17:12]   linear_S2_wd1e-02 fold 0: 0.2s
+[02:17:12]   linear_S2_wd1e-02 fold 1: 0.2s
+[02:17:13]   linear_S2_wd1e-02 fold 2: 0.2s
+[02:17:13]   linear_S2_wd1e-02 fold 3: 0.3s
+[02:17:15]   linear_S2_wd1e-02 fold 4: 2.4s
+[02:17:15] linear_S2_wd1e-02            cv_acc=0.5836 cv_ce=1.0684
+[02:17:16]   linear_S2_wd1e-01 fold 0: 0.3s
+[02:17:16]   linear_S2_wd1e-01 fold 1: 0.5s
+[02:17:16]   linear_S2_wd1e-01 fold 2: 0.2s
+[02:17:17]   linear_S2_wd1e-01 fold 3: 0.4s
+[02:17:17]   linear_S2_wd1e-01 fold 4: 0.1s
+[02:17:17] linear_S2_wd1e-01            cv_acc=0.5836 cv_ce=1.0604
+[02:17:17]   linear_S3_wd1e-04 fold 0: 0.1s
+[02:17:17]   linear_S3_wd1e-04 fold 1: 0.1s
+[02:17:17]   linear_S3_wd1e-04 fold 2: 0.1s
+[02:17:17]   linear_S3_wd1e-04 fold 3: 0.1s
+[02:17:17]   linear_S3_wd1e-04 fold 4: 0.1s
+[02:17:17] linear_S3_wd1e-04            cv_acc=0.5773 cv_ce=1.0493
+[02:17:17]   linear_S3_wd1e-03 fold 0: 0.1s
+[02:17:18]   linear_S3_wd1e-03 fold 1: 0.1s
+[02:17:18]   linear_S3_wd1e-03 fold 2: 0.1s
+[02:17:18]   linear_S3_wd1e-03 fold 3: 0.2s
+[02:17:18]   linear_S3_wd1e-03 fold 4: 0.1s
+[02:17:18] linear_S3_wd1e-03            cv_acc=0.5773 cv_ce=1.0493
+[02:17:18]   linear_S3_wd1e-02 fold 0: 0.1s
+[02:17:18]   linear_S3_wd1e-02 fold 1: 0.2s
+[02:17:19]   linear_S3_wd1e-02 fold 2: 0.4s
+[02:17:19]   linear_S3_wd1e-02 fold 3: 0.4s
+[02:17:19]   linear_S3_wd1e-02 fold 4: 0.1s
+[02:17:19] linear_S3_wd1e-02            cv_acc=0.5741 cv_ce=1.0487
+[02:17:19]   linear_S3_wd1e-01 fold 0: 0.2s
+[02:17:19]   linear_S3_wd1e-01 fold 1: 0.1s
+[02:17:20]   linear_S3_wd1e-01 fold 2: 0.3s
+[02:17:20]   linear_S3_wd1e-01 fold 3: 0.5s
+[02:17:20]   linear_S3_wd1e-01 fold 4: 0.3s
+[02:17:20] linear_S3_wd1e-01            cv_acc=0.5710 cv_ce=1.0439
+[02:17:21]   linear_S4_wd1e-04 fold 0: 0.1s
+[02:17:21]   linear_S4_wd1e-04 fold 1: 0.2s
+[02:17:21]   linear_S4_wd1e-04 fold 2: 0.2s
+[02:17:21]   linear_S4_wd1e-04 fold 3: 0.1s
+[02:17:21]   linear_S4_wd1e-04 fold 4: 0.2s
+[02:17:21] linear_S4_wd1e-04            cv_acc=0.5615 cv_ce=1.0496
+[02:17:21]   linear_S4_wd1e-03 fold 0: 0.2s
+[02:17:21]   linear_S4_wd1e-03 fold 1: 0.1s
+[02:17:22]   linear_S4_wd1e-03 fold 2: 0.4s
+[02:17:22]   linear_S4_wd1e-03 fold 3: 0.2s
+[02:17:22]   linear_S4_wd1e-03 fold 4: 0.4s
+[02:17:22] linear_S4_wd1e-03            cv_acc=0.5615 cv_ce=1.0495
+[02:17:23]   linear_S4_wd1e-02 fold 0: 0.7s
+[02:17:23]   linear_S4_wd1e-02 fold 1: 0.2s
+[02:17:24]   linear_S4_wd1e-02 fold 2: 0.5s
+[02:17:24]   linear_S4_wd1e-02 fold 3: 0.1s
+[02:17:24]   linear_S4_wd1e-02 fold 4: 0.1s
+[02:17:24] linear_S4_wd1e-02            cv_acc=0.5615 cv_ce=1.0487
+[02:17:24]   linear_S4_wd1e-01 fold 0: 0.1s
+[02:17:24]   linear_S4_wd1e-01 fold 1: 0.2s
+[02:17:24]   linear_S4_wd1e-01 fold 2: 0.1s
+[02:17:25]   linear_S4_wd1e-01 fold 3: 0.2s
+[02:17:25]   linear_S4_wd1e-01 fold 4: 0.1s
+[02:17:25] linear_S4_wd1e-01            cv_acc=0.5647 cv_ce=1.0408
+[02:17:25]   linear_S5_wd1e-04 fold 0: 0.1s
+[02:17:25]   linear_S5_wd1e-04 fold 1: 0.1s
+[02:17:25]   linear_S5_wd1e-04 fold 2: 0.1s
+[02:17:25]   linear_S5_wd1e-04 fold 3: 0.1s
+[02:17:25]   linear_S5_wd1e-04 fold 4: 0.1s
+[02:17:25] linear_S5_wd1e-04            cv_acc=0.5868 cv_ce=1.0687
+[02:17:25]   linear_S5_wd1e-03 fold 0: 0.1s
+[02:17:25]   linear_S5_wd1e-03 fold 1: 0.1s
+[02:17:26]   linear_S5_wd1e-03 fold 2: 0.1s
+[02:17:26]   linear_S5_wd1e-03 fold 3: 0.1s
+[02:17:26]   linear_S5_wd1e-03 fold 4: 0.3s
+[02:17:26] linear_S5_wd1e-03            cv_acc=0.5868 cv_ce=1.0687
+[02:17:26]   linear_S5_wd1e-02 fold 0: 0.1s
+[02:17:26]   linear_S5_wd1e-02 fold 1: 0.1s
+[02:17:26]   linear_S5_wd1e-02 fold 2: 0.1s
+[02:17:27]   linear_S5_wd1e-02 fold 3: 0.1s
+[02:17:27]   linear_S5_wd1e-02 fold 4: 0.1s
+[02:17:27] linear_S5_wd1e-02            cv_acc=0.5899 cv_ce=1.0680
+[02:17:27]   linear_S5_wd1e-01 fold 0: 0.1s
+[02:17:27]   linear_S5_wd1e-01 fold 1: 0.1s
+[02:17:27]   linear_S5_wd1e-01 fold 2: 0.1s
+[02:17:27]   linear_S5_wd1e-01 fold 3: 0.1s
+[02:17:27]   linear_S5_wd1e-01 fold 4: 0.1s
+[02:17:27] linear_S5_wd1e-01            cv_acc=0.5931 cv_ce=1.0612
+[02:17:27]   linear_S1-2-3_wd1e-04 fold 0: 0.2s
+[02:17:27]   linear_S1-2-3_wd1e-04 fold 1: 0.2s
+[02:17:28]   linear_S1-2-3_wd1e-04 fold 2: 0.2s
+[02:17:28]   linear_S1-2-3_wd1e-04 fold 3: 0.2s
+[02:17:28]   linear_S1-2-3_wd1e-04 fold 4: 0.2s
+[02:17:28] linear_S1-2-3_wd1e-04        cv_acc=0.5931 cv_ce=1.2127
+[02:17:28]   linear_S1-2-3_wd1e-03 fold 0: 0.6s
+[02:17:29]   linear_S1-2-3_wd1e-03 fold 1: 0.3s
+[02:17:29]   linear_S1-2-3_wd1e-03 fold 2: 0.2s
+[02:17:29]   linear_S1-2-3_wd1e-03 fold 3: 0.2s
+[02:17:29]   linear_S1-2-3_wd1e-03 fold 4: 0.2s
+[02:17:29] linear_S1-2-3_wd1e-03        cv_acc=0.5931 cv_ce=1.2124
+[02:17:30]   linear_S1-2-3_wd1e-02 fold 0: 0.2s
+[02:17:30]   linear_S1-2-3_wd1e-02 fold 1: 0.2s
+[02:17:30]   linear_S1-2-3_wd1e-02 fold 2: 0.1s
+[02:17:30]   linear_S1-2-3_wd1e-02 fold 3: 0.2s
+[02:17:30]   linear_S1-2-3_wd1e-02 fold 4: 0.2s
+[02:17:30] linear_S1-2-3_wd1e-02        cv_acc=0.5931 cv_ce=1.2099
+[02:17:30]   linear_S1-2-3_wd1e-01 fold 0: 0.2s
+[02:17:31]   linear_S1-2-3_wd1e-01 fold 1: 0.2s
+[02:17:31]   linear_S1-2-3_wd1e-01 fold 2: 0.2s
+[02:17:31]   linear_S1-2-3_wd1e-01 fold 3: 0.2s
+[02:17:31]   linear_S1-2-3_wd1e-01 fold 4: 0.2s
+[02:17:31] linear_S1-2-3_wd1e-01        cv_acc=0.6025 cv_ce=1.1847
+[02:17:31]   linear_S0-1-2-3-4-5_wd1e-04 fold 0: 0.3s
+[02:17:32]   linear_S0-1-2-3-4-5_wd1e-04 fold 1: 0.5s
+[02:17:32]   linear_S0-1-2-3-4-5_wd1e-04 fold 2: 0.3s
+[02:17:32]   linear_S0-1-2-3-4-5_wd1e-04 fold 3: 0.3s
+[02:17:33]   linear_S0-1-2-3-4-5_wd1e-04 fold 4: 0.3s
+[02:17:33] linear_S0-1-2-3-4-5_wd1e-04  cv_acc=0.5773 cv_ce=1.2770
+[02:17:33]   linear_S0-1-2-3-4-5_wd1e-03 fold 0: 0.5s
+[02:17:34]   linear_S0-1-2-3-4-5_wd1e-03 fold 1: 0.6s
+[02:17:38]   linear_S0-1-2-3-4-5_wd1e-03 fold 2: 3.9s
+[02:17:39]   linear_S0-1-2-3-4-5_wd1e-03 fold 3: 1.1s
+[02:17:40]   linear_S0-1-2-3-4-5_wd1e-03 fold 4: 1.7s
+[02:17:40] linear_S0-1-2-3-4-5_wd1e-03  cv_acc=0.5773 cv_ce=1.2764
+[02:17:42]   linear_S0-1-2-3-4-5_wd1e-02 fold 0: 1.7s
+[02:17:43]   linear_S0-1-2-3-4-5_wd1e-02 fold 1: 0.5s
+[02:17:47]   linear_S0-1-2-3-4-5_wd1e-02 fold 2: 4.4s
+[02:17:54]   linear_S0-1-2-3-4-5_wd1e-02 fold 3: 7.1s
+[02:18:02]   linear_S0-1-2-3-4-5_wd1e-02 fold 4: 7.7s
+[02:18:02] linear_S0-1-2-3-4-5_wd1e-02  cv_acc=0.5836 cv_ce=1.2702
+[02:18:09]   linear_S0-1-2-3-4-5_wd1e-01 fold 0: 7.7s
+[02:18:17]   linear_S0-1-2-3-4-5_wd1e-01 fold 1: 7.9s
+[02:18:25]   linear_S0-1-2-3-4-5_wd1e-01 fold 2: 7.5s
+[02:18:32]   linear_S0-1-2-3-4-5_wd1e-01 fold 3: 7.4s
+[02:18:39]   linear_S0-1-2-3-4-5_wd1e-01 fold 4: 7.1s
+[02:18:39] linear_S0-1-2-3-4-5_wd1e-01  cv_acc=0.5868 cv_ce=1.2122
+[02:18:47]   linear_S1-2-3_wd1e+00 fold 0: 7.5s
+[02:18:56]   linear_S1-2-3_wd1e+00 fold 1: 8.8s
+[02:19:03]   linear_S1-2-3_wd1e+00 fold 2: 7.7s
+[02:19:12]   linear_S1-2-3_wd1e+00 fold 3: 9.1s
+[02:19:20]   linear_S1-2-3_wd1e+00 fold 4: 7.3s
+[02:19:20] linear_S1-2-3_wd1e+00        cv_acc=0.6372 cv_ce=1.0267 (grid-edge extension)
+[02:19:27]   linear_S1-2-3_wd1e+01 fold 0: 7.0s
+[02:19:32]   linear_S1-2-3_wd1e+01 fold 1: 5.7s
+[02:19:39]   linear_S1-2-3_wd1e+01 fold 2: 6.6s
+[02:19:46]   linear_S1-2-3_wd1e+01 fold 3: 6.6s
+[02:19:52]   linear_S1-2-3_wd1e+01 fold 4: 6.7s
+[02:19:52] linear_S1-2-3_wd1e+01        cv_acc=0.5741 cv_ce=1.0220 (grid-edge extension)
+[02:19:52] best linear: linear_S1-2-3_wd1e+00 cv_acc=0.6372
+[02:20:16]   mlp_S1-2-3_wd1e-04 fold 0: 23.7s
+[02:20:37]   mlp_S1-2-3_wd1e-04 fold 1: 20.7s
+[02:21:02]   mlp_S1-2-3_wd1e-04 fold 2: 25.3s
+[02:21:20]   mlp_S1-2-3_wd1e-04 fold 3: 18.6s
+[02:22:09]   mlp_S1-2-3_wd1e-04 fold 4: 48.1s
+[02:22:09] mlp_S1-2-3_wd1e-04           cv_acc=0.5426 cv_ce=2.1355
+[02:22:33]   mlp_S1-2-3_wd1e-03 fold 0: 24.3s
+[02:22:51]   mlp_S1-2-3_wd1e-03 fold 1: 18.6s
+[02:23:11]   mlp_S1-2-3_wd1e-03 fold 2: 19.1s
+[02:23:31]   mlp_S1-2-3_wd1e-03 fold 3: 20.9s
+[02:24:06]   mlp_S1-2-3_wd1e-03 fold 4: 34.3s
+[02:24:06] mlp_S1-2-3_wd1e-03           cv_acc=0.5584 cv_ce=2.0254
+[02:24:33]   mlp_S1-2-3_wd1e-02 fold 0: 27.3s
+[02:25:00]   mlp_S1-2-3_wd1e-02 fold 1: 27.2s
+[02:25:26]   mlp_S1-2-3_wd1e-02 fold 2: 25.3s
+[02:25:56] M2 qwen3 dev=True N_train=317 N_test=0 fold sizes=[67, 63, 65, 63, 59]
+[02:27:42] PCA: k=512 per layer, rows train=1233 test=0 (106s)
+[02:27:42] B0 (zero-shot) TRAIN accuracy=0.5174
+[02:27:42] linear_S0_wd1e-04            cv_acc=0.5773 cv_ce=1.1271
+[02:27:42] linear_S0_wd1e-03            cv_acc=0.5773 cv_ce=1.1271
+[02:27:42] linear_S0_wd1e-02            cv_acc=0.5773 cv_ce=1.1263
+[02:27:42] linear_S0_wd1e-01            cv_acc=0.5773 cv_ce=1.1196
+[02:27:42] linear_S1_wd1e-04            cv_acc=0.5584 cv_ce=1.1334
+[02:27:42] linear_S1_wd1e-03            cv_acc=0.5584 cv_ce=1.1333
+[02:27:42] linear_S1_wd1e-02            cv_acc=0.5584 cv_ce=1.1325
+[02:27:42] linear_S1_wd1e-01            cv_acc=0.5647 cv_ce=1.1250
+[02:27:42] linear_S2_wd1e-04            cv_acc=0.5804 cv_ce=1.0692
+[02:27:42] linear_S2_wd1e-03            cv_acc=0.5804 cv_ce=1.0692
+[02:27:42] linear_S2_wd1e-02            cv_acc=0.5836 cv_ce=1.0684
+[02:27:42] linear_S2_wd1e-01            cv_acc=0.5836 cv_ce=1.0604
+[02:27:42] linear_S3_wd1e-04            cv_acc=0.5773 cv_ce=1.0493
+[02:27:42] linear_S3_wd1e-03            cv_acc=0.5773 cv_ce=1.0493
+[02:27:42] linear_S3_wd1e-02            cv_acc=0.5741 cv_ce=1.0487
+[02:27:42] linear_S3_wd1e-01            cv_acc=0.5710 cv_ce=1.0439
+[02:27:42] linear_S4_wd1e-04            cv_acc=0.5615 cv_ce=1.0496
+[02:27:42] linear_S4_wd1e-03            cv_acc=0.5615 cv_ce=1.0495
+[02:27:42] linear_S4_wd1e-02            cv_acc=0.5615 cv_ce=1.0487
+[02:27:42] linear_S4_wd1e-01            cv_acc=0.5647 cv_ce=1.0408
+[02:27:42] linear_S5_wd1e-04            cv_acc=0.5868 cv_ce=1.0687
+[02:27:42] linear_S5_wd1e-03            cv_acc=0.5868 cv_ce=1.0687
+[02:27:42] linear_S5_wd1e-02            cv_acc=0.5899 cv_ce=1.0680
+[02:27:42] linear_S5_wd1e-01            cv_acc=0.5931 cv_ce=1.0612
+[02:27:42] linear_S1-2-3_wd1e-04        cv_acc=0.5931 cv_ce=1.2127
+[02:27:42] linear_S1-2-3_wd1e-03        cv_acc=0.5931 cv_ce=1.2124
+[02:27:42] linear_S1-2-3_wd1e-02        cv_acc=0.5931 cv_ce=1.2099
+[02:27:42] linear_S1-2-3_wd1e-01        cv_acc=0.6025 cv_ce=1.1847
+[02:27:42] linear_S0-1-2-3-4-5_wd1e-04  cv_acc=0.5773 cv_ce=1.2770
+[02:27:42] linear_S0-1-2-3-4-5_wd1e-03  cv_acc=0.5773 cv_ce=1.2764
+[02:27:42] linear_S0-1-2-3-4-5_wd1e-02  cv_acc=0.5836 cv_ce=1.2702
+[02:27:42] linear_S0-1-2-3-4-5_wd1e-01  cv_acc=0.5868 cv_ce=1.2122
+[02:27:42] linear_S1-2-3_wd1e+00        cv_acc=0.6372 cv_ce=1.0267 (grid-edge extension)
+[02:27:42] linear_S1-2-3_wd1e+01        cv_acc=0.5741 cv_ce=1.0220 (grid-edge extension)
+[02:27:42] best linear: linear_S1-2-3_wd1e+00 cv_acc=0.6372
+[02:27:42] mlp_S1-2-3_wd1e-04           cv_acc=0.5426 cv_ce=2.1355
+[02:27:42] mlp_S1-2-3_wd1e-03           cv_acc=0.5584 cv_ce=2.0254
+[02:27:45]   mlp_S1-2-3_wd1e-02 fold 3: 2.8s
+[02:27:46]   mlp_S1-2-3_wd1e-02 fold 4: 0.8s
+[02:27:46] mlp_S1-2-3_wd1e-02           cv_acc=0.5710 cv_ce=1.4613
+[02:27:46]   mlp_S1-2-3_wd1e-01 fold 0: 0.6s
+[02:27:47]   mlp_S1-2-3_wd1e-01 fold 1: 0.6s
+[02:27:48]   mlp_S1-2-3_wd1e-01 fold 2: 0.5s
+[02:27:48]   mlp_S1-2-3_wd1e-01 fold 3: 0.7s
+[02:27:49]   mlp_S1-2-3_wd1e-01 fold 4: 0.7s
+[02:27:49] mlp_S1-2-3_wd1e-01           cv_acc=0.6057 cv_ce=1.0992
+[02:27:50]   mlp_S1-2-3_wd1e+00 fold 0: 0.6s
+[02:27:50]   mlp_S1-2-3_wd1e+00 fold 1: 0.6s
+[02:27:51]   mlp_S1-2-3_wd1e+00 fold 2: 0.7s
+[02:27:51]   mlp_S1-2-3_wd1e+00 fold 3: 0.6s
+[02:27:52]   mlp_S1-2-3_wd1e+00 fold 4: 0.8s
+[02:27:52] mlp_S1-2-3_wd1e+00           cv_acc=0.5584 cv_ce=1.0438 (grid-edge extension)
+[02:27:52] best mlp: mlp_S1-2-3_wd1e-01 cv_acc=0.6057
+[02:27:52] SELECTED linear_S1-2-3_wd1e+00 cv_acc=0.6372 (B0 0.5174)
+[02:27:52] {"b0_acc": 0.5173501577287066, "m2_oof_acc": 0.637223974763407, "m2_oof_ce": 1.0266752243041992, "b0_balanced_letter_acc": 0.5124916210156485, "m2_balanced_letter_acc": 0.6259209820041246, "gold_hist": [110, 69, 81, 57, 0, 0, 0, 0, 0, 0], "b0_pred_hist": [97, 72, 85, 63, 0, 0, 0, 0, 0, 0], "m2_pred_hist": [109, 66, 89, 53, 0, 0, 0, 0, 0, 0], "per_subset": {"api_frameworks": {"n": 40, "b0": 0.775, "m2_oof": 0.725, "ref_calib": 0.775}, "code_completion": {"n": 25, "b0": 0.48, "m2_oof": 0.76, "ref_calib": 0.64}, "code_repair": {"n": 12, "b0": 0.5, "m2_oof": 1.0, "ref_calib": 0.25}, "dbms_sql": {"n": 40, "b0": 0.525, "m2_oof": 0.625, "ref_calib": 0.5}, "execution_prediction": {"n": 40, "b0": 0.225, "m2_oof": 0.8, "ref_calib": 0.525}, "fill_in_the_middle": {"n": 40, "b0": 0.7, "m2_oof": 0.85, "ref_calib": 0.7}, "others": {"n": 40, "b0": 0.55, "m2_oof": 0.5, "ref_calib": 0.5}, "programming_syntax": {"n": 40, "b0": 0.45, "m2_oof": 0.425, "ref_calib": 0.45}, "software_principles": {"n": 40, "b0": 0.425, "m2_oof": 0.35, "ref_calib": 0.525}}, "ref_calib_groupbias_oof_acc": 0.5615141955835962, "ref_calib_balanced_letter_acc": 0.5402075034607452}
+[02:27:53]   linear_S1-2-3_wd1e+00 fold loso-api_frameworks: 0.3s
+[02:27:53] LOSO api_frameworks         n=   40 B0=0.775 M2_loso=0.775 M2_oof=0.725
+[02:27:53]   linear_S1-2-3_wd1e+00 fold loso-code_completion: 0.3s
+[02:27:53] LOSO code_completion        n=   25 B0=0.480 M2_loso=0.560 M2_oof=0.760
+[02:27:53]   linear_S1-2-3_wd1e+00 fold loso-code_repair: 0.3s
+[02:27:53] LOSO code_repair            n=   12 B0=0.500 M2_loso=0.500 M2_oof=1.000
+[02:27:54]   linear_S1-2-3_wd1e+00 fold loso-dbms_sql: 0.3s
+[02:27:54] LOSO dbms_sql               n=   40 B0=0.525 M2_loso=0.550 M2_oof=0.625
+[02:27:54]   linear_S1-2-3_wd1e+00 fold loso-execution_prediction: 0.2s
+[02:27:54] LOSO execution_prediction   n=   40 B0=0.225 M2_loso=0.225 M2_oof=0.800
+[02:27:54]   linear_S1-2-3_wd1e+00 fold loso-fill_in_the_middle: 0.2s
+[02:27:54] LOSO fill_in_the_middle     n=   40 B0=0.700 M2_loso=0.750 M2_oof=0.850
+[02:27:54]   linear_S1-2-3_wd1e+00 fold loso-others: 0.2s
+[02:27:54] LOSO others                 n=   40 B0=0.550 M2_loso=0.425 M2_oof=0.500
+[02:27:54]   linear_S1-2-3_wd1e+00 fold loso-programming_syntax: 0.2s
+[02:27:54] LOSO programming_syntax     n=   40 B0=0.450 M2_loso=0.400 M2_oof=0.425
+[02:27:55]   linear_S1-2-3_wd1e+00 fold loso-software_principles: 0.2s
+[02:27:55] LOSO software_principles    n=   40 B0=0.425 M2_loso=0.425 M2_oof=0.350
+[02:27:55] wrote /home/diversity_project/codemmlu/results/boost/dev/qwen3/preds/m2_probe_opt.npz (123s)

@@ -1,0 +1,4 @@
+== 2026-12-15 01:54:07 model=qwen05 view=direct part=trainx_nps40 N=317 budget=16384 hidden=True
+[shard 000] 317 items 317 seqs 65800 tok 13.4s 4902 tok/s 23.62 q/s peak 3.33 GB budget 16384
+[train-part B0 acc] 0.290 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [40, 0.475, 0.87, 0.83], "code_completion": [25, 0.36, 0.829, 0.792], "code_repair": [12, 0.25, 0.813, 0.801], "dbms_sql": [40, 0.425, 0.858, 0.813], "execution_prediction": [40, 0.1, 0.883, 0.871], "fill_in_the_middle": [40, 0.2, 0.815, 0.783], "others": [40, 0.175, 0.873, 0.841], "programming_syntax": [40, 0.3, 0.902, 0.876], "software_principles": [40, 0.325, 0.846, 0.82]}
+[done] results/boost/dev/qwen05/train/direct_trainx_nps40.pt 29.1 MB | fwd 65800 tok in 13s = 4902 tok/s, 23.62 q/s | wall 22s

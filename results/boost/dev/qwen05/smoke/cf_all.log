@@ -1,0 +1,3 @@
+== 2026-12-15 02:00:43 model=qwen05 view=cf part=all N=27 budget=16384 hidden=False
+[shard 000] 27 items 27 seqs 2232 tok 0.8s 2903 tok/s 35.12 q/s peak 2.13 GB budget 16384
+[done] results/boost/dev/qwen05/smoke/cf_all.pt 0.0 MB | fwd 2232 tok in 1s = 2903 tok/s, 35.12 q/s | wall 3s

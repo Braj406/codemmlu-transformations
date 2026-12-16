@@ -1,0 +1,30 @@
+[2026-12-15 16:41:19] queue_gate2 started (models: qwen05 qwen15 qwen3); GPU: Quadro P6000, 113 MiB
+[2026-12-15 16:41:22] SKIP  knn_build (output exists)
+[2026-12-15 16:41:22] START knn_qwen05: python boost/extract.py --model qwen05 --view knn --part dev --demos results/boost/gate2/knn_demos_E.json --out results/boost/gate2 --tag base
+[2026-12-15 16:42:25] DONE  knn_qwen05 (1 min)
+[2026-12-15 16:42:25] START knnrand_qwen05: python boost/extract.py --model qwen05 --view knnrand --part dev --demos results/boost/gate2/knn_rand_demos_E.json --out results/boost/gate2 --tag base
+[2026-12-15 16:43:40] DONE  knnrand_qwen05 (1 min)
+[2026-12-15 16:43:40] START lora_qwen05: python boost/lora_train.py --model qwen05 --variant aug --seed 0 --train_uids results/boost/gate2/lora_train_E.json --out results/boost/gate2/qwen05/lora_aug_s0 --eval_init --fixed_ckpt ckpt_100
+[2026-12-15 16:54:01] DONE  lora_qwen05 (10 min)
+[2026-12-15 16:54:01] START compare_after_qwen05: env CUDA_VISIBLE_DEVICES= python boost/gate2_compare.py --models qwen05 --root results/boost/gate2
+[2026-12-15 16:54:10] DONE  compare_after_qwen05 (0 min)
+[2026-12-15 16:54:10] START knn_qwen15: python boost/extract.py --model qwen15 --view knn --part dev --demos results/boost/gate2/knn_demos_E.json --out results/boost/gate2 --tag base
+[2026-12-15 16:57:11] DONE  knn_qwen15 (3 min)
+[2026-12-15 16:57:11] START knnrand_qwen15: python boost/extract.py --model qwen15 --view knnrand --part dev --demos results/boost/gate2/knn_rand_demos_E.json --out results/boost/gate2 --tag base
+[2026-12-15 17:00:29] DONE  knnrand_qwen15 (3 min)
+[2026-12-15 17:00:29] START lora_qwen15: python boost/lora_train.py --model qwen15 --variant aug --seed 0 --train_uids results/boost/gate2/lora_train_E.json --out results/boost/gate2/qwen15/lora_aug_s0 --eval_init --fixed_ckpt ckpt_100
+[2026-12-15 17:23:02] DONE  lora_qwen15 (22 min)
+[2026-12-15 17:23:02] START compare_after_qwen15: env CUDA_VISIBLE_DEVICES= python boost/gate2_compare.py --models qwen05 qwen15 --root results/boost/gate2
+[2026-12-15 17:23:14] DONE  compare_after_qwen15 (0 min)
+[2026-12-15 17:23:14] START knn_qwen3: python boost/extract.py --model qwen3 --view knn --part dev --demos results/boost/gate2/knn_demos_E.json --out results/boost/gate2 --tag base
+[2026-12-15 17:28:41] DONE  knn_qwen3 (5 min)
+[2026-12-15 17:28:41] START knnrand_qwen3: python boost/extract.py --model qwen3 --view knnrand --part dev --demos results/boost/gate2/knn_rand_demos_E.json --out results/boost/gate2 --tag base
+[2026-12-15 17:34:48] DONE  knnrand_qwen3 (6 min)
+[2026-12-15 17:34:48] START lora_qwen3: python boost/lora_train.py --model qwen3 --variant aug --seed 0 --train_uids results/boost/gate2/lora_train_E.json --out results/boost/gate2/qwen3/lora_aug_s0 --eval_init --fixed_ckpt ckpt_100
+[2026-12-15 18:29:35] DONE  lora_qwen3 (54 min)
+[2026-12-15 18:29:35] START compare_after_qwen3: env CUDA_VISIBLE_DEVICES= python boost/gate2_compare.py --models qwen05 qwen15 qwen3 --root results/boost/gate2
+[2026-12-15 18:29:52] DONE  compare_after_qwen3 (0 min)
+[2026-12-15 18:29:52] START compare_final: env CUDA_VISIBLE_DEVICES= python boost/gate2_compare.py --models qwen05 qwen15 qwen3 --root results/boost/gate2
+[2026-12-15 18:30:09] DONE  compare_final (0 min)
+[2026-12-15 18:30:09] DONE gate 2 -> results/boost/gate2/gate2.md
+GATE2_EXIT=0

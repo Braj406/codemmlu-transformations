@@ -1,0 +1,12 @@
+== 2026-12-15 23:59:25 model=qwen3 view=direct part=test N=4970 budget=8192 hidden=False
+[shard 000] 512 items 512 seqs 110787 tok 108.2s 1024 tok/s 4.73 q/s peak 13.34 GB budget 8192
+[shard 001] 512 items 512 seqs 166297 tok 159.4s 1043 tok/s 3.21 q/s peak 13.33 GB budget 8192
+[shard 002] 512 items 512 seqs 215346 tok 203.9s 1056 tok/s 2.51 q/s peak 13.33 GB budget 8192
+[shard 003] 512 items 512 seqs 240174 tok 224.9s 1068 tok/s 2.28 q/s peak 13.64 GB budget 8192
+[shard 004] 512 items 512 seqs 162774 tok 152.3s 1069 tok/s 3.36 q/s peak 13.33 GB budget 8192
+[shard 005] 512 items 512 seqs 73452 tok 70.6s 1041 tok/s 7.25 q/s peak 13.32 GB budget 8192
+[shard 006] 512 items 512 seqs 76185 tok 73.2s 1041 tok/s 7.00 q/s peak 13.31 GB budget 8192
+[shard 007] 512 items 512 seqs 70254 tok 67.9s 1035 tok/s 7.54 q/s peak 13.33 GB budget 8192
+[shard 008] 512 items 512 seqs 75564 tok 72.2s 1046 tok/s 7.09 q/s peak 13.33 GB budget 8192
+[shard 009] 362 items 362 seqs 52622 tok 54.3s 970 tok/s 6.67 q/s peak 13.33 GB budget 8192
+[done] /home/diversity_project/codemmlu/results/boost/qwen3/lora_s0/direct_test.pt 14.1 MB | fwd 1243455 tok in 1187s = 1048 tok/s, 4.19 q/s | wall 1212s

@@ -1,0 +1,158 @@
+{
+ "info": {
+  "qwen05": {
+   "n": 953,
+   "methods": [
+    "b0_zeroshot",
+    "cbstar",
+    "b11_textprior",
+    "b12_artifact_plus",
+    "m1_probe_ans",
+    "m2_probe_opt",
+    "m3_stack_norot",
+    "m4_knn_icl",
+    "b6_knnrand",
+    "m5_lora_aug"
+   ],
+   "sources": {
+    "gate1_predictions": {
+     "src": "/home/diversity_project/codemmlu/results/boost/gate/predictions.csv",
+     "n": 953,
+     "rows": "fold 0 (fit on folds 1-4)"
+    },
+    "m4_knn_icl": {
+     "src": "results/boost/gate2/qwen05/base/knn_dev.pt",
+     "n": 953,
+     "demo_dropped": 0,
+     "demo_cos_median": 0.4068000018596649,
+     "truncated": 0
+    },
+    "b6_knnrand": {
+     "src": "results/boost/gate2/qwen05/base/knnrand_dev.pt",
+     "n": 953,
+     "demo_dropped": 0,
+     "demo_cos_median": null,
+     "truncated": 0
+    },
+    "m5_lora_aug": {
+     "src": "results/boost/gate2/qwen05/lora_aug_s0/dev_logp_ckpt_100.npz",
+     "n": 953,
+     "selection": "fixed:ckpt_100",
+     "n_train": 3622,
+     "best_link": "ckpt_100",
+     "init_vs_b0_agreement": 1.0
+    }
+   },
+   "n_know": 616,
+   "n_nofim": 803
+  },
+  "qwen15": {
+   "n": 953,
+   "methods": [
+    "b0_zeroshot",
+    "cbstar",
+    "b11_textprior",
+    "b12_artifact_plus",
+    "m1_probe_ans",
+    "m2_probe_opt",
+    "m3_stack_norot",
+    "m4_knn_icl",
+    "b6_knnrand",
+    "m5_lora_aug"
+   ],
+   "sources": {
+    "gate1_predictions": {
+     "src": "/home/diversity_project/codemmlu/results/boost/gate/predictions.csv",
+     "n": 953,
+     "rows": "fold 0 (fit on folds 1-4)"
+    },
+    "m4_knn_icl": {
+     "src": "results/boost/gate2/qwen15/base/knn_dev.pt",
+     "n": 953,
+     "demo_dropped": 0,
+     "demo_cos_median": 0.4068000018596649,
+     "truncated": 0
+    },
+    "b6_knnrand": {
+     "src": "results/boost/gate2/qwen15/base/knnrand_dev.pt",
+     "n": 953,
+     "demo_dropped": 0,
+     "demo_cos_median": null,
+     "truncated": 0
+    },
+    "m5_lora_aug": {
+     "src": "results/boost/gate2/qwen15/lora_aug_s0/dev_logp_ckpt_100.npz",
+     "n": 953,
+     "selection": "fixed:ckpt_100",
+     "n_train": 3622,
+     "best_link": "ckpt_100",
+     "init_vs_b0_agreement": 1.0
+    }
+   },
+   "n_know": 616,
+   "n_nofim": 803
+  },
+  "qwen3": {
+   "n": 953,
+   "methods": [
+    "b0_zeroshot",
+    "cbstar",
+    "b11_textprior",
+    "b12_artifact_plus",
+    "m1_probe_ans",
+    "m2_probe_opt",
+    "m3_stack_norot",
+    "m4_knn_icl",
+    "b6_knnrand",
+    "m5_lora_aug"
+   ],
+   "sources": {
+    "gate1_predictions": {
+     "src": "/home/diversity_project/codemmlu/results/boost/gate/predictions.csv",
+     "n": 953,
+     "rows": "fold 0 (fit on folds 1-4)"
+    },
+    "m4_knn_icl": {
+     "src": "results/boost/gate2/qwen3/base/knn_dev.pt",
+     "n": 953,
+     "demo_dropped": 0,
+     "demo_cos_median": 0.4068000018596649,
+     "truncated": 0
+    },
+    "b6_knnrand": {
+     "src": "results/boost/gate2/qwen3/base/knnrand_dev.pt",
+     "n": 953,
+     "demo_dropped": 0,
+     "demo_cos_median": null,
+     "truncated": 0
+    },
+    "m5_lora_aug": {
+     "src": "results/boost/gate2/qwen3/lora_aug_s0/dev_logp_ckpt_100.npz",
+     "n": 953,
+     "selection": "fixed:ckpt_100",
+     "n_train": 3622,
+     "best_link": "ckpt_100",
+     "init_vs_b0_agreement": 1.0
+    }
+   },
+   "n_know": 616,
+   "n_nofim": 803
+  }
+ },
+ "missing": {},
+ "args": {
+  "models": [
+   "qwen05",
+   "qwen15",
+   "qwen3"
+  ],
+  "root": "results/boost/gate2",
+  "part_name": "dev",
+  "lora_dir": "lora_aug_s0",
+  "ckpt": "ckpt_100",
+  "preds": "/home/diversity_project/codemmlu/results/boost/gate/predictions.csv",
+  "out": null,
+  "boot": 10000,
+  "allow_partial": false
+ }
+}

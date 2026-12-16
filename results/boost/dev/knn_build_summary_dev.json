@@ -1,0 +1,100 @@
+{
+ "knn_dropped_per_subset": {
+  "api_frameworks": [
+   0,
+   106
+  ],
+  "code_completion": [
+   0,
+   25
+  ],
+  "code_repair": [
+   0,
+   12
+  ],
+  "dbms_sql": [
+   0,
+   59
+  ],
+  "execution_prediction": [
+   0,
+   509
+  ],
+  "fill_in_the_middle": [
+   0,
+   320
+  ],
+  "others": [
+   0,
+   205
+  ],
+  "programming_syntax": [
+   0,
+   607
+  ],
+  "software_principles": [
+   0,
+   424
+  ]
+ },
+ "knn_cos_quantiles": {
+  "api_frameworks": [
+   0.24,
+   0.404,
+   0.654
+  ],
+  "code_completion": [
+   0.204,
+   0.288,
+   0.455
+  ],
+  "code_repair": [
+   0.386,
+   0.468,
+   0.562
+  ],
+  "dbms_sql": [
+   0.255,
+   0.472,
+   0.734
+  ],
+  "execution_prediction": [
+   0.272,
+   0.413,
+   0.7
+  ],
+  "fill_in_the_middle": [
+   0.261,
+   0.412,
+   0.614
+  ],
+  "others": [
+   0.211,
+   0.339,
+   0.651
+  ],
+  "programming_syntax": [
+   0.247,
+   0.461,
+   0.716
+  ],
+  "software_principles": [
+   0.25,
+   0.408,
+   0.649
+  ]
+ },
+ "rand_dropped": 0,
+ "kshot_mean_demos": 2.8985443317159243,
+ "knn_targets_with_a_candidate_ge_cos_max": 177,
+ "knn_rank_tried_hist": {
+  "0": 2267
+ },
+ "demo_letter_hist_knn": {
+  "B": 584,
+  "C": 551,
+  "A": 572,
+  "D": 558,
+  "E": 2
+ }
+}

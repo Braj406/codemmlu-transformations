@@ -1,0 +1,4 @@
+== 2026-12-15 02:00:14 model=qwen05 view=choicesonly part=pilot_lim30 N=30 budget=16384 hidden=False
+[shard 000] 30 items 30 seqs 2784 tok 1.2s 2257 tok/s 24.32 q/s peak 2.27 GB budget 16384
+[train-part B0 acc] 0.467 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [30, 0.467, 0.874, 0.845]}
+[done] results/boost/dev/qwen05/smoke/choicesonly_pilot_lim30.pt 0.0 MB | fwd 2784 tok in 1s = 2257 tok/s, 24.32 q/s | wall 11s

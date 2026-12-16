@@ -1,0 +1,56 @@
+{
+ "frozen_by": "project lead (approved in the Claude Code session, 2026-12-15: 'We will do step 1 first (freeze the plan) then step 2')",
+ "date": "2026-12-15",
+ "test_gold_opened_before_freeze": false,
+ "primary_methods": [
+  "m5_lora (PRIMARY, trained)",
+  "m3_stack / m3_stack_norot (PRIMARY as pre-registered; gate 1 predicts it fails D-B12)"
+ ],
+ "primary_endpoint": "Delta_micro vs B0 on all TEST items, per model (protocol 6.2)",
+ "success_rule": "protocol 6.2 conditions 1-5 on EACH of qwen05, qwen15, qwen3, incl. D-B12: CI lower bound of Delta vs B12 > 0",
+ "ai_venue_rule": "protocol 6.2: point >= 5.0 AND CI lower vs B0 >= 2.0 on all three models",
+ "m5_config": "boost/lora_train.py defaults (epochs 1, lr 1e-4, chunk 16), train = lora_train minus lora_exclude_v1b, checkpoint ckpt_050 vs ckpt_100 chosen on lora_dev (pre-registered rule); NO change after gate 2",
+ "controls": [
+  "m5_lora_noaug",
+  "m5_lora_lm",
+  "m5_lora_noexec (qwen05)",
+  "m5_lora_s1, m5_lora_s2 (qwen05 seeds)"
+ ],
+ "required_preds": [
+  "m5_lora",
+  "m5_lora_noaug",
+  "m5_lora_lm",
+  "m1_probe_ans",
+  "m2_probe_opt"
+ ],
+ "not_required_note": "m3 (file name depends on whether rot views ran) and m4 (needs the VIEWS stage) are reported if present; a missing one is reported as not run, never silently dropped",
+ "sha256": {
+  "boost/check_equivalence.py": "ff22616f1d70466ab57eb9ff7a17716f35f804f75b24bf1f12f215c1221f13ee",
+  "boost/common.py": "9c5319a1a1a800f5c2553f1e7ae2a25f0500431b2d6ce8ee00eb2f6f4c548323",
+  "boost/evaluate.py": "159b10ef23287b09242a44977ff006d183b1461df1577322ced2764661245297",
+  "boost/extra_m4_knn_icl.py": "4703d7d0559151df48b61180b189f591402dedb00ea4afa1bb010e4d1ebb70f6",
+  "boost/extract.py": "6ecc1ded4c3295a48c7ed0fe00ffa36982faca9443b3acdeadb475f54a31ac6c",
+  "boost/gate2_compare.py": "e38bf1a67a8e49f21623be7be337749875839483747394ff948651e54897522b",
+  "boost/knn_build.py": "63f6e42e8dc46b4cb7676ef48c27e9aa4fbc2ce0f64171993b34817dff08e8c0",
+  "boost/leak_v1b.py": "18103c85bfb52e2417f7ff13144ae246e44792108ca57dffd6dc99323073cbd7",
+  "boost/lora_train.py": "85ce6be93ff6d17d01882751bb9fcbab1e0842de4c12444f183b795d242e51ab",
+  "boost/make_split.py": "8c56b994b00d7c8f7c1e39e1f499cb75bd7995dc788a99cc714baaadb3293666",
+  "boost/methods/m1_probe_ans.py": "d28e49cc738e8797a6404dc01499c43f08b9d4d5a1f0686e3ed08e3955c72fb2",
+  "boost/methods/m2_probe_opt.py": "e268826c12f720c469824a8a97cde8e0ee277733cf4007257fb02c5d24b410ba",
+  "boost/methods/m3_stack.py": "8ded323a48b625346595382c413668892bdd938c6cc5756ee996f05cfcf9a172",
+  "boost/methods/m4_knn_icl.py": "e7122e3c8ddab3799ceaf16da5137d3fe2f93327acacdeaa0229a2faa945b73f",
+  "boost/methods/m5_lora.py": "931bcf1f0aa53ef1e0d93d2432f378bfcd4e01fef80817a43f57bf2aa3bbdc4d",
+  "boost/methods/m5_lora_lm.py": "44b3a3a94c6a944c06cbb42fec17a4579fc173d91dc224e70ca91f28216180f1",
+  "boost/methods/m5_lora_noaug.py": "22dd65e5281d48335d579329e7edeab056f02faf354706d19d565dfdf13f7524",
+  "boost/methods/m5_lora_noexec.py": "3aee8a44dec5e4ee30d04dc10328a7268320a816f89f899c23f258869f0b614f",
+  "boost/methods/test_m5_lora.py": "d8b85a0b80905b179ed9bef2972adf6f5bd58cbcf7dc8b0977db9d31b851c652",
+  "boost/report.py": "251496f997bda51e9f1af23918bdbff4d19232301d4075b0cb99b52f0f4489f8",
+  "boost/run_full.sh": "7375c9abcc0050a68833f8d3bf39dba31af2ae8bfea8ac152ee7e83dc9ef6f3b",
+  "reports/09_boost_protocol.md": "17f74a05447982e2e8eb33a1fa50dd607e3e5dfe622eb8fd9d8b27d6a7feb440",
+  "results/boost/gate/gate.md": "459ed7b66d7526d58fedac2874ca48c5b32d9097bd54d1b285f4f3ae48e70eaf",
+  "results/boost/gate2/gate2.md": "0a28a689d90160ffd4651a3d3a8605cf680f2bb6399e25ba45a182bc4abbdf24",
+  "results/boost/lora_exclude_v1b.json": "a4418bff6117eafedbffc5ad8c4292aaab4885052532e61a8918513af9904e4f",
+  "results/boost/split_v1.json": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4",
+  "results/boost/test_leak_v1b.json": "5f181a614d9830c2d9fb48a5289c913e3534cbbb488e9167d65c2bcfb6321f35"
+ }
+}

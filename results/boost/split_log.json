@@ -1,0 +1,338 @@
+{
+ "excluded_invalid_gold": [
+  "others/k10418"
+ ],
+ "boilerplate": {
+  "api_frameworks": {
+   "n_lines": 1,
+   "examples": [
+    "```"
+   ]
+  },
+  "code_completion": {
+   "n_lines": 3,
+   "examples": [
+    "\"\"\"",
+    "examples:",
+    "for example:"
+   ]
+  },
+  "code_repair": {
+   "n_lines": 1,
+   "examples": [
+    "1 import java.util.*;"
+   ]
+  },
+  "dbms_sql": {
+   "n_lines": 0,
+   "examples": []
+  },
+  "execution_prediction": {
+   "n_lines": 234,
+   "examples": [
+    "\"\"\"",
+    "* actual solution is at the top",
+    "* built using chelper plug-in"
+   ]
+  },
+  "fill_in_the_middle": {
+   "n_lines": 71,
+   "examples": [
+    "\"\"\"",
+    "@functools.lru_cache(none)",
+    "_______________"
+   ]
+  },
+  "others": {
+   "n_lines": 3,
+   "examples": [
+    "what is the output of this program?",
+    "{",
+    "}"
+   ]
+  },
+  "programming_syntax": {
+   "n_lines": 34,
+   "examples": [
+    "#include <iostream>",
+    "#include <stdio.h>",
+    "#include <string>"
+   ]
+  },
+  "software_principles": {
+   "n_lines": 20,
+   "examples": [
+    "#include <bits/stdc++.h>",
+    "#include<stdio.h>",
+    "#include<string.h>"
+   ]
+  }
+ },
+ "rule_c": {
+  "threshold": 0.8,
+  "minhash_candidates": 817044,
+  "verified_pairs": 4253
+ },
+ "groups": {
+  "n_groups": 16774,
+  "size_hist": {
+   "1": 14621,
+   "2": 1602,
+   "3": 327,
+   "4": 145,
+   "5": 37,
+   "6": 27,
+   "7": 5,
+   "8": 6,
+   "9": 1,
+   "10": 1,
+   "12": 1,
+   "30": 1
+  },
+  "largest": 30,
+  "n_cross_subset": 43,
+  "cross_subset_pairs": {
+   "dbms_sql | software_principles": 4,
+   "dbms_sql | others": 1,
+   "dbms_sql | programming_syntax | software_principles": 1,
+   "others | programming_syntax": 18,
+   "others | software_principles": 4,
+   "others | programming_syntax | software_principles": 1,
+   "programming_syntax | software_principles": 14
+  },
+  "cross_subset_sizes": {
+   "3": 10,
+   "2": 30,
+   "12": 1,
+   "4": 1,
+   "8": 1
+  }
+ },
+ "refers_letters": {
+  "count": 705,
+  "frac": 0.035468128993308846,
+  "examples": [
+   [
+    "api_frameworks/k00266",
+    "All of the above"
+   ],
+   [
+    "api_frameworks/k00268",
+    "None of the above"
+   ],
+   [
+    "api_frameworks/k00269",
+    "None of above"
+   ],
+   [
+    "api_frameworks/k00270",
+    "None of the above."
+   ],
+   [
+    "api_frameworks/k00271",
+    "All of the above."
+   ],
+   [
+    "api_frameworks/k00281",
+    "None of the above"
+   ],
+   [
+    "api_frameworks/k00286",
+    "All of the above"
+   ],
+   [
+    "api_frameworks/k00290",
+    "None of the above"
+   ],
+   [
+    "api_frameworks/k00291",
+    "Both of the above."
+   ],
+   [
+    "api_frameworks/k00293",
+    "Both of the above"
+   ]
+  ]
+ },
+ "summary": [
+  {
+   "subset": "api_frameworks",
+   "n": 701,
+   "train": 526,
+   "test": 175,
+   "train_x": 526,
+   "rotsub": 200,
+   "testsub": 52,
+   "lora_train": 420,
+   "lora_dev": 106,
+   "refers": 114,
+   "tok_trainx": 50012,
+   "tok_test": 16649
+  },
+  {
+   "subset": "code_completion",
+   "n": 164,
+   "train": 123,
+   "test": 41,
+   "train_x": 123,
+   "rotsub": 123,
+   "testsub": 20,
+   "lora_train": 97,
+   "lora_dev": 25,
+   "refers": 0,
+   "tok_trainx": 51469,
+   "tok_test": 17012
+  },
+  {
+   "subset": "code_repair",
+   "n": 76,
+   "train": 57,
+   "test": 19,
+   "train_x": 57,
+   "rotsub": 57,
+   "testsub": 19,
+   "lora_train": 45,
+   "lora_dev": 12,
+   "refers": 0,
+   "tok_trainx": 19325,
+   "tok_test": 4955
+  },
+  {
+   "subset": "dbms_sql",
+   "n": 389,
+   "train": 292,
+   "test": 97,
+   "train_x": 292,
+   "rotsub": 197,
+   "testsub": 29,
+   "lora_train": 232,
+   "lora_dev": 59,
+   "refers": 31,
+   "tok_trainx": 39214,
+   "tok_test": 13229
+  },
+  {
+   "subset": "execution_prediction",
+   "n": 6006,
+   "train": 4503,
+   "test": 1503,
+   "train_x": 2500,
+   "rotsub": 200,
+   "testsub": 451,
+   "lora_train": 601,
+   "lora_dev": 150,
+   "refers": 0,
+   "tok_trainx": 1092500,
+   "tok_test": 602350
+  },
+  {
+   "subset": "fill_in_the_middle",
+   "n": 2129,
+   "train": 1597,
+   "test": 532,
+   "train_x": 1597,
+   "rotsub": 200,
+   "testsub": 160,
+   "lora_train": 600,
+   "lora_dev": 150,
+   "refers": 1,
+   "tok_trainx": 623125,
+   "tok_test": 212744
+  },
+  {
+   "subset": "others",
+   "n": 1370,
+   "train": 1024,
+   "test": 346,
+   "train_x": 1024,
+   "rotsub": 196,
+   "testsub": 104,
+   "lora_train": 587,
+   "lora_dev": 146,
+   "refers": 161,
+   "tok_trainx": 135829,
+   "tok_test": 47474
+  },
+  {
+   "subset": "programming_syntax",
+   "n": 6216,
+   "train": 4666,
+   "test": 1550,
+   "train_x": 3008,
+   "rotsub": 203,
+   "testsub": 452,
+   "lora_train": 608,
+   "lora_dev": 153,
+   "refers": 195,
+   "tok_trainx": 419382,
+   "tok_test": 220945
+  },
+  {
+   "subset": "software_principles",
+   "n": 2826,
+   "train": 2119,
+   "test": 707,
+   "train_x": 2118,
+   "rotsub": 205,
+   "testsub": 213,
+   "lora_train": 608,
+   "lora_dev": 152,
+   "refers": 203,
+   "tok_trainx": 324511,
+   "tok_test": 108927
+  },
+  {
+   "n": 19877,
+   "train": 14907,
+   "test": 4970,
+   "train_x": 11245,
+   "rotsub": 1581,
+   "testsub": 1500,
+   "lora_train": 3798,
+   "lora_dev": 953,
+   "refers": 705,
+   "tok_trainx": 2755367,
+   "tok_test": 1244285,
+   "subset": "TOTAL"
+  }
+ ],
+ "sha256_split_v1": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4",
+ "leak_near_dup_free": {
+  "api_frameworks": [
+   166,
+   175
+  ],
+  "code_completion": [
+   41,
+   41
+  ],
+  "code_repair": [
+   18,
+   19
+  ],
+  "dbms_sql": [
+   90,
+   97
+  ],
+  "execution_prediction": [
+   1155,
+   1503
+  ],
+  "fill_in_the_middle": [
+   517,
+   532
+  ],
+  "others": [
+   311,
+   346
+  ],
+  "programming_syntax": [
+   1334,
+   1550
+  ],
+  "software_principles": [
+   642,
+   707
+  ]
+ }
+}

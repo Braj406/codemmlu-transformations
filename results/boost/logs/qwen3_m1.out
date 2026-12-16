@@ -1,0 +1,78 @@
+  pca fold=0 P=a 7.2s
+  pca fold=1 P=a 6.4s
+  pca fold=2 P=a 6.6s
+  pca fold=3 P=a 6.5s
+  pca fold=4 P=a 6.4s
+  pca fold=0 P=p 6.4s
+  pca fold=1 P=p 6.4s
+  pca fold=2 P=p 6.4s
+  pca fold=3 P=p 6.5s
+  pca fold=4 P=p 6.4s
+  logp+lens+hid|P=a|S=L0|lam=0.0001             acc=0.5481 ce=1.1119
+  logp+lens+hid|P=a|S=L0|lam=0.001              acc=0.5464 ce=1.1146
+  logp+lens+hid|P=a|S=L0|lam=0.01               acc=0.5522 ce=1.0853
+  logp+lens+hid|P=a|S=L0|lam=0.1                acc=0.5640 ce=1.0288
+  logp+lens+hid|P=a|S=L1|lam=0.0001             acc=0.5571 ce=1.1056
+  logp+lens+hid|P=a|S=L1|lam=0.001              acc=0.5574 ce=1.0957
+  logp+lens+hid|P=a|S=L1|lam=0.01               acc=0.5601 ce=1.0737
+  logp+lens+hid|P=a|S=L1|lam=0.1                acc=0.5742 ce=1.0166
+  logp+lens+hid|P=a|S=L2|lam=0.0001             acc=0.5698 ce=1.0730
+  logp+lens+hid|P=a|S=L2|lam=0.001              acc=0.5724 ce=1.0719
+  logp+lens+hid|P=a|S=L2|lam=0.01               acc=0.5757 ce=1.0409
+  logp+lens+hid|P=a|S=L2|lam=0.1                acc=0.5843 ce=0.9951
+  logp+lens+hid|P=a|S=L3|lam=0.0001             acc=0.5797 ce=1.0571
+  logp+lens+hid|P=a|S=L3|lam=0.001              acc=0.5784 ce=1.0588
+  logp+lens+hid|P=a|S=L3|lam=0.01               acc=0.5804 ce=1.0331
+  logp+lens+hid|P=a|S=L3|lam=0.1                acc=0.5876 ce=0.9890
+  logp+lens+hid|P=a|S=L4|lam=0.0001             acc=0.5849 ce=1.0318
+  logp+lens+hid|P=a|S=L4|lam=0.001              acc=0.5880 ce=1.0251
+  logp+lens+hid|P=a|S=L4|lam=0.01               acc=0.5891 ce=1.0049
+  logp+lens+hid|P=a|S=L4|lam=0.1                acc=0.5928 ce=0.9709
+  logp+lens+hid|P=a|S=L5|lam=0.0001             acc=0.5727 ce=1.0572
+  logp+lens+hid|P=a|S=L5|lam=0.001              acc=0.5740 ce=1.0529
+  logp+lens+hid|P=a|S=L5|lam=0.01               acc=0.5742 ce=1.0294
+  logp+lens+hid|P=a|S=L5|lam=0.1                acc=0.5839 ce=0.9869
+  logp+lens+hid|P=a|S=mid3|lam=0.0001           acc=0.5625 ce=1.2145
+  logp+lens+hid|P=a|S=mid3|lam=0.001            acc=0.5640 ce=1.2064
+  logp+lens+hid|P=a|S=mid3|lam=0.01             acc=0.5706 ce=1.1204
+  logp+lens+hid|P=a|S=mid3|lam=0.1              acc=0.5889 ce=0.9937
+  logp+lens+hid|P=a|S=all6|lam=0.0001           acc=0.5525 ce=1.3927
+  logp+lens+hid|P=a|S=all6|lam=0.001            acc=0.5558 ce=1.3561
+  logp+lens+hid|P=a|S=all6|lam=0.01             acc=0.5592 ce=1.2085
+  logp+lens+hid|P=a|S=all6|lam=0.1              acc=0.5867 ce=0.9928
+  logp+lens+hid|P=p|S=L0|lam=0.0001             acc=0.5469 ce=1.1106
+  logp+lens+hid|P=p|S=L0|lam=0.001              acc=0.5491 ce=1.1087
+  logp+lens+hid|P=p|S=L0|lam=0.01               acc=0.5534 ce=1.0823
+  logp+lens+hid|P=p|S=L0|lam=0.1                acc=0.5692 ce=1.0254
+  logp+lens+hid|P=p|S=L1|lam=0.0001             acc=0.5728 ce=1.0829
+  logp+lens+hid|P=p|S=L1|lam=0.001              acc=0.5743 ce=1.0739
+  logp+lens+hid|P=p|S=L1|lam=0.01               acc=0.5758 ce=1.0469
+  logp+lens+hid|P=p|S=L1|lam=0.1                acc=0.5808 ce=0.9984
+  logp+lens+hid|P=p|S=L2|lam=0.0001             acc=0.5852 ce=1.0439
+  logp+lens+hid|P=p|S=L2|lam=0.001              acc=0.5855 ce=1.0391
+  logp+lens+hid|P=p|S=L2|lam=0.01               acc=0.5884 ce=1.0081
+  logp+lens+hid|P=p|S=L2|lam=0.1                acc=0.5916 ce=0.9719
+  logp+lens+hid|P=p|S=L3|lam=0.0001             acc=0.5756 ce=1.0576
+  logp+lens+hid|P=p|S=L3|lam=0.001              acc=0.5744 ce=1.0518
+  logp+lens+hid|P=p|S=L3|lam=0.01               acc=0.5763 ce=1.0263
+  logp+lens+hid|P=p|S=L3|lam=0.1                acc=0.5883 ce=0.9846
+  logp+lens+hid|P=p|S=L4|lam=0.0001             acc=0.5692 ce=1.0438
+  logp+lens+hid|P=p|S=L4|lam=0.001              acc=0.5750 ce=1.0345
+  logp+lens+hid|P=p|S=L4|lam=0.01               acc=0.5758 ce=1.0062
+  logp+lens+hid|P=p|S=L4|lam=0.1                acc=0.5884 ce=0.9749
+  logp+lens+hid|P=p|S=L5|lam=0.0001             acc=0.5666 ce=1.0410
+  logp+lens+hid|P=p|S=L5|lam=0.001              acc=0.5667 ce=1.0420
+  logp+lens+hid|P=p|S=L5|lam=0.01               acc=0.5718 ce=1.0163
+  logp+lens+hid|P=p|S=L5|lam=0.1                acc=0.5818 ce=0.9842
+  logp+lens+hid|P=p|S=mid3|lam=0.0001           acc=0.5700 ce=1.1715
+  logp+lens+hid|P=p|S=mid3|lam=0.001            acc=0.5699 ce=1.1745
+  logp+lens+hid|P=p|S=mid3|lam=0.01             acc=0.5749 ce=1.0959
+  logp+lens+hid|P=p|S=mid3|lam=0.1              acc=0.5945 ce=0.9716
+  logp+lens+hid|P=p|S=all6|lam=0.0001           acc=0.5656 ce=1.3770
+  logp+lens+hid|P=p|S=all6|lam=0.001            acc=0.5638 ce=1.3486
+  logp+lens+hid|P=p|S=all6|lam=0.01             acc=0.5734 ce=1.1815
+  logp+lens+hid|P=p|S=all6|lam=0.1              acc=0.5918 ce=0.9746
+  grid of 64 cfgs x 5 folds: 514.9s
+  logp+lens+hid|P=p|S=mid3|lam=1                acc=0.5822 ce=1.0010 (23.8s)
+[qwen3] selected logp+lens+hid|P=p|S=mid3|lam=0.1 CV acc=0.5945 (B0 TRAIN_X 0.5631)
+wrote /home/diversity_project/codemmlu/results/boost/qwen3/preds/m1_probe_ans.npz (613s)

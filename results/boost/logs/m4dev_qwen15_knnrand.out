@@ -1,0 +1,10 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+device=cpu dtype=torch.float16 gpu=cpu
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+== 2026-12-15 03:03:15 model=qwen15 view=knnrand part=trainx_nps40 N=317 budget=16384 hidden=False
+[shard 000] 317 items 317 seqs 131622 tok 441.5s 298 tok/s 0.72 q/s peak 0.00 GB budget 16384
+[train-part B0 acc] 0.464 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [40, 0.725, 0.999, 0.999], "code_completion": [25, 0.24, 0.999, 0.999], "code_repair": [12, 0.167, 0.999, 0.999], "dbms_sql": [40, 0.8, 0.999, 0.998], "execution_prediction": [40, 0.5, 0.999, 0.999], "fill_in_the_middle": [40, 0.325, 0.999, 0.999], "others": [40, 0.425, 0.999, 0.999], "programming_syntax": [40, 0.325, 1.0, 0.999], "software_principles": [40, 0.375, 0.999, 0.997]}
+[done] results/boost/dev/qwen15/train/knnrand_trainx_nps40.pt 0.1 MB | fwd 131622 tok in 441s = 298 tok/s, 0.72 q/s | wall 451s

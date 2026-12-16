@@ -1,0 +1,117 @@
+{
+ "what": "M5 CPU dev check, qwen05, TRAIN only. LoRA trained on lora_train items (folds 1-4), scored on 317 TRAIN_X fold-0 items (dev nps40); B0 = harness direct view on the same items. Paired cluster bootstrap over near-dup groups.",
+ "b0_acc": 0.2902,
+ "n512_32steps": {
+  "aug/ckpt_050": {
+   "acc": 0.2713,
+   "delta_pts": -1.89,
+   "ci95_pts": [
+    -7.32,
+    3.51
+   ],
+   "bal_letter_acc": 0.3147
+  },
+  "aug/ckpt_100": {
+   "acc": 0.2902,
+   "delta_pts": 0.0,
+   "ci95_pts": [
+    -5.63,
+    5.73
+   ],
+   "bal_letter_acc": 0.3026
+  },
+  "aug/init": {
+   "acc": 0.2902,
+   "delta_pts": 0.0,
+   "ci95_pts": [
+    0.0,
+    0.0
+   ],
+   "bal_letter_acc": 0.2783
+  },
+  "lm/ckpt_050": {
+   "acc": 0.2587,
+   "delta_pts": -3.15,
+   "ci95_pts": [
+    -9.03,
+    2.82
+   ],
+   "bal_letter_acc": 0.3081
+  },
+  "lm/ckpt_100": {
+   "acc": 0.2934,
+   "delta_pts": 0.32,
+   "ci95_pts": [
+    -5.66,
+    6.35
+   ],
+   "bal_letter_acc": 0.2798
+  },
+  "noaug/ckpt_050": {
+   "acc": 0.3091,
+   "delta_pts": 1.89,
+   "ci95_pts": [
+    -3.64,
+    7.42
+   ],
+   "bal_letter_acc": 0.3172
+  },
+  "noaug/ckpt_100": {
+   "acc": 0.3596,
+   "delta_pts": 6.94,
+   "ci95_pts": [
+    0.63,
+    13.42
+   ],
+   "bal_letter_acc": 0.3827
+  }
+ },
+ "n1024_64steps": {
+  "aug/ckpt_050": {
+   "acc": 0.3565,
+   "delta_pts": 6.62,
+   "ci95_pts": [
+    0.64,
+    12.66
+   ],
+   "bal_letter_acc": 0.312
+  },
+  "aug/ckpt_100": {
+   "acc": 0.3785,
+   "delta_pts": 8.83,
+   "ci95_pts": [
+    3.17,
+    14.65
+   ],
+   "bal_letter_acc": 0.3603
+  },
+  "noaug/ckpt_050": {
+   "acc": 0.3502,
+   "delta_pts": 5.99,
+   "ci95_pts": [
+    0.31,
+    11.54
+   ],
+   "bal_letter_acc": 0.3316
+  },
+  "noaug/ckpt_100": {
+   "acc": 0.4038,
+   "delta_pts": 11.36,
+   "ci95_pts": [
+    5.03,
+    17.72
+   ],
+   "bal_letter_acc": 0.3824
+  }
+ },
+ "cb_proxy_5fold_grouped_cv_on_same_317": {
+  "group_x_letter_bias_calibration_l2_1e-2": 0.3691,
+  "label_free_batch_calibration": 0.2839
+ },
+ "caveats": [
+  "full GPU run uses ~3.8k items / 238 steps; dev used 512-1024 items (32-64 steps), so absolute gains are not predictive",
+  "lm control (b) only run at 512 items",
+  "CB proxy fit on ~250 items per fold vs LoRA on 1024 separate items: not data-matched",
+  "noaug > aug on dev (0.404 vs 0.379, CIs overlap); framing rule would label M5 an in-distribution FT upper bound if this holds on TEST"
+ ]
+}

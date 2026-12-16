@@ -1,0 +1,600 @@
+{
+ "method": "m2_probe_opt",
+ "model": "qwen05",
+ "dev": true,
+ "selected": {
+  "key": "mlp_S2_wd1e-02",
+  "S": [
+   2
+  ],
+  "kind": "mlp",
+  "wd": 0.01,
+  "cv_acc": 0.4637223974763407,
+  "cv_ce": 1.7938097715377808,
+  "at_grid_edge": false
+ },
+ "cv_table": [
+  {
+   "key": "linear_S0_wd1e-04",
+   "S": [
+    0
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.41009463722397477,
+   "cv_ce": 1.346522569656372
+  },
+  {
+   "key": "linear_S0_wd1e-03",
+   "S": [
+    0
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.41009463722397477,
+   "cv_ce": 1.3464324474334717
+  },
+  {
+   "key": "linear_S0_wd1e-02",
+   "S": [
+    0
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.41009463722397477,
+   "cv_ce": 1.345534324645996
+  },
+  {
+   "key": "linear_S0_wd1e-01",
+   "S": [
+    0
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.4195583596214511,
+   "cv_ce": 1.336409330368042
+  },
+  {
+   "key": "linear_S1_wd1e-04",
+   "S": [
+    1
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.39747634069400634,
+   "cv_ce": 1.50623619556427
+  },
+  {
+   "key": "linear_S1_wd1e-03",
+   "S": [
+    1
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.39747634069400634,
+   "cv_ce": 1.5061079263687134
+  },
+  {
+   "key": "linear_S1_wd1e-02",
+   "S": [
+    1
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.39747634069400634,
+   "cv_ce": 1.5048404932022095
+  },
+  {
+   "key": "linear_S1_wd1e-01",
+   "S": [
+    1
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.40063091482649843,
+   "cv_ce": 1.4926249980926514
+  },
+  {
+   "key": "linear_S2_wd1e-04",
+   "S": [
+    2
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.4416403785488959,
+   "cv_ce": 1.33383047580719
+  },
+  {
+   "key": "linear_S2_wd1e-03",
+   "S": [
+    2
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.4416403785488959,
+   "cv_ce": 1.3337454795837402
+  },
+  {
+   "key": "linear_S2_wd1e-02",
+   "S": [
+    2
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.444794952681388,
+   "cv_ce": 1.3329073190689087
+  },
+  {
+   "key": "linear_S2_wd1e-01",
+   "S": [
+    2
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.4353312302839117,
+   "cv_ce": 1.3252228498458862
+  },
+  {
+   "key": "linear_S3_wd1e-04",
+   "S": [
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.42586750788643535,
+   "cv_ce": 1.4328197240829468
+  },
+  {
+   "key": "linear_S3_wd1e-03",
+   "S": [
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.42586750788643535,
+   "cv_ce": 1.432700753211975
+  },
+  {
+   "key": "linear_S3_wd1e-02",
+   "S": [
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.42902208201892744,
+   "cv_ce": 1.431523323059082
+  },
+  {
+   "key": "linear_S3_wd1e-01",
+   "S": [
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.4227129337539432,
+   "cv_ce": 1.4197717905044556
+  },
+  {
+   "key": "linear_S4_wd1e-04",
+   "S": [
+    4
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.4353312302839117,
+   "cv_ce": 1.3467292785644531
+  },
+  {
+   "key": "linear_S4_wd1e-03",
+   "S": [
+    4
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.4353312302839117,
+   "cv_ce": 1.3466459512710571
+  },
+  {
+   "key": "linear_S4_wd1e-02",
+   "S": [
+    4
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.4384858044164038,
+   "cv_ce": 1.3458237648010254
+  },
+  {
+   "key": "linear_S4_wd1e-01",
+   "S": [
+    4
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.43217665615141954,
+   "cv_ce": 1.3376693725585938
+  },
+  {
+   "key": "linear_S5_wd1e-04",
+   "S": [
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.4384858044164038,
+   "cv_ce": 1.3414497375488281
+  },
+  {
+   "key": "linear_S5_wd1e-03",
+   "S": [
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.4384858044164038,
+   "cv_ce": 1.3413456678390503
+  },
+  {
+   "key": "linear_S5_wd1e-02",
+   "S": [
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.4353312302839117,
+   "cv_ce": 1.3403164148330688
+  },
+  {
+   "key": "linear_S5_wd1e-01",
+   "S": [
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.4353312302839117,
+   "cv_ce": 1.3306300640106201
+  },
+  {
+   "key": "linear_S1-2-3_wd1e-04",
+   "S": [
+    1,
+    2,
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.4069400630914827,
+   "cv_ce": 1.7962603569030762
+  },
+  {
+   "key": "linear_S1-2-3_wd1e-03",
+   "S": [
+    1,
+    2,
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.4069400630914827,
+   "cv_ce": 1.7957969903945923
+  },
+  {
+   "key": "linear_S1-2-3_wd1e-02",
+   "S": [
+    1,
+    2,
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.4069400630914827,
+   "cv_ce": 1.7912249565124512
+  },
+  {
+   "key": "linear_S1-2-3_wd1e-01",
+   "S": [
+    1,
+    2,
+    3
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.4037854889589905,
+   "cv_ce": 1.7465447187423706
+  },
+  {
+   "key": "linear_S0-1-2-3-4-5_wd1e-04",
+   "S": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.0001,
+   "cv_acc": 0.43217665615141954,
+   "cv_ce": 1.977294683456421
+  },
+  {
+   "key": "linear_S0-1-2-3-4-5_wd1e-03",
+   "S": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.001,
+   "cv_acc": 0.43217665615141954,
+   "cv_ce": 1.9763405323028564
+  },
+  {
+   "key": "linear_S0-1-2-3-4-5_wd1e-02",
+   "S": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.01,
+   "cv_acc": 0.43217665615141954,
+   "cv_ce": 1.9668800830841064
+  },
+  {
+   "key": "linear_S0-1-2-3-4-5_wd1e-01",
+   "S": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "linear",
+   "wd": 0.1,
+   "cv_acc": 0.41324921135646686,
+   "cv_ce": 1.875387191772461
+  },
+  {
+   "key": "mlp_S2_wd1e-04",
+   "S": [
+    2
+   ],
+   "kind": "mlp",
+   "wd": 0.0001,
+   "cv_acc": 0.4605678233438486,
+   "cv_ce": 2.084738254547119
+  },
+  {
+   "key": "mlp_S2_wd1e-03",
+   "S": [
+    2
+   ],
+   "kind": "mlp",
+   "wd": 0.001,
+   "cv_acc": 0.4605678233438486,
+   "cv_ce": 2.054877996444702
+  },
+  {
+   "key": "mlp_S2_wd1e-02",
+   "S": [
+    2
+   ],
+   "kind": "mlp",
+   "wd": 0.01,
+   "cv_acc": 0.4637223974763407,
+   "cv_ce": 1.7938097715377808
+  },
+  {
+   "key": "mlp_S2_wd1e-01",
+   "S": [
+    2
+   ],
+   "kind": "mlp",
+   "wd": 0.1,
+   "cv_acc": 0.45425867507886436,
+   "cv_ce": 1.3620301485061646
+  }
+ ],
+ "grid_edge_log": [],
+ "at_grid_edge": false,
+ "m1_single_layer": null,
+ "m1_source": null,
+ "layers_abs": [
+  6,
+  12,
+  15,
+  18,
+  21,
+  24
+ ],
+ "pca_k": 512,
+ "hyper": {
+  "lr": 0.001,
+  "epochs": 30,
+  "mlp_hidden": 256,
+  "mlp_dropout": 0.1,
+  "mlp_batch": 256,
+  "seed": 0
+ },
+ "deviations": [
+  "M1's best single layer was not available, so all 6 single layers were in M2's grid (superset of the registered grid; still selected by train CV only)."
+ ],
+ "report": {
+  "train_cv": {
+   "b0_acc": 0.2902208201892745,
+   "m2_oof_acc": 0.4637223974763407,
+   "m2_oof_ce": 1.7938097715377808,
+   "b0_balanced_letter_acc": 0.27825316475202055,
+   "m2_balanced_letter_acc": 0.45516922338051247,
+   "gold_hist": [
+    110,
+    69,
+    81,
+    57,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "b0_pred_hist": [
+    74,
+    17,
+    151,
+    75,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "m2_pred_hist": [
+    98,
+    73,
+    84,
+    62,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "per_subset": {
+    "api_frameworks": {
+     "n": 40,
+     "b0": 0.475,
+     "m2_oof": 0.45,
+     "ref_calib": 0.325
+    },
+    "code_completion": {
+     "n": 25,
+     "b0": 0.36,
+     "m2_oof": 0.52,
+     "ref_calib": 0.4
+    },
+    "code_repair": {
+     "n": 12,
+     "b0": 0.25,
+     "m2_oof": 0.9166666666666666,
+     "ref_calib": 0.25
+    },
+    "dbms_sql": {
+     "n": 40,
+     "b0": 0.425,
+     "m2_oof": 0.325,
+     "ref_calib": 0.325
+    },
+    "execution_prediction": {
+     "n": 40,
+     "b0": 0.1,
+     "m2_oof": 0.75,
+     "ref_calib": 0.425
+    },
+    "fill_in_the_middle": {
+     "n": 40,
+     "b0": 0.2,
+     "m2_oof": 0.7,
+     "ref_calib": 0.4
+    },
+    "others": {
+     "n": 40,
+     "b0": 0.175,
+     "m2_oof": 0.325,
+     "ref_calib": 0.35
+    },
+    "programming_syntax": {
+     "n": 40,
+     "b0": 0.3,
+     "m2_oof": 0.3,
+     "ref_calib": 0.35
+    },
+    "software_principles": {
+     "n": 40,
+     "b0": 0.325,
+     "m2_oof": 0.225,
+     "ref_calib": 0.4
+    }
+   },
+   "ref_calib_groupbias_oof_acc": 0.3659305993690852,
+   "ref_calib_balanced_letter_acc": 0.3142587841291121
+  },
+  "loso_trainx": {
+   "api_frameworks": {
+    "n": 40,
+    "b0": 0.475,
+    "m2_loso": 0.4,
+    "m2_in_dist_oof": 0.45
+   },
+   "code_completion": {
+    "n": 25,
+    "b0": 0.36,
+    "m2_loso": 0.24,
+    "m2_in_dist_oof": 0.52
+   },
+   "code_repair": {
+    "n": 12,
+    "b0": 0.25,
+    "m2_loso": 0.75,
+    "m2_in_dist_oof": 0.9166666666666666
+   },
+   "dbms_sql": {
+    "n": 40,
+    "b0": 0.425,
+    "m2_loso": 0.425,
+    "m2_in_dist_oof": 0.325
+   },
+   "execution_prediction": {
+    "n": 40,
+    "b0": 0.1,
+    "m2_loso": 0.275,
+    "m2_in_dist_oof": 0.75
+   },
+   "fill_in_the_middle": {
+    "n": 40,
+    "b0": 0.2,
+    "m2_loso": 0.425,
+    "m2_in_dist_oof": 0.7
+   },
+   "others": {
+    "n": 40,
+    "b0": 0.175,
+    "m2_loso": 0.3,
+    "m2_in_dist_oof": 0.325
+   },
+   "programming_syntax": {
+    "n": 40,
+    "b0": 0.3,
+    "m2_loso": 0.25,
+    "m2_in_dist_oof": 0.3
+   },
+   "software_principles": {
+    "n": 40,
+    "b0": 0.325,
+    "m2_loso": 0.225,
+    "m2_in_dist_oof": 0.225
+   }
+  }
+ },
+ "runtime_s": 4.32730507850647,
+ "inputs": {
+  "direct_trainx_nps40.pt": "30522640:2026-12-15 01:54:21"
+ },
+ "test_logp_is": "refit on all TRAIN_X",
+ "extra_keys": {
+  "test_logp_foldavg": "renormalised mean of 5 fold-model log-probs (M3 TEST input)",
+  "loso_test_logp": "model trained without the item's own subset"
+ },
+ "written": "2026-12-15 03:03:07",
+ "split_sha256": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4"
+}

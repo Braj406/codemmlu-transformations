@@ -1,0 +1,4 @@
+== 2026-12-15 04:42:44 model=qwen3 view=knnrand part=trainx_nps40 N=317 budget=8192 hidden=False
+[shard 000] 317 items 317 seqs 131622 tok 739.1s 178 tok/s 0.43 q/s peak 0.00 GB budget 8192
+[train-part B0 acc] 0.552 | per subset (n, acc, median mass, p10 mass): {"api_frameworks": [40, 0.8, 0.999, 0.997], "code_completion": [25, 0.56, 0.998, 0.998], "code_repair": [12, 0.5, 0.999, 0.998], "dbms_sql": [40, 0.55, 0.999, 0.994], "execution_prediction": [40, 0.45, 0.999, 0.998], "fill_in_the_middle": [40, 0.625, 0.999, 0.998], "others": [40, 0.525, 0.998, 0.997], "programming_syntax": [40, 0.425, 0.999, 0.999], "software_principles": [40, 0.5, 0.998, 0.996]}
+[done] results/boost/dev/qwen3/train/knnrand_trainx_nps40.pt 0.1 MB | fwd 131622 tok in 739s = 178 tok/s, 0.43 q/s | wall 748s

@@ -1,0 +1,3 @@
+== 2026-12-16 02:48:30 model=qwen3 view=direct part=mmlu_cs N=412 budget=8192 hidden=False
+[shard 000] 412 items 412 seqs 57075 tok 55.3s 1032 tok/s 7.45 q/s peak 13.32 GB budget 8192
+[done] /home/diversity_project/codemmlu/results/boost/qwen3/lora_lm_s0/direct_mmlu_cs.pt 1.2 MB | fwd 57075 tok in 55s = 1032 tok/s, 7.45 q/s | wall 70s

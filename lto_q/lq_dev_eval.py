@@ -33,6 +33,16 @@ Steps (prereg section in brackets):
                 CI lower bound > 0; WEAK: AUC >= 0.55 otherwise; NO_GO: AUC < 0.55). Secondaries / per-subset / control
                 cannot change it.
 Writes <out>/report.json, report.md, dev_scores.npz. Official run refuses if <out>/report.json exists (scored once).
+
+P2 (results/lto_q/LTO_PREREG_P2.json, qwen05 / qwen3, identical recipe):
+  python lto_q/lq_dev_eval.py --model qwen05 --prereg P2    # -> results/lto_q/dev_test_qwen05/report.{json,md}
+Per-model defaults (lq_models.paths): DEV run gen/<m>/dev_e_m768_k4, capture dev_test_<m>/capture_<m>_dev_e,
+classifiers classifiers/<m>_e_* verified against classifiers/FROZEN_DEV_P2_<m>.json, B0 direct from
+results/boost/<m>/base/direct_trainx.pt, leak check against gen/<m>/pool_e_m768_k4. Rule = P2 rule_per_model (same
+thresholds as P1). The shuffled-label control is reported per the P2 control_interpretation_note as a
+'between-question-only' reference (not expected at 0.5); primary - control within-q AUC is reported with a paired
+question bootstrap. It does not change the verdict. No TRAIN-CV reference exists for P2 models (none is computed).
+Defaults --model qwen15 --prereg P1 = the P1 run above.
 """
 import os
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -47,6 +57,7 @@ import lq_common as Q                # noqa: E402
 Q.guard_test_gold()
 import lq_scale_analysis as SA       # noqa: E402
 import lq_train_classifiers as T     # noqa: E402
+import lq_models as LM               # noqa: E402
 
 K = SA.K
 OUT = os.path.join(Q.RES, "dev_test")
@@ -56,13 +67,32 @@ SHORT = {"qwen15_e_readout_lrm_lrmtrain1500_v1": "readout/lrm (PRIMARY)",
          "qwen15_e_full_mean_lrm_lrmtrain1500_v1": "full_mean/lrm (secondary)",
          "qwen15_e_readout_lrm_lrmtrain1500_SHUFFLED_ctrl_v1": "readout/lrm SHUFFLED labels (neg. control)"}
 NONLAT = ["conf", "mean_tok_lp", "cot_len", "b0_conf"]
+MODEL, PREREG_KEY, PRIMARY, CONTROL = "qwen15", "P1", T.PRIMARY, T.CONTROL     # set by main() (--model / --prereg)
 
 
-def load_dev(run_dir, plan, P, split, official):
+def short_names(model):
+    nm = LM.names(model)
+    lab = {"readout": "readout/lrm", "stated_letter": "stated_letter/lrm", "full_mean": "full_mean/lrm"}
+    out = {}
+    for k_, v in nm.items():
+        if v["role"] == "primary":
+            out[k_] = "readout/lrm (PRIMARY)"
+        elif v["role"] == "negative_control":
+            out[k_] = "readout/lrm SHUFFLED labels (neg. control)"
+        else:
+            out[k_] = f"{lab[v['position']]} (secondary)"
+    return out
+
+
+assert short_names("qwen15") == SHORT
+
+
+def load_dev(run_dir, plan, P, split, official, model="qwen15"):
     meta = json.load(open(os.path.join(run_dir, "meta.json")))
     assert meta["part"] == "dev" and meta["prompt_variant"] == "e" and meta["k"] == K and meta["max_new"] == 768, \
         (meta["part"], meta["prompt_variant"], meta["k"], meta["max_new"])
-    assert "1.5B" in meta["model"] and abs(meta["temperature"] - 0.7) < 1e-12, (meta["model"], meta["temperature"])
+    assert LM.size_ok(model, meta["model"]) and abs(meta["temperature"] - 0.7) < 1e-12, (meta["model"], meta["temperature"])
+    assert meta["model"] == Q.models()[model]["id"], (meta["model"], model)
     assert meta["plan_sha256"] == Q.sha256_file(Q.P_PLAN)
     rows, lat = [], []
     shards = sorted(glob.glob(os.path.join(run_dir, "shard_*.jsonl")))
@@ -163,39 +193,62 @@ def leak_check(rows, plan, split, train_run):
 
 
 def main():
+    global MODEL, PREREG_KEY, PRIMARY, CONTROL, SHORT
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run_dir", default=T.DEV_GEN)
-    ap.add_argument("--capture_dir", default=T.DEV_CAP)
-    ap.add_argument("--classifiers", default=T.OUT)
+    ap.add_argument("--model", default="qwen15", choices=list(LM.ALL_MODELS))
+    ap.add_argument("--prereg", default="P1", choices=sorted(LM.PREREG))
+    ap.add_argument("--run_dir", default=None, help="default: the model's DEV run (P1: %s)" % T.DEV_GEN)
+    ap.add_argument("--capture_dir", default=None, help="default: the model's DEV capture (P1: %s)" % T.DEV_CAP)
+    ap.add_argument("--classifiers", default=None, help="default: %s" % T.OUT)
     ap.add_argument("--out", default=None)
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--test", action="store_true", help="smoke: partial data, smoke classifiers, never official")
     ap.add_argument("--skip_dataset_gold_check", action="store_true")
     a = ap.parse_args()
     t0 = time.time()
-    run_dir, cap_dir, cls_dir = (os.path.abspath(x) for x in (a.run_dir, a.capture_dir, a.classifiers))
-    official = (not a.test and run_dir == T.DEV_GEN and cap_dir == T.DEV_CAP and cls_dir == T.OUT and a.boot == 2000
-                and not a.skip_dataset_gold_check)
+    MP = LM.paths(a.model, a.prereg)            # refuses model / prereg combinations the prereg does not cover
+    MODEL, PREREG_KEY = a.model, a.prereg
+    PRIMARY, CONTROL, SHORT = LM.primary(a.model), LM.control(a.model), short_names(a.model)
+    if a.prereg == "P1":
+        assert (MP["dev_gen"], MP["dev_cap"], MP["classifiers"], MP["dev_out"], MP["frozen_name"], MP["prereg"]) == \
+            (T.DEV_GEN, T.DEV_CAP, T.OUT, OUT, T.FROZEN_NAME, Q.P_PREREG) and (PRIMARY, CONTROL) == (T.PRIMARY, T.CONTROL)
+    run_dir, cap_dir, cls_dir = (os.path.abspath(x) for x in (a.run_dir or MP["dev_gen"], a.capture_dir or MP["dev_cap"],
+                                                               a.classifiers or MP["classifiers"]))
+    official = (not a.test and run_dir == MP["dev_gen"] and cap_dir == MP["dev_cap"] and cls_dir == MP["classifiers"]
+                and a.boot == 2000 and not a.skip_dataset_gold_check)
     if not a.test:
         assert official, "non-default settings need --test (smoke, never official)"
-    out = os.path.abspath(a.out or (OUT if official else ""))
+    out_off = MP["dev_out"]
+    out = os.path.abspath(a.out or (out_off if official else ""))
     assert a.out or official, "--test runs need an explicit --out"
     if not official:
-        assert out != OUT and not out.startswith(os.path.abspath(Q.RES)), "smoke runs never write under results/lto_q"
+        assert out != out_off and not out.startswith(os.path.abspath(Q.RES)), "smoke runs never write under results/lto_q"
     if official and os.path.exists(os.path.join(out, "report.json")):
         sys.exit(f"REFUSED: {out}/report.json exists; DEV is scored once (prereg eval_set.scored)")
-    prereg = json.load(open(Q.P_PREREG))
-    prereg_sha = Q.sha256_file(Q.P_PREREG)
-    rule = prereg["rule"]
+    p_prereg = MP["prereg"]
+    prereg = json.load(open(p_prereg))
+    prereg_sha = Q.sha256_file(p_prereg)
+    if a.prereg == "P1":
+        rule = prereg["rule"]
+        assert "2000" in prereg["metrics"]["ci"]
+    else:
+        rule = dict(prereg["rule_per_model"])
+        rule.setdefault("note", "per model; across models: " + prereg["across_models_summary_rule"])
+        mb = prereg["metrics_baselines_ci"]
+        assert "identical to P1" in mb and "bootstrap 2000" in mb and "results/boost/<model>/base/direct_trainx.pt" in mb, mb
+        r1 = json.load(open(LM.PREREG["P1"]))["rule"]
+        assert all(r1[k_] == rule[k_] for k_ in ("GO_if", "WEAK_if", "NO_GO_if")), "P2 rule differs from P1"
     assert "primary within-q AUC >= 0.55" in rule["GO_if"] and "lower bound > 0" in rule["GO_if"], rule["GO_if"]
     assert "< 0.55" in rule["NO_GO_if"] and SA.AUC_MIN == 0.55, rule["NO_GO_if"]
-    assert "2000" in prereg["metrics"]["ci"]
-    R = {"prereg": {"path": os.path.relpath(Q.P_PREREG, REPO), "sha256": prereg_sha, "rule": rule},
+    R = {"prereg": {"path": os.path.relpath(p_prereg, REPO), "sha256": prereg_sha, "rule": rule},
          "official": official, "test_mode": a.test, "run_dir": run_dir, "capture_dir": cap_dir, "classifiers_dir": cls_dir,
          "started": time.strftime("%F %T %Z")}
+    if a.prereg != "P1":
+        R.update(llm_key=a.model, prereg_key=a.prereg, out_dir=out,
+                 b0_source=os.path.relpath(os.path.join(Q.RES_BOOST, a.model, "base", "direct_trainx.pt"), REPO))
 
     # ---------------- 1 integrity
-    fpath = os.path.join(cls_dir, T.FROZEN_NAME)
+    fpath = os.path.join(cls_dir, MP["frozen_name"])
     if not os.path.exists(fpath):
         print(f"REFUSED: no {fpath} (classifiers must be trained + frozen before DEV evaluation)"); sys.exit(4)
     fr, bad = T.verify_frozen(fpath)
@@ -215,6 +268,9 @@ def main():
     if bad:
         print("FROZEN VERIFY FAIL:\n  " + "\n  ".join(bad)); sys.exit(4)
     assert set(SHORT) == set(fr["classifiers"]), sorted(fr["classifiers"])
+    assert fr["primary"] == PRIMARY and fr["negative_control"] == CONTROL, (fr["primary"], fr["negative_control"])
+    if a.prereg != "P1":
+        assert fr.get("llm_key") == a.model, fr.get("llm_key")
     if official:
         assert not fr["smoke"], "official evaluation with a smoke freeze"
         assert integ["frozen_prereg_sha256_matches"], "prereg changed since the classifiers were frozen"
@@ -225,9 +281,9 @@ def main():
     plan = Q.load_plan(check=True)
     P = Q.parts()
     split = Q.load_split()
-    rows, X0, meta, complete = load_dev(run_dir, plan, P, split, official)
+    rows, X0, meta, complete = load_dev(run_dir, plan, P, split, official, a.model)
     uids = sorted({r["uid"] for r in rows})
-    b0 = SA.b0_info()
+    b0 = SA.b0_info(a.model)
     assert all(u in b0 for u in uids), "B0 direct missing DEV uids"
     b0_gold_ok = all(b0[r["uid"]]["gold"] == r["gold"] for r in rows)
     assert b0_gold_ok, "B0 gold != gold_train gold for a DEV uid"
@@ -277,6 +333,7 @@ def main():
         assert cfg["lrm_cfg"] == SA.LRM_CFG, (cfg["lrm_cfg"], SA.LRM_CFG)
         if official:
             assert cfg["seeds"] == T.SEEDS and cfg["epochs"] == SA.LRM_CFG["epochs"] and not cfg["smoke"]
+            assert man.get("llm", {}).get("model") == meta["model"], (man.get("llm"), meta["model"])
         Xd = Xp[cfg["position"]]
         assert Xd.shape[1:] == mu.shape[1:], (Xd.shape, mu.shape)
         raw[nm] = {s: SA.predict_lrm(models[s], mu, sd, Xd) for s in cfg["seeds"]}
@@ -311,17 +368,32 @@ def main():
         R["scorers"][k_] = ctx.metrics(scores[k_])
     R["per_seed"] = {nm: {str(s): ctx.point(ranks[nm][s]) for s in ranks[nm]} for nm in SHORT}
     R["per_subset"] = {k_: ctx.per_subset(scores[k_]) for k_ in list(SHORT) + ["conf"]}
-    ctl = R["scorers"][T.CONTROL]["within_auc"]
+    ctl = R["scorers"][CONTROL]["within_auc"]
     R["control_check"] = {"control_within_auc": ctl, "ci_contains_0.5": bool(ctl[1] <= 0.5 <= ctl[2]),
                           "expected": "~0.5 (prereg controls)"}
-    cap = json.load(open(os.path.join(SA.CAP_DIR, "report.json")))
-    R["train_cv_reference"] = {"capture_test_report_sha256": Q.sha256_file(os.path.join(SA.CAP_DIR, "report.json")),
-                               "readout/lrm_within_auc": cap["scorers"]["readout/lrm"]["within_auc"],
-                               "readout/lrm_select_minus_mv": cap["scorers"]["readout/lrm"]["select_minus_mv"],
-                               "chosen_within_auc": cap["scorers"]["chosen"]["within_auc"], "verdict": cap["verdict"]}
+    if a.prereg == "P1":
+        cap = json.load(open(os.path.join(SA.CAP_DIR, "report.json")))
+        R["train_cv_reference"] = {"capture_test_report_sha256": Q.sha256_file(os.path.join(SA.CAP_DIR, "report.json")),
+                                   "readout/lrm_within_auc": cap["scorers"]["readout/lrm"]["within_auc"],
+                                   "readout/lrm_select_minus_mv": cap["scorers"]["readout/lrm"]["select_minus_mv"],
+                                   "chosen_within_auc": cap["scorers"]["chosen"]["within_auc"], "verdict": cap["verdict"]}
+    else:
+        # P2 control_interpretation_note: between-question-only reference, not expected at 0.5; key comparisons are
+        # primary vs MV (in the verdict) and primary vs this control (paired question bootstrap, same resamples)
+        wq_p, sel_p = ctx.per_q(scores[PRIMARY])
+        wq_c, sel_c = ctx.per_q(scores[CONTROL])
+        R["control_check"] = {
+            "control_within_auc": ctl, "ci_contains_0.5": bool(ctl[1] <= 0.5 <= ctl[2]),
+            "expected": "NOT ~0.5: between-question-only reference (P2 control_interpretation_note; P1 qwen15 "
+                        "control within-q AUC 0.595)",
+            "interpretation_note": prereg["control_interpretation_note"],
+            "primary_minus_control_within_auc": ctx.ci(wq_p - wq_c),
+            "primary_minus_control_select": ctx.ci(sel_p - sel_c),
+            "affects_verdict": False}
+        R["train_cv_reference"] = None
 
     # ---------------- 6 leak check (+ sensitivity)
-    lk = leak_check(rows, plan, split, T.TRAIN_RUN)
+    lk = leak_check(rows, plan, split, MP["train_run"])
     R["leak_check"] = lk
     if lk["excluded_uids_for_sensitivity"]:
         ex = set(lk["excluded_uids_for_sensitivity"])
@@ -329,21 +401,22 @@ def main():
         sub_rows = [r for r, m in zip(rows, ii) if m]
         R["sensitivity_excluding_shared_groups"] = {
             "n_q_excluded": len(ex), "n_q": len(sub_rows) // K,
-            "primary": SA.Ctx(sub_rows, b0, a.boot).metrics(scores[T.PRIMARY][ii]) if sub_rows else None,
+            "primary": SA.Ctx(sub_rows, b0, a.boot).metrics(scores[PRIMARY][ii]) if sub_rows else None,
             "note": "sensitivity only; the verdict is on the full DEV set as pre-registered"}
     else:
         R["sensitivity_excluding_shared_groups"] = {"n_q_excluded": 0, "note": "no DEV question shares a near-duplicate "
                                                     "group with lrm_train or any demo: no sensitivity row needed"}
 
     # ---------------- 7 verdict
-    v, why = SA.verdict(R["scorers"][T.PRIMARY])
+    v, why = SA.verdict(R["scorers"][PRIMARY])
     if not official:
         why += " [NOT the official DEV test: smoke / partial data]"
     R["verdict"], R["verdict_reason"] = v, why
     R["wall_s"] = time.time() - t0
     R["finished"] = time.strftime("%F %T %Z")
     R["code_sha256"] = {os.path.relpath(p, REPO): Q.sha256_file(p) for p in
-                        [os.path.abspath(__file__), T.__file__, SA.__file__, Q.__file__]}
+                        [os.path.abspath(__file__), T.__file__, SA.__file__, Q.__file__]
+                        + ([] if a.prereg == "P1" else [LM.__file__])}
     os.makedirs(out, exist_ok=True)
     np.savez_compressed(os.path.join(out, "dev_scores.npz"), uid=np.array([r["uid"] for r in rows]),
                         k=np.array([r["k"] for r in rows]), correct=ctx.C.ravel().astype(int),
@@ -360,9 +433,12 @@ def main():
 def render(R):
     ci, p, a3 = SA.ci, SA.p, SA.a3
     S, Bl, D = R["scorers"], R["baselines"], R["data"]
-    pr = S[T.PRIMARY]
+    pr = S[PRIMARY]
     I, lk = R["integrity"], R["leak_check"]
-    L = ["# P1 DEV test: frozen readout classifier on unseen DEV questions (qwen15, variant e, k=4)", "",
+    p2 = PREREG_KEY != "P1"
+    ffile = os.path.basename(I["frozen_file"])
+    L = [f"# {PREREG_KEY} DEV test: frozen readout classifier on unseen DEV questions ({MODEL}"
+         + (f" = {LM.LONG[MODEL]}" if p2 else "") + ", variant e, k=4)", "",
          f"**VERDICT: {R['verdict']}** - {R['verdict_reason']}", "",
          f"Rule (`{R['prereg']['path']}`, sha256 `{R['prereg']['sha256'][:16]}...`, written before any DEV generation): "
          f"GO if {R['prereg']['rule']['GO_if']}; WEAK if {R['prereg']['rule']['WEAK_if']}; NO_GO if "
@@ -372,7 +448,7 @@ def render(R):
          f"accuracy {ci(D['acc_ci'])}%; all correct {p(D['all_correct_q'])}%, all wrong {p(D['all_wrong_q'])}%; CoT "
          f"median {D['cot_len_median']:.0f} tokens; stop reasons " +
          ", ".join(f"{k} {p(v)}%" for k, v in sorted(D["stop_reason"].items())) + ".", "",
-         f"Integrity: {I['n_files_verified']} classifier files re-hashed against `FROZEN_DEV_P1.json` (frozen "
+         f"Integrity: {I['n_files_verified']} classifier files re-hashed against `{ffile}` (frozen "
          f"{I['frozen_at']}): {'OK' if not I['problems'] else 'FAIL'}; frozen before DEV generation started "
          f"({I['dev_generation_started']}): {I['frozen_before_dev_generation']}; prereg unchanged since freeze: "
          f"{I['frozen_prereg_sha256_matches']}; classifier code unchanged since freeze: "
@@ -382,16 +458,23 @@ def render(R):
          f"Gold: {R['gold_check']['source']}, agrees with B0 gold: {R['gold_check']['b0_gold_agrees']}"
          + (f", dataset items mismatches: {R['gold_check']['dataset_items']['n_mismatch']}"
             if "dataset_items" in R["gold_check"] else "") + ".", "",
-         f"## Primary: qwen15_e_readout_lrm_lrmtrain1500_v1 ({len(R['per_seed'][T.PRIMARY])}-seed rank-mean ensemble, "
+         f"## Primary: {PRIMARY} ({len(R['per_seed'][PRIMARY])}-seed rank-mean ensemble, "
          "frozen)", "",
          f"- within-question AUC: **{ci(pr['within_auc'], False)}** over {pr['n_mixed_q']} mixed questions (threshold 0.55)",
          f"- selection accuracy {ci(pr['select'])}%; selection - MV **{ci(pr['select_minus_mv'], True, True)} pts**; "
          f"selection - random {ci(pr['select_minus_random'], True, True)} pts; selection - CWV "
          f"{ci(pr['select_minus_cwv'], True, True)} pts",
-         f"- pooled AUC {ci(pr['pooled_auc'], False)}",
-         f"- TRAIN-CV reference (capture test, readout/lrm): within-q AUC "
-         f"{ci(R['train_cv_reference']['readout/lrm_within_auc'], False)}, selection - MV "
-         f"{ci(R['train_cv_reference']['readout/lrm_select_minus_mv'], True, True)} pts", "",
+         f"- pooled AUC {ci(pr['pooled_auc'], False)}"]
+    if R.get("train_cv_reference"):
+        L += [f"- TRAIN-CV reference (capture test, readout/lrm): within-q AUC "
+              f"{ci(R['train_cv_reference']['readout/lrm_within_auc'], False)}, selection - MV "
+              f"{ci(R['train_cv_reference']['readout/lrm_select_minus_mv'], True, True)} pts"]
+    else:
+        L += ["- TRAIN-CV reference: none for P2 models (no capture-test CV was run; not part of the P2 prereg)"]
+    if p2:
+        L += [f"- B0 direct baseline from `{R['b0_source']}` (reported alongside; the prereg's known risk: a GO for "
+              "selection vs MV does not imply beating B0 direct)"]
+    L += ["",
          "## Baselines (question level, %)", "",
          "| random | MV | CWV | oracle | B0 direct | MV - random pts | CWV - MV pts |", "|---|---|---|---|---|---|---|",
          f"| {ci(Bl['random'])} | {ci(Bl['majority_vote'])} | {ci(Bl['conf_weighted_vote'])} | {ci(Bl['oracle'])} | "
@@ -404,10 +487,18 @@ def render(R):
                  f"{ci(m['select_minus_mv'], True, True)} | {ci(m['select_minus_random'], True, True)} | "
                  f"{ci(m['pooled_auc'], False)} |")
     c = R["control_check"]
-    L += ["", f"**Negative control** (labels shuffled within question at training): within-q AUC "
-          f"{ci(c['control_within_auc'], False)}; CI contains 0.5: {c['ci_contains_0.5']}"
-          + ("" if c["ci_contains_0.5"] else " **(control deviates from 0.5 - interpret the primary with care)**"), "",
-          "b0_conf is constant within a question (within-q AUC 0.5, selection = random by construction).", "",
+    if p2:
+        L += ["", f"**Between-question-only reference** (readout/lrm trained with labels shuffled within question; P2 "
+              f"control_interpretation_note: it keeps between-question / difficulty information, so it is NOT expected "
+              f"at 0.5 - P1 qwen15 gave 0.595 - and it does not change the verdict): within-q AUC "
+              f"{ci(c['control_within_auc'], False)}. Primary - control (paired question bootstrap): within-q AUC "
+              f"{ci(c['primary_minus_control_within_auc'], False, True)}, selection "
+              f"{ci(c['primary_minus_control_select'], True, True)} pts.", ""]
+    else:
+        L += ["", f"**Negative control** (labels shuffled within question at training): within-q AUC "
+              f"{ci(c['control_within_auc'], False)}; CI contains 0.5: {c['ci_contains_0.5']}"
+              + ("" if c["ci_contains_0.5"] else " **(control deviates from 0.5 - interpret the primary with care)**"), ""]
+    L += ["b0_conf is constant within a question (within-q AUC 0.5, selection = random by construction).", "",
           "## Leak check", "",
           "| check | count |", "|---|---|"]
     for k_ in ["n_dev_q", "n_dev_groups", "dev_uids_in_lrm_train", "dev_groups_in_lrm_train_groups",
@@ -434,8 +525,8 @@ def render(R):
     L += ["", "## Per subset (exploratory)", "",
           "| subset | n q | mixed q | " + " | ".join(f"{SHORT.get(k_, k_)} wq-AUC" for k_ in R["per_subset"]) +
           " | primary select - MV pts |", "|---|---|---|" + "---|" * (len(R["per_subset"]) + 1)]
-    for sub in sorted(R["per_subset"][T.PRIMARY]):
-        f0 = R["per_subset"][T.PRIMARY][sub]
+    for sub in sorted(R["per_subset"][PRIMARY]):
+        f0 = R["per_subset"][PRIMARY][sub]
         L.append(f"| {sub} | {f0['n_q']} | {f0['n_mixed_q']} | " +
                  " | ".join(ci(R["per_subset"][k_][sub]["within_auc"], False) for k_ in R["per_subset"]) +
                  f" | {ci(f0['select_minus_mv'], True, True)} |")

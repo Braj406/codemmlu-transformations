@@ -86,10 +86,12 @@ CAP_POSITIONS = ["full_mean", "last_tok", "last32_mean", "stated_letter", "reado
 
 
 # ============================================================================ loading
-def load_data(run_dir, test_mode, allow_partial):
+def load_data(run_dir, test_mode, allow_partial, model="qwen15"):
+    """model: qwen15 (P1 default, unchanged) / qwen05 / qwen3 (P2): the run's HF model id must be that size."""
+    import lq_models as LM
     meta = json.load(open(os.path.join(run_dir, "meta.json")))
     assert meta["k"] == K and meta["max_new"] == 768 and meta["prompt_variant"] == "e", meta
-    assert "1.5B" in meta["model"], meta["model"]
+    assert LM.SIZE_TAG[model] in meta["model"] and LM.size_ok(model, meta["model"]), (model, meta["model"])
     rows, lat = [], []
     shards = sorted(glob.glob(os.path.join(run_dir, "shard_*.jsonl")))
     assert shards, f"no shards in {run_dir}"
@@ -139,9 +141,11 @@ def load_data(run_dir, test_mode, allow_partial):
     return rows, X, meta, plan
 
 
-def b0_info():
+def b0_info(model="qwen15"):
+    """B0 direct readout of results/boost/<model>/base/direct_trainx.pt (default qwen15 = P1)."""
     import torch
-    D = torch.load(os.path.join(Q.RES_BOOST, "qwen15", "base", "direct_trainx.pt"), weights_only=False)
+    assert model in ("qwen05", "qwen15", "qwen3"), model
+    D = torch.load(os.path.join(Q.RES_BOOST, model, "base", "direct_trainx.pt"), weights_only=False)
     out = {}
     for i, u in enumerate(D["uids"]):
         g = int(D["gold"][i])
@@ -434,7 +438,12 @@ def main():
                          "lq_capture.py npz shards; scorer x position chosen by inner CV. Default run unaffected.")
     ap.add_argument("--positions", default=",".join(CAP_POSITIONS), help="capture mode: positions (order = tie-break)")
     ap.add_argument("--mm_dir", default="/dev/shm", help="capture mode: where per-position arrays are memmapped")
+    ap.add_argument("--model", default="qwen15", choices=["qwen05", "qwen15", "qwen3"],
+                    help="LLM of --run_dir (B0 from results/boost/<model>/base). Only qwen15 has official outputs; "
+                         "other models are exploratory and need --run_dir / --capture_dir and an explicit --out")
     a = ap.parse_args()
+    if a.model != "qwen15":
+        assert a.out and os.path.abspath(a.run_dir) != DEFAULT_RUN, "--model != qwen15 needs --run_dir and --out"
     if a.capture_dir:
         return main_capture(a)
     t0 = time.time()
@@ -450,8 +459,8 @@ def main():
     assert "within-question AUC >= 0.55" in rule["GO_if"] and "lower bound > 0" in rule["GO_if"], rule["GO_if"]
     assert "< 0.55" in rule["NO_GO_if"], rule["NO_GO_if"]
 
-    rows, X, meta, plan = load_data(run_dir, a.test, a.allow_partial)
-    b0 = b0_info()
+    rows, X, meta, plan = load_data(run_dir, a.test, a.allow_partial, a.model)
+    b0 = b0_info(a.model)
     assert all(b0[r["uid"]]["gold"] == r["gold"] for r in rows), "B0 gold mismatch"
     n, nq = len(rows), len(rows) // K
     y = np.array([r["correct"] for r in rows], int)
@@ -771,7 +780,7 @@ def main_capture(a):
     assert "within-question AUC >= 0.55" in rule["GO_if"] and "lower bound > 0" in rule["GO_if"], rule["GO_if"]
     assert "< 0.55" in rule["NO_GO_if"], rule["NO_GO_if"]
 
-    rows, X0, meta, plan = load_data(run_dir, a.test, a.allow_partial)
+    rows, X0, meta, plan = load_data(run_dir, a.test, a.allow_partial, a.model)
     keep, Xp, cinfo = load_capture(cap_dir, rows, positions + (["full_mean"] if "full_mean" not in positions else []))
     if len(keep) < len(rows):
         assert a.allow_partial, f"capture covers {len(keep)}/{len(rows)} samples (whole questions); need --allow_partial"
@@ -785,7 +794,7 @@ def main_capture(a):
     del A, B, X0
     if "full_mean" not in positions:
         del Xp["full_mean"]
-    b0 = b0_info()
+    b0 = b0_info(a.model)
     assert all(b0[r["uid"]]["gold"] == r["gold"] for r in rows), "B0 gold mismatch"
     n, nq = len(rows), len(rows) // K
     y = np.array([r["correct"] for r in rows], int)

@@ -32,6 +32,16 @@ Then <out>/FROZEN_DEV_P1.json lists every file of every classifier with its sha2
 is re-loaded from disk and must reproduce its in-memory training-set scores bit-exactly before the dir is finalised.
 Order guard: the official run refuses if a DEV generation / DEV capture directory already exists (classifiers must be
 frozen before DEV data exists), and if FROZEN_DEV_P1.json already exists it only verifies (never retrains).
+
+P2 (results/lto_q/LTO_PREREG_P2.json): the identical recipe for qwen05 / qwen3:
+  python lto_q/lq_train_classifiers.py --model qwen05 --prereg P2        # -> classifiers/qwen05_e_*_v1 +
+                                                                          #    classifiers/FROZEN_DEV_P2_qwen05.json
+  python lto_q/lq_train_classifiers.py --model qwen3 --prereg P2 --verify_only
+  smoke on tiny scratch data: --smoke --out <scratch> --train_run <scratch gen> --train_cap <scratch capture>
+Names <model>_e_<pos>_lrm_lrmtrain1500_v1 / <model>_e_readout_lrm_lrmtrain1500_SHUFFLED_ctrl_v1; training data
+results/lto_q/gen/<model>/pool_e_m768_k4 + capture_test/<model>_pool_e; B0 from results/boost/<model>/base; the
+per-model DEV dirs (lq_models.paths) must not exist at freeze. Input shape [L, d] from the capture (qwen05 24 x 896,
+qwen15 28 x 1536, qwen3 36 x 2048). Defaults --model qwen15 --prereg P1 = the P1 behaviour above.
 """
 import os
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -45,6 +55,7 @@ sys.path.insert(0, os.path.join(REPO, "lto_q"))
 import lq_common as Q             # noqa: E402
 Q.guard_test_gold()
 import lq_scale_analysis as SA    # noqa: E402
+import lq_models as LM            # noqa: E402
 
 OUT = os.path.join(Q.RES, "classifiers")
 FROZEN_NAME = "FROZEN_DEV_P1.json"
@@ -78,9 +89,11 @@ ENSEMBLE_RULE = ("score of a sample = mean over the seeds of that seed's rank of
                  "-> expectation over tied samples")
 
 
-def code_files():
-    return {os.path.relpath(p, REPO): p for p in [os.path.abspath(__file__), SA.__file__, Q.__file__,
-                                                  os.path.join(REPO, "lto", "lto_analyze.py")]}
+def code_files(model="qwen15"):
+    fs = [os.path.abspath(__file__), SA.__file__, Q.__file__, os.path.join(REPO, "lto", "lto_analyze.py")]
+    if model != "qwen15":
+        fs.append(LM.__file__)
+    return {os.path.relpath(p, REPO): p for p in fs}
 
 
 def shuffle_perm(nq, seed=SHUFFLE_SEED):
@@ -122,6 +135,24 @@ def load_classifier(cdir):
     cfg = json.load(open(os.path.join(cdir, "config.json")))
     mu, sd, models = _load_parts(cdir, cfg)
     return man, cfg, mu, sd, models
+
+
+def check_prereg_recipe(prereg_key, model):
+    """the pre-registered recipe text matches the code (P1 as before; P2: identical recipe, plan unchanged since P1)."""
+    p1 = json.load(open(LM.PREREG["P1"]))
+    assert p1["training_data"]["plan_sha256"] == Q.sha256_file(Q.P_PLAN), "plan.json changed since the prereg"
+    if prereg_key == "P1":
+        assert "seeds 0-4" in p1["primary_classifier"]["ensemble"]
+        return
+    p2 = json.load(open(LM.PREREG["P2"]))
+    pc = p2["primary_classifier"]
+    assert "identical to P1" in pc and "5 seeds 0-4" in pc and LM.primary(model) in pc, pc
+    assert ("d_model 128 heads 4 ff 256 layers 2 dropout 0.1 lr 1e-3 wd 0.01 bs 64 epochs 10" in pc
+            and "per-(layer,dim) TRAIN standardisation" in pc and "position readout, all layers" in pc), pc
+    llm = p2["llm"]
+    assert llm["prompt_variant"] == "e" and llm["k"] == SA.K and llm["max_new"] == 768 and llm["fp32"], llm
+    assert any(m_ in x for x in p2["models"] for m_ in (model,)), p2["models"]
+    assert "SHUFFLED" in " ".join(p2["per_model_order"]) and "full_mean/lrm" in " ".join(p2["per_model_order"])
 
 
 # ---------------------------------------------------------------------------- worker
@@ -168,10 +199,12 @@ def readme(man):
          f"**Created:** {m['created']}", "",
          "## What it is", "",
          f"A {len(m['seeds'])}-model ensemble (seeds {m['seeds']}) of the CPU-sized LRM latent correctness classifier "
-         f"of the LTO capture test, trained on qwen15 (Qwen2.5-Coder-1.5B-Instruct) CoT samples, prompt variant e, "
+         f"of the LTO capture test, trained on {m.get('llm_key', 'qwen15')} ({m['llm']['model'].split('/')[-1]}) CoT "
+         f"samples, prompt variant e, "
          f"k=4. It predicts whether a sample's forced-readout answer is correct from the model's hidden states.", "",
          f"- position: `{m['position']}` - {m['position_text']}",
-         f"- layers: {m['layers']}; input [28, 1536] per sample",
+         f"- layers: {m['layers']}; input [{m.get('input_shape', [28, 1536])[0]}, "
+         f"{m.get('input_shape', [28, 1536])[1]}] per sample",
          f"- labels: {m['labels']['description']}",
          f"- model: {m['model_description']}",
          f"- standardisation: {m['standardisation']}",
@@ -190,10 +223,12 @@ def readme(man):
          "## How to load", "", "```python",
          "import sys; sys.path.insert(0, 'lto_q'); import lq_train_classifiers as T",
          f"man, cfg, mu, sd, models = T.load_classifier('{m['dir']}')",
-         "scores = {s: T.SA.predict_lrm(models[s], mu, sd, X) for s in models}   # X float32 [n, 28, 1536]",
+         "scores = {s: T.SA.predict_lrm(models[s], mu, sd, X) for s in models}   # X float32 [n, %d, %d]"
+         % tuple(m.get("input_shape", [28, 1536])),
          "```", "",
          "## Files (sha256)", ""] + [f"- `{f}` `{h}`" for f, h in sorted(m["files"].items())] + [
-         "", "Integrity: every file is also listed in `../FROZEN_DEV_P1.json`; lq_dev_eval.py verifies them before scoring."]
+         "", f"Integrity: every file is also listed in `../{m.get('frozen_file', 'FROZEN_DEV_P1.json')}`; lq_dev_eval.py "
+         "verifies them before scoring."]
     return "\n".join(L) + "\n"
 
 
@@ -207,16 +242,33 @@ def main():
     ap.add_argument("--limit_q", type=int, default=None, help="smoke: first N training questions only")
     ap.add_argument("--n_jobs", type=int, default=20)
     ap.add_argument("--verify_only", action="store_true")
+    ap.add_argument("--model", default="qwen15", choices=list(LM.ALL_MODELS))
+    ap.add_argument("--prereg", default="P1", choices=sorted(LM.PREREG))
+    ap.add_argument("--train_run", default=None, help="smoke only: scratch lrm_train generation run (partial ok)")
+    ap.add_argument("--train_cap", default=None, help="smoke only: scratch capture of --train_run")
     a = ap.parse_args()
+    MP = LM.paths(a.model, a.prereg)            # refuses model / prereg combinations the prereg does not cover
+    classifiers = LM.names(a.model)
+    primary, control = LM.primary(a.model), LM.control(a.model)
+    frozen_name = MP["frozen_name"]
+    p_prereg = MP["prereg"]
+    if a.prereg == "P1":                        # P1 = the module constants (unchanged)
+        assert (classifiers == CLASSIFIERS and primary == PRIMARY and control == CONTROL and frozen_name == FROZEN_NAME
+                and MP["train_run"] == TRAIN_RUN and MP["train_cap"] == TRAIN_CAP and MP["dev_gen"] == DEV_GEN
+                and MP["dev_cap"] == DEV_CAP and p_prereg == Q.P_PREREG and MP["classifiers"] == OUT)
+    train_run = os.path.abspath(a.train_run or MP["train_run"])
+    train_cap = os.path.abspath(a.train_cap or MP["train_cap"])
+    custom_data = (train_run, train_cap) != (MP["train_run"], MP["train_cap"])
     out = os.path.abspath(a.out)
     official = out == OUT
     if official:
         assert not a.smoke and a.epochs == SA.LRM_CFG["epochs"] and a.seeds == len(SEEDS) and a.limit_q is None, \
             "the official classifiers use the pre-registered recipe only (smoke runs need a scratch --out)"
+        assert not custom_data, "the official classifiers use the pre-registered training data only"
     else:
         assert a.smoke, "a non-default --out is only for --smoke runs"
         assert not out.startswith(os.path.abspath(Q.RES)), "smoke runs never write under results/lto_q"
-    fpath = os.path.join(out, FROZEN_NAME)
+    fpath = os.path.join(out, frozen_name)
     if a.verify_only or os.path.exists(fpath):
         if not os.path.exists(fpath):
             sys.exit(f"no {fpath}")
@@ -228,18 +280,16 @@ def main():
         print("FROZEN VERIFY OK" + ("" if a.verify_only else " (already frozen: nothing retrained)"))
         return
     seeds = SEEDS[: a.seeds]
-    names = list(CLASSIFIERS)
+    names = list(classifiers)
     exists = [n for n in names if os.path.exists(os.path.join(out, n))]
     if exists:
-        sys.exit(f"REFUSED: classifier dir(s) already exist without {FROZEN_NAME}: {exists}; never overwritten - "
+        sys.exit(f"REFUSED: classifier dir(s) already exist without {frozen_name}: {exists}; never overwritten - "
                  "inspect / move them by hand")
-    dev_exists = [p for p in (DEV_GEN, DEV_CAP) if os.path.exists(p)]
+    dev_exists = [p for p in (MP["dev_gen"], MP["dev_cap"]) if os.path.exists(p)]
     if dev_exists:
         sys.exit(f"REFUSED: DEV data already exists ({dev_exists}); the prereg requires the classifiers to be frozen "
                  "BEFORE DEV generation")
-    prereg = json.load(open(Q.P_PREREG))
-    assert prereg["training_data"]["plan_sha256"] == Q.sha256_file(Q.P_PLAN), "plan.json changed since the prereg"
-    assert "seeds 0-4" in prereg["primary_classifier"]["ensemble"]
+    check_prereg_recipe(a.prereg, a.model)
     for k_, v_ in (("d_model", 128), ("heads", 4), ("ff", 256), ("layers", 2), ("dropout", 0.1), ("lr", 1e-3),
                    ("wd", 1e-2), ("bs", 64), ("epochs", 10)):
         assert SA.LRM_CFG[k_] == v_, (k_, SA.LRM_CFG[k_], v_)      # prereg "scorer" text
@@ -248,10 +298,15 @@ def main():
     os.makedirs(out, exist_ok=True)
 
     # ---------------- data (exact capture-test loaders)
-    rows, X0, gmeta, plan = SA.load_data(TRAIN_RUN, False, False)
-    positions = sorted({c["position"] for c in CLASSIFIERS.values()})
-    keep, Xp, cinfo = SA.load_capture(TRAIN_CAP, rows, positions)
-    assert len(keep) == len(rows) == 6000, (len(keep), len(rows))
+    rows, X0, gmeta, plan = SA.load_data(train_run, False, custom_data, a.model)
+    assert gmeta["part"] == "pool" and gmeta["model"] == Q.models()[a.model]["id"], (gmeta["part"], gmeta["model"])
+    positions = sorted({c["position"] for c in classifiers.values()})
+    keep, Xp, cinfo = SA.load_capture(train_cap, rows, positions)
+    if custom_data:                             # smoke on a tiny scratch run: whole run must be captured
+        assert len(keep) == len(rows), (len(keep), len(rows))
+    else:
+        assert len(keep) == len(rows) == 6000, (len(keep), len(rows))
+    n_layers, d_model_llm = Xp["readout"].shape[1:] if "readout" in Xp else next(iter(Xp.values())).shape[1:]
     A, B = Xp["full_mean"].astype(np.float64), X0.astype(np.float64)
     cosl = (A * B).sum(-1) / (np.linalg.norm(A, axis=-1) * np.linalg.norm(B, axis=-1) + 1e-30)
     parity = {"median_cos": float(np.median(np.median(cosl, 1))), "min_cos": float(cosl.min()),
@@ -270,20 +325,21 @@ def main():
     labels = {"true": y, "shuffled_within_question": y_ctrl}
     print(f"loaded {n} samples / {nq} q, acc {y.mean():.4f}, parity {parity}, control labels changed "
           f"{(y_ctrl != y).mean():.4f} ({time.time() - t0:.0f}s)", flush=True)
-    b0 = SA.b0_info()
+    b0 = SA.b0_info(a.model)
+    assert all(r["uid"] in b0 and b0[r["uid"]]["gold"] == r["gold"] for r in rows), "B0 missing uid / gold mismatch"
     ctx = SA.Ctx(rows, b0, 10)
     uids = sorted({r["uid"] for r in rows})
     assert not set(uids) & (set(plan["dev"]) | set(plan["testsub"])), "DEV/TEST uid in training data"
 
     print("hashing inputs ...", flush=True)
-    in_files = sorted(glob.glob(os.path.join(TRAIN_RUN, "*")) + glob.glob(os.path.join(TRAIN_CAP, "*")))
+    in_files = sorted(glob.glob(os.path.join(train_run, "*")) + glob.glob(os.path.join(train_cap, "*")))
     in_sha = {os.path.relpath(p, REPO): Q.sha256_file(p) for p in in_files if os.path.isfile(p)}
     in_sha[os.path.relpath(Q.P_PLAN, REPO)] = Q.sha256_file(Q.P_PLAN)
     in_sha[os.path.relpath(Q.P_SPLIT, REPO)] = Q.sha256_file(Q.P_SPLIT)
     in_sha[os.path.relpath(Q.P_GOLD_TRAIN, REPO)] = Q.sha256_file(Q.P_GOLD_TRAIN)
     x_sha = {p_: sha_array(Xp[p_]) for p_ in positions}
-    code_sha = {k: Q.sha256_file(p) for k, p in code_files().items()}
-    prereg_sha = Q.sha256_file(Q.P_PREREG)
+    code_sha = {k: Q.sha256_file(p) for k, p in code_files(a.model).items()}
+    prereg_sha = Q.sha256_file(p_prereg)
 
     # ---------------- train (one process per (classifier, seed))
     mm = tempfile.mkdtemp(prefix="lq_cls_mm_", dir="/dev/shm" if os.path.isdir("/dev/shm") else out)
@@ -297,7 +353,7 @@ def main():
               f"{min(a.n_jobs, len(jobs))} processes", flush=True)
         from joblib import Parallel, delayed
         res = Parallel(n_jobs=min(a.n_jobs, len(jobs)), verbose=5)(
-            delayed(train_job)(nm, s, xpaths[CLASSIFIERS[nm]["position"]], labels[CLASSIFIERS[nm]["labels"]], a.epochs)
+            delayed(train_job)(nm, s, xpaths[classifiers[nm]["position"]], labels[classifiers[nm]["labels"]], a.epochs)
             for nm, s in jobs)
     finally:
         shutil.rmtree(mm, ignore_errors=True)
@@ -309,12 +365,16 @@ def main():
     by = {}
     for r in res:
         by.setdefault(r["name"], {})[r["seed"]] = r
-    frozen = {"name": "FROZEN_DEV_P1", "prereg": {"path": os.path.relpath(Q.P_PREREG, REPO), "sha256": prereg_sha},
+    frozen = {"name": frozen_name[:-len(".json")],
+              "prereg": {"path": os.path.relpath(p_prereg, REPO), "sha256": prereg_sha},
               "smoke": a.smoke, "created": created, "classifiers": {},
-              "dev_data_absent_at_freeze": {os.path.relpath(p, REPO): not os.path.exists(p) for p in (DEV_GEN, DEV_CAP)},
-              "code_sha256": code_sha, "primary": PRIMARY, "negative_control": CONTROL}
+              "dev_data_absent_at_freeze": {os.path.relpath(p, REPO): not os.path.exists(p)
+                                            for p in (MP["dev_gen"], MP["dev_cap"])},
+              "code_sha256": code_sha, "primary": primary, "negative_control": control}
+    if a.prereg != "P1":
+        frozen.update(llm_key=a.model, llm=gmeta["model"], input_shape=[int(n_layers), int(d_model_llm)])
     for nm in names:
-        spec = CLASSIFIERS[nm]
+        spec = classifiers[nm]
         p_ = spec["position"]
         d_final = os.path.join(out, nm)
         d = d_final + f".tmp_{os.getpid()}"
@@ -324,7 +384,8 @@ def main():
             assert np.array_equal(by[nm][s]["mu"], mu) and np.array_equal(by[nm][s]["sd"], sd), "stats differ by seed"
             torch.save(by[nm][s]["state_dict"], os.path.join(d, f"model_seed{s}.pt"))
         np.savez(os.path.join(d, "standardiser.npz"), mu=mu, sd=sd)
-        cfg = {"name": nm, "role": spec["role"], "position": p_, "layers": "hidden_states[1..28] (all 28)",
+        L_ = int(Xp[p_].shape[1])
+        cfg = {"name": nm, "role": spec["role"], "position": p_, "layers": f"hidden_states[1..{L_}] (all {L_})",
                "input_dim": int(Xp[p_].shape[2]), "n_layers_in": int(Xp[p_].shape[1]),
                "lrm_cfg": dict(SA.LRM_CFG), "epochs": a.epochs, "seeds": seeds, "labels": spec["labels"],
                "shuffle_seed": SHUFFLE_SEED if spec["labels"] != "true" else None, "ensemble_rule": ENSEMBLE_RULE,
@@ -351,13 +412,15 @@ def main():
                   ".permutation(4)) (same (latent, label) pairs as capture_test control_shuffle0); fraction of "
                   f"labels changed {(y_ctrl != y).mean():.4f}")
         man = {"name": nm, "role": spec["role"], "smoke": a.smoke, "created": created,
+               **({} if a.prereg == "P1" else {"llm_key": a.model, "input_shape": [L_, int(Xp[p_].shape[2])],
+                                               "frozen_file": frozen_name}),
                "dir": os.path.relpath(d_final, REPO) if official else d_final,
-               "prereg": {"path": os.path.relpath(Q.P_PREREG, REPO), "sha256": prereg_sha},
+               "prereg": {"path": os.path.relpath(p_prereg, REPO), "sha256": prereg_sha},
                "llm": {"model": gmeta["model"], "revision": gmeta.get("revision"), "prompt_variant": "e", "k": SA.K,
                        "max_new": gmeta["max_new"], "dtype": "float32 (frozen, no fine-tuning)"},
                "position": p_, "position_text": POSITION_TEXT[p_], "layers": cfg["layers"],
                "model_description": f"lq_scale_analysis.make_lrm: linear {cfg['input_dim']} -> {SA.LRM_CFG['d_model']}, "
-                                    f"sinusoidal positions over the 28 layers, {SA.LRM_CFG['layers']}-layer Transformer "
+                                    f"sinusoidal positions over the {L_} layers, {SA.LRM_CFG['layers']}-layer Transformer "
                                     f"encoder ({SA.LRM_CFG['heads']} heads, FF {SA.LRM_CFG['ff']}, dropout "
                                     f"{SA.LRM_CFG['dropout']}), mean pool, 2-layer ReLU MLP -> 1 logit; BCE, AdamW lr "
                                     f"{SA.LRM_CFG['lr']} wd {SA.LRM_CFG['wd']}, batch {SA.LRM_CFG['bs']}, {a.epochs} "
@@ -369,10 +432,11 @@ def main():
                           "shuffle_seed": cfg["shuffle_seed"]},
                "training_data": {
                    "description": "plan.json lrm_train (TRAIN POOL questions) generations "
-                                  f"{os.path.relpath(TRAIN_RUN, REPO)} + capture {os.path.relpath(TRAIN_CAP, REPO)} "
+                                  f"{os.path.relpath(train_run, REPO)} + capture {os.path.relpath(train_cap, REPO)} "
                                   f"(position '{p_}'); loaded with lq_scale_analysis.load_data / load_capture; "
                                   "canonical order (uid, k); ALL samples used (no CV split)"
-                                  + (f"; SMOKE: first {a.limit_q} questions only" if a.limit_q else ""),
+                                  + (f"; SMOKE: first {a.limit_q} questions only" if a.limit_q else "")
+                                  + ("; SMOKE: tiny scratch data" if custom_data else ""),
                    "n_q": nq, "n_samples": n, "uids_sha256": Q.sha256_obj(uids),
                    "items_sha256": Q.sha256_obj(sorted(ctx.uids)),
                    "X_sha256": x_sha[p_] if not a.limit_q else sha_array(Xfull), "X_dtype": "float32 (from fp16 npz)",
@@ -389,7 +453,7 @@ def main():
                "in_sample_metrics": ins,
                "environment": {"python": platform.python_version(), "torch": torch.__version__,
                                "numpy": np.__version__, "host": platform.node()}}
-        if nm.startswith("qwen15_e_readout") and spec["labels"] == "true":
+        if a.model == "qwen15" and nm.startswith("qwen15_e_readout") and spec["labels"] == "true":
             cap = json.load(open(os.path.join(SA.CAP_DIR, "report.json")))
             man["capture_test_reference_cv"] = {"report_sha256": Q.sha256_file(os.path.join(SA.CAP_DIR, "report.json")),
                                                 "readout/lrm_within_auc": cap["scorers"]["readout/lrm"]["within_auc"],

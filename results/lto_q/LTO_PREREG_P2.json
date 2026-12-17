@@ -1,0 +1,38 @@
+{
+  "name": "LTO_PREREG_P2 - replicate the P1 frozen-classifier DEV test on qwen05 and qwen3 (variant e, k=4)",
+  "written": "2026-12-17, after P1 (qwen15 DEV: GO) and before any qwen05/qwen3 lrm_train or DEV generation at k=4/variant e at scale",
+  "approved_by": "user, 2026-12-17 ('Yes' to building the same freeze-then-DEV pipeline for 0.5B and 3B)",
+  "motivation": "PI bar: results must hold across Qwen2.5-Coder 0.5B / 1.5B / 3B. P1 (results/lto_q/LTO_PREREG_P1.json, report results/lto_q/dev_test/report.md) gave GO on qwen15. P2 repeats the identical recipe on the two other sizes with no change chosen after seeing P1 DEV.",
+  "models": [
+    "qwen05 (Qwen2.5-Coder-0.5B-Instruct)",
+    "qwen3 (Qwen2.5-Coder-3B-Instruct)"
+  ],
+  "llm": {
+    "frozen": true,
+    "fp32": true,
+    "prompt_variant": "e",
+    "k": 4,
+    "max_new": 768,
+    "temperature": 0.7,
+    "generator": "lto_q/lq_generate.py (unchanged)"
+  },
+  "per_model_order": [
+    "1. generate plan.json lrm_train (1500 TRAIN questions x 4) with --part pool --pool_set lrm_train",
+    "2. capture the 5 positions with lto_q/lq_capture.py (parity rule as before)",
+    "3. train + save + freeze classifiers exactly as P1 (readout/lrm primary; stated_letter/lrm and full_mean/lrm secondary; within-question SHUFFLED-label readout/lrm control), sha256 into a per-model FROZEN file, BEFORE any DEV generation of that model",
+    "4. generate DEV (953 questions x 4), capture, score once"
+  ],
+  "primary_classifier": "identical to P1: position readout, all layers, LRM config d_model 128 heads 4 ff 256 layers 2 dropout 0.1 lr 1e-3 wd 0.01 bs 64 epochs 10, per-(layer,dim) TRAIN standardisation, 5 seeds 0-4 on all lrm_train samples, DEV score = mean over seeds of per-seed rank; names qwen05_e_readout_lrm_lrmtrain1500_v1 and qwen3_e_readout_lrm_lrmtrain1500_v1 (and matching secondary/control names)",
+  "original_lto_comparison": "full_mean/lrm (mean over CoT tokens = the paper's latent) is trained, saved and reported for every model",
+  "metrics_baselines_ci": "identical to P1 (within-q AUC over mixed questions; selection; selection - MV; random, MV, CWV, oracle, B0 direct from results/boost/<model>/base/direct_trainx.pt; question bootstrap 2000)",
+  "rule_per_model": {
+    "GO_if": "primary within-q AUC >= 0.55 AND (selection - MV) 95% CI lower bound > 0",
+    "WEAK_if": "primary within-q AUC >= 0.55 but (selection - MV) CI includes 0 or is below 0",
+    "NO_GO_if": "primary within-q AUC < 0.55"
+  },
+  "across_models_summary_rule": "report all three models (qwen15 from P1) side by side; the method is said to 'hold across models' only if all three are GO; otherwise report exactly which sizes pass. No re-runs or recipe changes to rescue a model.",
+  "control_interpretation_note": "Learned from P1 (stated before P2 data): the within-question label-shuffle control keeps between-question (difficulty) information, so its within-q AUC is not expected to be 0.5 (P1: 0.595). It is reported as a 'between-question-only' reference; the key comparisons are primary vs MV and primary vs this control. It does not change the verdict.",
+  "test_split": "NOT touched; TEST needs LTO_PROTOCOL_FROZEN.json written after user sign-off",
+  "known_risk_stated_in_advance": "qwen05 with variant e was below B0 direct in the re-pilot (28.3% vs 38.9%, 90 questions); a GO for selection-vs-MV does not imply beating B0 direct, which is reported alongside.",
+  "disclosure_pre_freeze": "2026-12-17: pipeline smoke tests generated and scored, in a scratch dir, 9 lrm_train and 9 DEV questions (1 per subset) x 4 samples for each of qwen05 and qwen3, using 1-epoch smoke classifiers, before any real P2 classifier was frozen. Nothing in the recipe was changed or tuned from them; they remain part of the official sets."
+}

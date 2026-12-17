@@ -1,0 +1,206 @@
+{
+ "name": "qwen05_e_stated_letter_lrm_lrmtrain1500_v1",
+ "role": "secondary_exploratory",
+ "smoke": false,
+ "created": "2026-12-17 15:12:20 CST",
+ "llm_key": "qwen05",
+ "input_shape": [
+  24,
+  896
+ ],
+ "frozen_file": "FROZEN_DEV_P2_qwen05.json",
+ "dir": "results/lto_q/classifiers/qwen05_e_stated_letter_lrm_lrmtrain1500_v1",
+ "prereg": {
+  "path": "results/lto_q/LTO_PREREG_P2.json",
+  "sha256": "adcb000d3ef06ebd6c851e55fdd3b92ef0d1495bd736413b7642aac03aaeeb9b"
+ },
+ "llm": {
+  "model": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "revision": "ea3f2471cf1b1f0db85067f1ef93848e38e88c25",
+  "prompt_variant": "e",
+  "k": 4,
+  "max_new": 768,
+  "dtype": "float32 (frozen, no fine-tuning)"
+ },
+ "position": "stated_letter",
+ "position_text": "hidden state at the CoT token holding the stated answer letter (last answer-pattern match whose letter == row 'stated'; last CoT token if none), lq_capture.py",
+ "layers": "hidden_states[1..24] (all 24)",
+ "model_description": "lq_scale_analysis.make_lrm: linear 896 -> 128, sinusoidal positions over the 24 layers, 2-layer Transformer encoder (4 heads, FF 256, dropout 0.1), mean pool, 2-layer ReLU MLP -> 1 logit; BCE, AdamW lr 0.001 wd 0.01, batch 64, 10 epochs, torch.manual_seed(seed), 1 CPU thread (lq_scale_analysis.train_lrm)",
+ "lrm_cfg": {
+  "d_model": 128,
+  "heads": 4,
+  "ff": 256,
+  "layers": 2,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "wd": 0.01,
+  "bs": 64,
+  "epochs": 10
+ },
+ "epochs": 10,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "standardisation": "x_std = (x - mu) / sd, mu / sd per (layer, dim) over all training samples; sd = std + 1e-5 (stored); stored in standardiser.npz",
+ "ensemble_rule": "score of a sample = mean over the seeds of that seed's rank of the sample among all scored samples (lq_scale_analysis._rank01 = scipy rankdata / n); per question pick the highest-scored sample, ties -> expectation over tied samples",
+ "labels": {
+  "kind": "true",
+  "description": "true correctness of the forced-readout answer (row 'correct' = pred == gold, gold from the TRAIN dataset item, cross-checked with gold_train.json at generation)",
+  "shuffle_seed": null
+ },
+ "training_data": {
+  "description": "plan.json lrm_train (TRAIN POOL questions) generations results/lto_q/gen/qwen05/pool_e_m768_k4 + capture results/lto_q/capture_test/qwen05_pool_e (position 'stated_letter'); loaded with lq_scale_analysis.load_data / load_capture; canonical order (uid, k); ALL samples used (no CV split)",
+  "n_q": 1500,
+  "n_samples": 6000,
+  "uids_sha256": "53aa68f554947e7c4b02432b47577eb685c97fbe41289066db2c7be6d53e1fd1",
+  "items_sha256": "53aa68f554947e7c4b02432b47577eb685c97fbe41289066db2c7be6d53e1fd1",
+  "X_sha256": "aaf0a5046d4aa59a909f8871b49103db3680e8be6613b1d3b2cc7640a6df7b0d",
+  "X_dtype": "float32 (from fp16 npz)",
+  "labels_used_sha256": "cc5b16df77daf332299c65dbd5f2f6757ea0cc45cca92e46c62d497e219464ee",
+  "labels_true_sha256": "cc5b16df77daf332299c65dbd5f2f6757ea0cc45cca92e46c62d497e219464ee",
+  "positive_rate_labels_used": 0.2966666666666667,
+  "uses_dev_or_test": false,
+  "capture_parity_full_mean_vs_saved": {
+   "median_cos": 1.0,
+   "min_cos": 0.9917960395934392,
+   "frac_minlayer_gt_0.99": 1.0
+  },
+  "capture_stated_flags": {
+   "no_stated": 1812,
+   "ok": 4188
+  },
+  "input_files_sha256": {
+   "results/lto_q/capture_test/qwen05_pool_e/meta.json": "ddcbe709a93c268b1fdb363331b63f926520d84ac2ee724492d62708d69f87c6",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_000.json": "fad069e6693aeaf045c34a03ebc3bf89f38e5aba122cf9c9c50bcadd3f821b41",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_000.npz": "96e671b0eacda4f8a353ce28c6e5fb836e196043e165a98f931c989a3138f9ca",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_001.json": "07eb81f92d4fb770304e6045052f5e45820b6b0032d07bb2e3a9783ea719e2f5",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_001.npz": "d3fb428b2aff22616942e3b4205bbba98699fcc05bead6a9201e10142f4eaf05",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_002.json": "44933a9aa2c31f50eb66ca359bfe0aee8675db6001dfb2a163d5143e3b785379",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_002.npz": "5bca1774f04c75628c214765520c2167dcb9d1f112eb1a44868612d69806ee92",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_003.json": "c19d403f4967bab367d1b3afde356fbbdb4d0dcaec0e8403687ca8edadb9f7b8",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_003.npz": "0a47d2f1bdb0c80be5478a7ad68aa1b0a61611f1a9bb781a2e61dbacf117bb69",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_004.json": "3cebd595d88f2bc751fd242d93e91d18f082786ad67cb89f04347bd88ce9ed23",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_004.npz": "301a04a19d4b189f66ad0f5f0735d7a0e2bc5e85f39539d4be9070f768c72cab",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_005.json": "b2779495d033dd91b9209a861c948e9ac35b19a0dfc90dcce51c6f90891440af",
+   "results/lto_q/capture_test/qwen05_pool_e/shard_005.npz": "77aaddcb56cf15514a0e75766894db53b1267efcf706768f7a72adc10c3c69ab",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/meta.json": "f054fca905ef3329beffc622aa1ffe15431ccace73ade4f1f8923219176100a9",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_000.json": "63eedd3041272130017bf0658d8e368892192eac0fb235c6f542bee0385c8721",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_000.jsonl": "11083374a5a9674eff4537fc2b997407fe195ac0a7fd564ef1ef9522059c21fd",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_000.lat.npy": "04d400fbbc7c2b99681e857d1bb3db370a9a9fa9f2ee8f88f5a43684cfdf150e",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_001.json": "94da5cf5354e2f6be955e09ada316e98156bba67b1d198f7abc5c1668380a345",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_001.jsonl": "f4a342bbeabbd5f3f866ab681bd1751a57ede2f8d7ff932b1d5a1c25cda582ab",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_001.lat.npy": "5229f2fd299bc33794c5badae39f081dace95664d4324df67dfa780f61924eeb",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_002.json": "7c35f12053a6555a751535c044ade33c01a23f92d3970ed7f963d7f01da369a1",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_002.jsonl": "1c16f127c4f09115482de6ac1f8ea228b8e53bb5d37c402daba5581e14004c05",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_002.lat.npy": "03fc188ea3b9bf4c871b7892441187a53cd2156279698c30bd0e5795b156ac9f",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_003.json": "5a0d6c9a2be4d3ebc087fc85c127e3ed410e228f31dc03f94dc3c1913aa95ba9",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_003.jsonl": "d681943f67b9bf7d9e847086d21343d856284c3751bee2483a456eab58027ddc",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_003.lat.npy": "414d5064c3b0cc9a945cc08f0592491739c9d11eb7674dcb70a831c1d01213a7",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_004.json": "526a1143fc17408379df20707b25669f64c437ff3aa8f0bda0483123bfd019df",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_004.jsonl": "873fa540c7538d022c81c2dc3137f46434c05f71012e90cd318cd2d5dfd4a823",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_004.lat.npy": "8520b93a5647861cd82e02baa0c55197652511321b56d1e4f309aa862c471cf6",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_005.json": "e8ea2a61d190f9e073b7de7612c2caa0166b5d33ea8427abec0b7d2cc773947b",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_005.jsonl": "06e7eb52656552e00c9e3de2bfc457c745d0304bca4804dae680e6e56021c24c",
+   "results/lto_q/gen/qwen05/pool_e_m768_k4/shard_005.lat.npy": "0ca49869341f6498cdb33c2cf9b55abb4628f86fcf7354d5fa2cb1ddfd7111b5",
+   "results/lto_q/plan.json": "0cdef62ca0866a94380ebbaa1829d9b2b13deab5bcd1f5aee33eca5585673a41",
+   "results/boost/split_v1.json": "197ab9c3fa8ef81c5f193692f2c4a35a2c9e754bb4abadbb5ca6442490932ca4",
+   "results/boost/gold_train.json": "8a605662ecab37c8ee9a6b9e2ac7a7b1f556727736f2306d471c1398725bbbc1"
+  }
+ },
+ "code_sha256": {
+  "lto_q/lq_train_classifiers.py": "d5bd3588a12d6b03c3c29359b44c22f99325622fb5ecc6e5812db45de0ff21da",
+  "lto_q/lq_scale_analysis.py": "6739092a94867131d0f1cd4997c4fdcdcc71726c721ded18d18b7f04a4664e62",
+  "lto_q/lq_common.py": "24411a186875f6d253f915c9a8d91e4bdba36fbec1bd4908a2354d8126812b91",
+  "lto/lto_analyze.py": "2117b7edc0a72dcab541cc62a4e4861f5c87cbeb37a36bd7544cc459951620cd",
+  "lto_q/lq_models.py": "81d151b355de878ff35b2bff7f3ee6c72252a43c3bc8e880197391b861edbfad"
+ },
+ "refactor_check": "fit_lrm was split into train_lrm + predict_lrm (+ make_lrm); verified bit-exact against the pre-refactor fit_lrm on a real 400/200 fold (2 seeds) incl. a state_dict save/load round trip",
+ "reload_reproduces_training_scores": {
+  "0": true,
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "fit_seconds": {
+  "0": 86.3,
+  "1": 83.7,
+  "2": 85.6,
+  "3": 86.1,
+  "4": 89.3
+ },
+ "in_sample_metrics": {
+  "per_seed": {
+   "0": {
+    "within_auc": 0.6938184663536777,
+    "select": 0.45066666666666666,
+    "select_minus_mv": 0.12516666666666668,
+    "pooled_auc": 0.7095616779381224,
+    "within_auc_vs_labels_used": 0.6938184663536776
+   },
+   "1": {
+    "within_auc": 0.6936619718309859,
+    "select": 0.44266666666666665,
+    "select_minus_mv": 0.11716666666666667,
+    "pooled_auc": 0.7126582885137653,
+    "within_auc_vs_labels_used": 0.6936619718309859
+   },
+   "2": {
+    "within_auc": 0.6482785602503913,
+    "select": 0.42,
+    "select_minus_mv": 0.0945,
+    "pooled_auc": 0.6789805101443102,
+    "within_auc_vs_labels_used": 0.6482785602503913
+   },
+   "3": {
+    "within_auc": 0.7197965571205008,
+    "select": 0.47,
+    "select_minus_mv": 0.1445,
+    "pooled_auc": 0.7307128973853774,
+    "within_auc_vs_labels_used": 0.7197965571205008
+   },
+   "4": {
+    "within_auc": 0.7,
+    "select": 0.4653333333333333,
+    "select_minus_mv": 0.13983333333333334,
+    "pooled_auc": 0.7207969007934395,
+    "within_auc_vs_labels_used": 0.7
+   }
+  },
+  "note": "IN-SAMPLE (training-set) metrics: optimistic by construction; not an estimate of generalisation. Labels = true correctness unless stated.",
+  "ensemble_rank_mean": {
+   "within_auc": 0.7316901408450704,
+   "select": 0.4766666666666667,
+   "select_minus_mv": 0.15116666666666667,
+   "pooled_auc": 0.7429338622929869,
+   "within_auc_vs_labels_used": 0.7316901408450704
+  },
+  "baselines": {
+   "majority_vote": 0.3255,
+   "random": 0.2966666666666667,
+   "oracle": 0.7226666666666667,
+   "acc": 0.2966666666666667,
+   "n_mixed_q": 1065
+  }
+ },
+ "environment": {
+  "python": "3.11.18",
+  "torch": "2.5.1+cu121",
+  "numpy": "2.4.6",
+  "host": "csr-88307"
+ },
+ "files": {
+  "config.json": "a74af831c6a186a876fee3a73f548959b56de35c8d73482d581b99812e705998",
+  "model_seed0.pt": "ac34257088fe5a5a0be36080d5d1d3173a212a15d6d1caca3d77d4c7a811880e",
+  "model_seed1.pt": "108e976c05de81be57b7d7811a887f621f0e0cc223f42e624ad482b9c07c564d",
+  "model_seed2.pt": "4f40c9bab77c51f45246fa646b14540e1f5712cb075b7cb02c8590244cd3f1de",
+  "model_seed3.pt": "2db2317c7f781303ceb8bfb584930ffd7e78e904bdf2458ec3a144c66b4b0aaf",
+  "model_seed4.pt": "8c93f18e2a7958ed02e341b59eaf6e6df8da67ddc73985058cfca7ee5ed75d0a",
+  "standardiser.npz": "f1d7ad229f39d6981e75055a8a66413035ec7f201ea3ce3b8a2d957ed0215c13",
+  "train_scores.npz": "8f7c0e0b79ba485032dc9b1fabecef36b26c72ea9af7ab4a62cb5d22fe3945b3"
+ }
+}

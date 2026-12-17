@@ -1,0 +1,63 @@
+{
+  "name": "LTO_PREREG_P1 - frozen readout classifier, one-shot DEV evaluation (qwen15, variant e, k=4)",
+  "written": "2026-12-17, before any DEV generation; no DEV LTO data exists at time of writing",
+  "approved_by": "user, 2026-12-17 ('Let's do the dev test')",
+  "motivation": "capture_test (results/lto_q/capture_test/report.json sha256 1b1fc79d...) gave WEAK on TRAIN CV: within-q AUC 0.601, select-MV +1.3 [-0.6,+3.0]. Its primary pipeline chose a reading position by inner CV over 15 position x scorer pairs; this pre-registration fixes ONE pipeline and tests it once on unseen DEV questions to check the signal is not a selection artefact.",
+  "llm": {
+    "model": "qwen15 (Qwen2.5-Coder-1.5B-Instruct, fp32, frozen, no fine-tuning)",
+    "prompt_variant": "e",
+    "k": 4,
+    "max_new": 768,
+    "temperature": 0.7,
+    "generator": "lto_q/lq_generate.py --part dev (unchanged)"
+  },
+  "training_data": {
+    "set": "plan.json lrm_train (1500 TRAIN questions, 6000 samples) = results/lto_q/gen/qwen15/pool_e_m768_k4 + capture results/lto_q/capture_test/qwen15_pool_e",
+    "plan_sha256": "0cdef62ca0866a94380ebbaa1829d9b2b13deab5bcd1f5aee33eca5585673a41",
+    "uses_dev_or_test": false
+  },
+  "primary_classifier": {
+    "position": "readout (the forced ' (' token after the answer trigger, as defined in lto_q/lq_capture.py)",
+    "layers": "all 28 hidden_states[1..28]",
+    "scorer": "lrm, config identical to capture_test: d_model 128, heads 4, ff 256, layers 2, dropout 0.1, lr 1e-3, wd 0.01, bs 64, epochs 10; inputs standardised per (layer, dim) with TRAIN mean/sd (saved with the model)",
+    "ensemble": "5 models, seeds 0-4, each trained on ALL 6000 training samples; DEV score of a sample = mean over the 5 seeds of that seed's rank of the sample among all DEV samples (same combination rule as capture_test)",
+    "selection": "per DEV question pick the sample with the highest score; ties -> expectation over tied samples",
+    "frozen_before_dev": "weights, standardisation stats and manifest saved under results/lto_q/classifiers/qwen15_e_readout_lrm_lrmtrain1500_v1/ with sha256 recorded BEFORE the DEV generation starts; no retraining, tuning or position/scorer change after DEV data exists"
+  },
+  "secondary_classifiers_exploratory": [
+    "stated_letter/lrm (same recipe) - saved as qwen15_e_stated_letter_lrm_lrmtrain1500_v1",
+    "full_mean/lrm (original LTO latent, same recipe) - saved as qwen15_e_full_mean_lrm_lrmtrain1500_v1"
+  ],
+  "eval_set": {
+    "set": "plan.json dev = split_v1 lora_dev, 953 questions (all 9 subsets)",
+    "scored": "once",
+    "test_split": "NOT touched; TEST (testsub) stays sealed and needs LTO_PROTOCOL_FROZEN.json"
+  },
+  "metrics": {
+    "primary": "within-question AUC over DEV questions with mixed correctness (mean over questions); selection accuracy; selection - majority vote (MV)",
+    "ci": "question-level bootstrap, 2000 resamples, 95% percentile",
+    "baselines": [
+      "random pick (expectation)",
+      "majority vote (ties = expectation)",
+      "confidence-weighted vote",
+      "oracle",
+      "B0 direct (results/boost/qwen15/base/direct_trainx.pt, DEV uids)",
+      "conf (forced-readout confidence) as a sample scorer",
+      "mean_tok_lp",
+      "cot_len"
+    ]
+  },
+  "rule": {
+    "GO_if": "primary within-q AUC >= 0.55 AND (selection - MV) 95% CI lower bound > 0",
+    "WEAK_if": "primary within-q AUC >= 0.55 but (selection - MV) CI includes 0 or is below 0",
+    "NO_GO_if": "primary within-q AUC < 0.55",
+    "note": "secondary classifiers and per-subset results are exploratory and cannot change the verdict"
+  },
+  "controls": [
+    "negative control: an identical 5-seed readout/lrm ensemble trained on TRAIN with correctness labels shuffled within question (seed 0), scored on DEV; expected within-q AUC ~0.5",
+    "capture parity on DEV: full_mean recapture vs saved generation latents (median cos > 0.999, >=95% samples min-layer cos > 0.99) else stop",
+    "leak check: DEV uids and their near-duplicate groups disjoint from lrm_train and from the few-shot demos' questions"
+  ],
+  "power_note": "953 questions (~470 mixed expected); a +1.3 pt gain over MV is unlikely to reach significance at this size; the main question is whether within-q AUC >= 0.55 replicates on unseen questions.",
+  "disclosure_pre_freeze": "2026-12-17: during pipeline smoke tests, 18 DEV questions (2 per subset, --n_per_subset 2) x 4 samples were generated and scored in a scratch dir with 1-epoch smoke classifiers, before the real classifiers were frozen. Nothing in the recipe was changed or tuned from them; outputs stay in scratch. They remain part of the official 953-question DEV set."
+}

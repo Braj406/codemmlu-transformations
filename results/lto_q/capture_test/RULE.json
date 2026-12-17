@@ -1,0 +1,18 @@
+{
+ "name": "LTO capture comparison (where to read the latent), go/no-go",
+ "written": "2026-12-17, before any capture data existed; approved by user ('Can you run the capture comparison?')",
+ "data": "the same 6,000 qwen15 scale-test samples (results/lto_q/gen/qwen15/pool_e_m768_k4; 1,500 TRAIN lrm_train questions x k=4, variant e). No new generation, no DEV/TEST.",
+ "positions": {
+   "full_mean": "mean over all CoT tokens (the original; must reproduce saved latents as a parity check)",
+   "last_tok": "hidden state at the last CoT token",
+   "last32_mean": "mean over the last 32 CoT tokens (all if shorter)",
+   "stated_letter": "hidden state at the answer-letter token the model wrote in its CoT ('(B)' -> 'B'); last CoT token if no stated letter",
+   "readout": "hidden state at the forced-readout position (prompt + CoT + trigger ' (' : the position that predicts the letter)"
+ },
+ "layers": "all 28 layers saved per position, fp16",
+ "evaluation": "identical to results/lto_q/scale_test/RULE.json and lto_q/lq_scale_analysis.py (grouped 5-fold x 5 seeds, scorers LRM / PCA-64 LR / demeaned PCA-64 LR, inner-CV choice), with the POSITION also chosen by inner CV on outer-train only (scorer x position grid). One primary pipeline; every position reported as secondary.",
+ "GO_if": "within-question AUC >= 0.55 AND (selection - MV) 95% CI lower bound > 0",
+ "WEAK_if": "within-question AUC >= 0.55 but selection - MV CI includes 0",
+ "NO_GO_if": "within-question AUC < 0.55",
+ "controls": "shuffled-within-question negative control on the primary pipeline; secondary positions are exploratory (multiple comparisons, 5 positions x 3 scorers) and cannot by themselves turn NO_GO into GO"
+}

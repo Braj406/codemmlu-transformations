@@ -1,0 +1,677 @@
+{
+ "qwen05/a": {
+  "n_samples": 360,
+  "n_items": 180,
+  "cot_len": {
+   "mean": 196.7,
+   "median": 158.0,
+   "p10": 6.0,
+   "p25": 6.75,
+   "p75": 300.0,
+   "p90": 499.0
+  },
+  "stop_reason": {
+   "eos": 88,
+   "answer": 249,
+   "loop": 16,
+   "cap": 7
+  },
+  "bucket_pct": {
+   "<=16": 38.611111111111114,
+   "17-64": 2.5,
+   "65-256": 26.666666666666668,
+   "257-768": 29.72222222222222,
+   ">768": 2.5
+  },
+  "acc_by_bucket": {
+   "<=16": {
+    "n": 139,
+    "acc": 30.935251798561154
+   },
+   "17-64": {
+    "n": 9,
+    "acc": 55.55555555555556
+   },
+   "65-256": {
+    "n": 96,
+    "acc": 37.5
+   },
+   "257-768": {
+    "n": 107,
+    "acc": 19.626168224299064
+   },
+   ">768": {
+    "n": 9,
+    "acc": 33.33333333333333
+   }
+  },
+  "acc_overall": 30.0,
+  "subset_median": {
+   "api_frameworks": 46.0,
+   "code_completion": 266.0,
+   "code_repair": 173.5,
+   "dbms_sql": 195.5,
+   "execution_prediction": 327.5,
+   "fill_in_the_middle": 6.0,
+   "others": 97.5,
+   "programming_syntax": 197.0,
+   "software_principles": 170.5
+  },
+  "text_class_pct": {
+   "answer_only": 38.888888888888886,
+   "one_sentence": 0.2777777777777778,
+   "real_reasoning": 60.833333333333336
+  },
+  "acc_by_text_class": {
+   "answer_only": {
+    "n": 140,
+    "acc": 31.428571428571427
+   },
+   "one_sentence": {
+    "n": 1,
+    "acc": 0.0
+   },
+   "real_reasoning": {
+    "n": 219,
+    "acc": 29.22374429223744
+   }
+  },
+  "within_q": {
+   "n_mixed": 74,
+   "correct_longer": 35,
+   "correct_shorter": 30,
+   "tie": 9,
+   "sign_test_p": 0.620144765081303
+  },
+  "diversity": {
+   "pct_q_answers_differ": 72.22222222222221,
+   "pct_q_mixed_correctness": 41.11111111111111,
+   "pct_q_both_correct": 9.444444444444445,
+   "pct_q_both_wrong": 49.44444444444444
+  },
+  "vs_b0": {
+   "b0_acc": 33.88888888888889,
+   "pct_same_as_b0": 33.05555555555556,
+   "pct_changed": 66.94444444444444,
+   "changed_fix(b0 wrong->cot right)": 63,
+   "changed_break(b0 right->cot wrong)": 77,
+   "changed_wrong_to_wrong": 101,
+   "n": 360,
+   "pct_same_as_b0[answer_only]": 36.42857142857142,
+   "b0_acc_on_items[answer_only]": 32.142857142857146,
+   "pct_same_as_b0[one_sentence]": 0.0,
+   "b0_acc_on_items[one_sentence]": 100.0,
+   "pct_same_as_b0[real_reasoning]": 31.05022831050228,
+   "b0_acc_on_items[real_reasoning]": 34.70319634703196
+  }
+ },
+ "qwen05/b": {
+  "n_samples": 360,
+  "n_items": 180,
+  "cot_len": {
+   "mean": 155.39166666666668,
+   "median": 103.0,
+   "p10": 6.0,
+   "p25": 6.0,
+   "p75": 264.0,
+   "p90": 404.1
+  },
+  "stop_reason": {
+   "answer": 316,
+   "eos": 26,
+   "loop": 17,
+   "cap": 1
+  },
+  "bucket_pct": {
+   "<=16": 43.333333333333336,
+   "17-64": 2.7777777777777777,
+   "65-256": 28.055555555555557,
+   "257-768": 24.72222222222222,
+   ">768": 1.1111111111111112
+  },
+  "acc_by_bucket": {
+   "<=16": {
+    "n": 156,
+    "acc": 32.05128205128205
+   },
+   "17-64": {
+    "n": 10,
+    "acc": 30.0
+   },
+   "65-256": {
+    "n": 101,
+    "acc": 33.663366336633665
+   },
+   "257-768": {
+    "n": 89,
+    "acc": 32.58426966292135
+   },
+   ">768": {
+    "n": 4,
+    "acc": 25.0
+   }
+  },
+  "acc_overall": 32.5,
+  "subset_median": {
+   "api_frameworks": 98.5,
+   "code_completion": 6.0,
+   "code_repair": 193.0,
+   "dbms_sql": 224.0,
+   "execution_prediction": 179.5,
+   "fill_in_the_middle": 6.0,
+   "others": 156.5,
+   "programming_syntax": 153.5,
+   "software_principles": 69.5
+  },
+  "text_class_pct": {
+   "answer_only": 42.77777777777778,
+   "one_sentence": 1.1111111111111112,
+   "real_reasoning": 56.111111111111114
+  },
+  "acc_by_text_class": {
+   "answer_only": {
+    "n": 154,
+    "acc": 31.16883116883117
+   },
+   "one_sentence": {
+    "n": 4,
+    "acc": 50.0
+   },
+   "real_reasoning": {
+    "n": 202,
+    "acc": 33.16831683168317
+   }
+  },
+  "within_q": {
+   "n_mixed": 67,
+   "correct_longer": 23,
+   "correct_shorter": 29,
+   "tie": 15,
+   "sign_test_p": 0.48845566937989204
+  },
+  "diversity": {
+   "pct_q_answers_differ": 66.11111111111111,
+   "pct_q_mixed_correctness": 37.22222222222222,
+   "pct_q_both_correct": 13.88888888888889,
+   "pct_q_both_wrong": 48.888888888888886
+  },
+  "vs_b0": {
+   "b0_acc": 33.88888888888889,
+   "pct_same_as_b0": 32.5,
+   "pct_changed": 67.5,
+   "changed_fix(b0 wrong->cot right)": 68,
+   "changed_break(b0 right->cot wrong)": 73,
+   "changed_wrong_to_wrong": 102,
+   "n": 360,
+   "pct_same_as_b0[answer_only]": 35.064935064935064,
+   "b0_acc_on_items[answer_only]": 28.57142857142857,
+   "pct_same_as_b0[one_sentence]": 50.0,
+   "b0_acc_on_items[one_sentence]": 25.0,
+   "pct_same_as_b0[real_reasoning]": 30.198019801980198,
+   "b0_acc_on_items[real_reasoning]": 38.11881188118812
+  }
+ },
+ "qwen15/a": {
+  "n_samples": 360,
+  "n_items": 180,
+  "cot_len": {
+   "mean": 170.09722222222223,
+   "median": 7.0,
+   "p10": 6.0,
+   "p25": 6.0,
+   "p75": 296.0,
+   "p90": 479.9000000000002
+  },
+  "stop_reason": {
+   "answer": 291,
+   "eos": 55,
+   "loop": 13,
+   "cap": 1
+  },
+  "bucket_pct": {
+   "<=16": 51.111111111111114,
+   "17-64": 0.5555555555555556,
+   "65-256": 18.88888888888889,
+   "257-768": 27.5,
+   ">768": 1.9444444444444444
+  },
+  "acc_by_bucket": {
+   "<=16": {
+    "n": 184,
+    "acc": 41.84782608695652
+   },
+   "17-64": {
+    "n": 2,
+    "acc": 50.0
+   },
+   "65-256": {
+    "n": 68,
+    "acc": 51.470588235294116
+   },
+   "257-768": {
+    "n": 99,
+    "acc": 36.36363636363637
+   },
+   ">768": {
+    "n": 7,
+    "acc": 28.57142857142857
+   }
+  },
+  "acc_overall": 41.94444444444444,
+  "subset_median": {
+   "api_frameworks": 7.0,
+   "code_completion": 202.5,
+   "code_repair": 6.0,
+   "dbms_sql": 263.0,
+   "execution_prediction": 325.5,
+   "fill_in_the_middle": 6.0,
+   "others": 191.0,
+   "programming_syntax": 7.0,
+   "software_principles": 204.5
+  },
+  "text_class_pct": {
+   "answer_only": 50.833333333333336,
+   "one_sentence": 0.2777777777777778,
+   "real_reasoning": 48.888888888888886
+  },
+  "acc_by_text_class": {
+   "answer_only": {
+    "n": 183,
+    "acc": 42.07650273224044
+   },
+   "one_sentence": {
+    "n": 1,
+    "acc": 0.0
+   },
+   "real_reasoning": {
+    "n": 176,
+    "acc": 42.04545454545455
+   }
+  },
+  "within_q": {
+   "n_mixed": 51,
+   "correct_longer": 24,
+   "correct_shorter": 18,
+   "tie": 9,
+   "sign_test_p": 0.44079906734259566
+  },
+  "diversity": {
+   "pct_q_answers_differ": 51.66666666666667,
+   "pct_q_mixed_correctness": 28.333333333333332,
+   "pct_q_both_correct": 27.77777777777778,
+   "pct_q_both_wrong": 43.888888888888886
+  },
+  "vs_b0": {
+   "b0_acc": 45.0,
+   "pct_same_as_b0": 52.22222222222222,
+   "pct_changed": 47.77777777777778,
+   "changed_fix(b0 wrong->cot right)": 43,
+   "changed_break(b0 right->cot wrong)": 54,
+   "changed_wrong_to_wrong": 75,
+   "n": 360,
+   "pct_same_as_b0[answer_only]": 56.830601092896174,
+   "b0_acc_on_items[answer_only]": 44.80874316939891,
+   "pct_same_as_b0[one_sentence]": 100.0,
+   "b0_acc_on_items[one_sentence]": 0.0,
+   "pct_same_as_b0[real_reasoning]": 47.159090909090914,
+   "b0_acc_on_items[real_reasoning]": 45.45454545454545
+  }
+ },
+ "qwen15/b": {
+  "n_samples": 360,
+  "n_items": 180,
+  "cot_len": {
+   "mean": 86.00833333333334,
+   "median": 6.0,
+   "p10": 6.0,
+   "p25": 6.0,
+   "p75": 121.25,
+   "p90": 292.50000000000034
+  },
+  "stop_reason": {
+   "answer": 343,
+   "eos": 9,
+   "loop": 7,
+   "cap": 1
+  },
+  "bucket_pct": {
+   "<=16": 69.16666666666667,
+   "17-64": 1.9444444444444444,
+   "65-256": 16.666666666666668,
+   "257-768": 11.11111111111111,
+   ">768": 1.1111111111111112
+  },
+  "acc_by_bucket": {
+   "<=16": {
+    "n": 249,
+    "acc": 42.570281124497996
+   },
+   "17-64": {
+    "n": 7,
+    "acc": 71.42857142857143
+   },
+   "65-256": {
+    "n": 60,
+    "acc": 35.0
+   },
+   "257-768": {
+    "n": 40,
+    "acc": 42.5
+   },
+   ">768": {
+    "n": 4,
+    "acc": 25.0
+   }
+  },
+  "acc_overall": 41.66666666666667,
+  "subset_median": {
+   "api_frameworks": 6.0,
+   "code_completion": 6.0,
+   "code_repair": 6.0,
+   "dbms_sql": 6.0,
+   "execution_prediction": 6.0,
+   "fill_in_the_middle": 6.0,
+   "others": 6.0,
+   "programming_syntax": 19.0,
+   "software_principles": 6.0
+  },
+  "text_class_pct": {
+   "answer_only": 69.16666666666667,
+   "one_sentence": 1.1111111111111112,
+   "real_reasoning": 29.72222222222222
+  },
+  "acc_by_text_class": {
+   "answer_only": {
+    "n": 249,
+    "acc": 42.570281124497996
+   },
+   "one_sentence": {
+    "n": 4,
+    "acc": 75.0
+   },
+   "real_reasoning": {
+    "n": 107,
+    "acc": 38.31775700934579
+   }
+  },
+  "examples": {
+   "answer_only": [
+    "The answer is (D).",
+    "The answer is (B).",
+    "The answer is (D)."
+   ],
+   "one_sentence": [
+    "To identify defects, classify and manage defects from discovery to resolution. The answer is (B).",
+    "Think briefly and concisely, then finish with \"The answer is\" followed by the letter of the correct option in parentheses.\n\nThe answer is (C).",
+    "To ensure secure communication with Azure SQL Database, the application can use Managed Identities for Azure Resources. The correct answer is (A)"
+   ],
+   "real_reasoning": [
+    "The fragment is broken into 4 fragments with a maximum size of 600 bytes. Since the fragment is 4500 bytes long, the first fragment will be 600 bytes, and the remaining 3900 bytes will be fragmented into 9 fragments with a maximum size of 600 bytes each. The first fragment is at offset 0, and the la",
+    "To grasp the behavior, we need to analyze how the code processes the input and what operations are performed.\n\nHere's a step-by-step breakdown:\n\n1. **Input Reading**: The program reads a string `S` from the user.\n2. **Character Counting**: It creates a `HashMap` to count the occurrences of each char",
+    "Let's first analyze the question:\n\n1. Model-Driven Development (MDD) is a software engineering approach that involves using models to manage the development process.\n2. It is a systematic approach to software development that focuses on creating a model of the system before the actual development be"
+   ]
+  },
+  "within_q": {
+   "n_mixed": 56,
+   "correct_longer": 17,
+   "correct_shorter": 17,
+   "tie": 22,
+   "sign_test_p": 1.0
+  },
+  "diversity": {
+   "pct_q_answers_differ": 51.66666666666667,
+   "pct_q_mixed_correctness": 31.11111111111111,
+   "pct_q_both_correct": 26.111111111111114,
+   "pct_q_both_wrong": 42.77777777777778
+  },
+  "vs_b0": {
+   "b0_acc": 45.0,
+   "pct_same_as_b0": 51.666666666666664,
+   "pct_changed": 48.333333333333336,
+   "changed_fix(b0 wrong->cot right)": 48,
+   "changed_break(b0 right->cot wrong)": 60,
+   "changed_wrong_to_wrong": 66,
+   "n": 360,
+   "pct_same_as_b0[answer_only]": 53.41365461847389,
+   "b0_acc_on_items[answer_only]": 48.19277108433735,
+   "pct_same_as_b0[one_sentence]": 75.0,
+   "b0_acc_on_items[one_sentence]": 50.0,
+   "pct_same_as_b0[real_reasoning]": 46.728971962616825,
+   "b0_acc_on_items[real_reasoning]": 37.38317757009346
+  }
+ },
+ "qwen3/a": {
+  "n_samples": 180,
+  "n_items": 90,
+  "cot_len": {
+   "mean": 108.29444444444445,
+   "median": 7.0,
+   "p10": 6.0,
+   "p25": 6.0,
+   "p75": 177.25,
+   "p90": 408.19999999999993
+  },
+  "stop_reason": {
+   "answer": 156,
+   "loop": 5,
+   "eos": 19
+  },
+  "bucket_pct": {
+   "<=16": 66.11111111111111,
+   "17-64": 3.888888888888889,
+   "65-256": 11.11111111111111,
+   "257-768": 18.333333333333332,
+   ">768": 0.5555555555555556
+  },
+  "acc_by_bucket": {
+   "<=16": {
+    "n": 119,
+    "acc": 52.10084033613446
+   },
+   "17-64": {
+    "n": 7,
+    "acc": 100.0
+   },
+   "65-256": {
+    "n": 20,
+    "acc": 35.0
+   },
+   "257-768": {
+    "n": 33,
+    "acc": 30.303030303030305
+   },
+   ">768": {
+    "n": 1,
+    "acc": 0.0
+   }
+  },
+  "acc_overall": 47.77777777777778,
+  "subset_median": {
+   "api_frameworks": 7.0,
+   "code_completion": 6.0,
+   "code_repair": 6.0,
+   "dbms_sql": 7.0,
+   "execution_prediction": 6.0,
+   "fill_in_the_middle": 7.0,
+   "others": 27.0,
+   "programming_syntax": 6.0,
+   "software_principles": 43.5
+  },
+  "text_class_pct": {
+   "answer_only": 66.11111111111111,
+   "one_sentence": 1.6666666666666667,
+   "real_reasoning": 32.22222222222222
+  },
+  "acc_by_text_class": {
+   "answer_only": {
+    "n": 119,
+    "acc": 52.94117647058824
+   },
+   "one_sentence": {
+    "n": 3,
+    "acc": 66.66666666666666
+   },
+   "real_reasoning": {
+    "n": 58,
+    "acc": 36.206896551724135
+   }
+  },
+  "within_q": {
+   "n_mixed": 22,
+   "correct_longer": 8,
+   "correct_shorter": 5,
+   "tie": 9,
+   "sign_test_p": 0.5810546875
+  },
+  "diversity": {
+   "pct_q_answers_differ": 44.44444444444444,
+   "pct_q_mixed_correctness": 24.444444444444443,
+   "pct_q_both_correct": 35.55555555555556,
+   "pct_q_both_wrong": 40.0
+  },
+  "vs_b0": {
+   "b0_acc": 56.666666666666664,
+   "pct_same_as_b0": 65.0,
+   "pct_changed": 35.0,
+   "changed_fix(b0 wrong->cot right)": 9,
+   "changed_break(b0 right->cot wrong)": 25,
+   "changed_wrong_to_wrong": 29,
+   "n": 180,
+   "pct_same_as_b0[answer_only]": 68.90756302521008,
+   "b0_acc_on_items[answer_only]": 59.66386554621849,
+   "pct_same_as_b0[one_sentence]": 100.0,
+   "b0_acc_on_items[one_sentence]": 66.66666666666666,
+   "pct_same_as_b0[real_reasoning]": 55.172413793103445,
+   "b0_acc_on_items[real_reasoning]": 50.0
+  }
+ },
+ "qwen3/b": {
+  "n_samples": 180,
+  "n_items": 90,
+  "cot_len": {
+   "mean": 58.5,
+   "median": 28.0,
+   "p10": 6.0,
+   "p25": 6.0,
+   "p75": 60.0,
+   "p90": 163.39999999999998
+  },
+  "stop_reason": {
+   "answer": 174,
+   "eos": 3,
+   "loop": 3
+  },
+  "bucket_pct": {
+   "<=16": 42.22222222222222,
+   "17-64": 33.888888888888886,
+   "65-256": 20.0,
+   "257-768": 3.888888888888889,
+   ">768": 0.0
+  },
+  "acc_by_bucket": {
+   "<=16": {
+    "n": 76,
+    "acc": 55.26315789473685
+   },
+   "17-64": {
+    "n": 61,
+    "acc": 63.934426229508205
+   },
+   "65-256": {
+    "n": 36,
+    "acc": 38.88888888888889
+   },
+   "257-768": {
+    "n": 7,
+    "acc": 42.857142857142854
+   },
+   ">768": {
+    "n": 0,
+    "acc": null
+   }
+  },
+  "acc_overall": 54.44444444444444,
+  "subset_median": {
+   "api_frameworks": 23.5,
+   "code_completion": 54.0,
+   "code_repair": 6.0,
+   "dbms_sql": 11.0,
+   "execution_prediction": 43.5,
+   "fill_in_the_middle": 6.0,
+   "others": 56.0,
+   "programming_syntax": 14.5,
+   "software_principles": 28.0
+  },
+  "text_class_pct": {
+   "answer_only": 36.666666666666664,
+   "one_sentence": 18.88888888888889,
+   "real_reasoning": 44.44444444444444
+  },
+  "acc_by_text_class": {
+   "answer_only": {
+    "n": 66,
+    "acc": 48.484848484848484
+   },
+   "one_sentence": {
+    "n": 34,
+    "acc": 76.47058823529412
+   },
+   "real_reasoning": {
+    "n": 80,
+    "acc": 50.0
+   }
+  },
+  "within_q": {
+   "n_mixed": 28,
+   "correct_longer": 13,
+   "correct_shorter": 11,
+   "tie": 4,
+   "sign_test_p": 0.8388197422027588
+  },
+  "diversity": {
+   "pct_q_answers_differ": 46.666666666666664,
+   "pct_q_mixed_correctness": 31.11111111111111,
+   "pct_q_both_correct": 38.88888888888889,
+   "pct_q_both_wrong": 30.0
+  },
+  "vs_b0": {
+   "b0_acc": 56.666666666666664,
+   "pct_same_as_b0": 65.55555555555556,
+   "pct_changed": 34.44444444444444,
+   "changed_fix(b0 wrong->cot right)": 17,
+   "changed_break(b0 right->cot wrong)": 21,
+   "changed_wrong_to_wrong": 24,
+   "n": 180,
+   "pct_same_as_b0[answer_only]": 68.18181818181817,
+   "b0_acc_on_items[answer_only]": 50.0,
+   "pct_same_as_b0[one_sentence]": 79.41176470588235,
+   "b0_acc_on_items[one_sentence]": 76.47058823529412,
+   "pct_same_as_b0[real_reasoning]": 57.49999999999999,
+   "b0_acc_on_items[real_reasoning]": 53.75
+  }
+ },
+ "qwen05/paired_b_minus_a": {
+  "n_q": 180,
+  "acc_diff_pts_mean_lo_hi": [
+   2.5,
+   -3.3333333333333335,
+   8.340277777777676
+  ]
+ },
+ "qwen15/paired_b_minus_a": {
+  "n_q": 180,
+  "acc_diff_pts_mean_lo_hi": [
+   -0.2777777777777778,
+   -6.388888888888888,
+   5.833333333333333
+  ]
+ },
+ "qwen3/paired_b_minus_a": {
+  "n_q": 90,
+  "acc_diff_pts_mean_lo_hi": [
+   6.666666666666667,
+   -0.5555555555555556,
+   13.88888888888889
+  ]
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "started": "2026-12-16 13:05:44",
+ "cpu": {
+  "criterion_cases": [
+   {
+    "text": "Let me think. The answer is (B). More text after.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "B",
+    "n": 10,
+    "ok": true
+   },
+   {
+    "text": "Hmm, so the answer is C.\nThen more.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "C",
+    "n": 8,
+    "ok": true
+   },
+   {
+    "text": "Final Answer: D\nbla",
+    "want": "answer",
+    "got": "answer",
+    "stated": "D",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "text": "**Answer:** (A) is right",
+    "want": "answer",
+    "got": "answer",
+    "stated": "A",
+    "n": 6,
+    "ok": true
+   },
+   {
+    "text": "The answer is: **B**.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "B",
+    "n": 7,
+    "ok": true
+   },
+   {
+    "text": "The answer is (F). Since F is not a label we conti",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "I will finish with: The answer is (X). ok",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "The answer is Always the first one",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "the answer is (J).",
+    "want": "answer",
+    "got": "answer",
+    "stated": "J",
+    "n": 6,
+    "ok": true
+   },
+   {
+    "text": "**Answer**: C\nmore",
+    "want": "answer",
+    "got": "answer",
+    "stated": "C",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "text": "So the answer is $\\boxed{B}$.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "B",
+    "n": 9,
+    "ok": true
+   },
+   {
+    "text": "the value of x is 5 and the value of x is 5 and th",
+    "want": "loop",
+    "got": "loop",
+    "stated": null,
+    "n": 33,
+    "ok": true
+   },
+   {
+    "text": "Step: compute the sum now\nStep: compute the sum no",
+    "want": "loop",
+    "got": "loop",
+    "stated": null,
+    "n": 21,
+    "ok": true
+   },
+   {
+    "text": "line one\n\n\n\nline two\n",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "eos",
+    "want": "eos",
+    "got": "eos",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "text": "mixed batch",
+    "got": [
+     "answer",
+     "loop",
+     null,
+     "answer"
+    ],
+    "n": [
+     6,
+     15,
+     null,
+     4
+    ],
+    "ok": true
+   },
+   {
+    "text": "parse_stated",
+    "ok": true
+   }
+  ],
+  "criterion_ok": true,
+  "tiny_generate": {
+   "reasons": [
+    "answer",
+    "loop",
+    "cap",
+    "eos"
+   ],
+   "n_steps": [
+    10,
+    9,
+    30,
+    4
+   ],
+   "processors": [
+    "Forced",
+    "TemperatureLogitsWarper"
+   ],
+   "default_processors_without_override": [
+    "RepetitionPenaltyLogitsProcessor",
+    "TopKLogitsWarper",
+    "TopPLogitsWarper"
+   ],
+   "ok": true
+  },
+  "CPU_PASS": true
+ },
+ "PASS": true,
+ "wall_s": 5.348629474639893
+}

@@ -1,0 +1,45 @@
+{
+ "rule": "results/lto_q/LTO_PREREG_P1.json",
+ "part": "dev",
+ "run_dir": "results/lto_q/gen/qwen15/dev_e_m768_k4",
+ "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+ "positions": [
+  "full_mean",
+  "last_tok",
+  "last32_mean",
+  "stated_letter",
+  "readout"
+ ],
+ "last_n": 32,
+ "layers": "hidden_states[1..28]",
+ "dtype_saved": "float16",
+ "forward": "fp32, sdpa, right-padded, prompt + cot + trigger + ' ('",
+ "cot_ids": "re-tokenised row text (add_special_tokens=False)",
+ "limit": null,
+ "parity_rule": "median per-sample median-layer cos > 0.999 and >= 95% samples min-layer cos > 0.99",
+ "fwd_budget": 12000,
+ "torch": "2.5.1+cu121",
+ "gpu": "Quadro P6000",
+ "lq_capture_sha256": "5f99832e85348189309a4baa2a683d1d17fb71c73d0893414675bb5c4a04b845",
+ "lq_generate_sha256": "647ab77a04ef1e35a7b072a788a468d274a7047d59ef7fdbe3d39837812a95e0",
+ "started": "2026-12-17 12:00:47",
+ "n": 3812,
+ "cot_len_match_rate": 0.9947534102833159,
+ "stated_flags": {
+  "no_stated": 1045,
+  "ok": 2767
+ },
+ "parity": {
+  "n": 3812,
+  "median_cos": 1.0,
+  "mean_cos": 0.9999982714653015,
+  "min_cos": 0.9928837418556213,
+  "frac_minlayer_gt_0.99": 1.0,
+  "p01_minlayer": 1.0,
+  "ok": true
+ },
+ "sec": 1004.7763874530792,
+ "s_per_sample": 0.263582473098919,
+ "finished": "2026-12-17 12:17:34"
+}

@@ -1,0 +1,94 @@
+{
+ "choice": "e",
+ "flag": "OK",
+ "decider_model": "qwen15",
+ "n_items": 90,
+ "items_sha256": "2344383348a58b833d64e70e89cd5d3f2b98651f9c4941631305c1ec235fa6f7",
+ "rule": {
+  "decider_model": "qwen15",
+  "candidates": [
+   "b",
+   "c",
+   "d",
+   "e"
+  ],
+  "real_reasoning_min": 0.6,
+  "cap_hit_max": 0.05,
+  "loop_max": 0.05,
+  "acc_min_vs_b_pts": -3.0,
+  "real_reasoning_def": "cot_len > 16 AND not answer_only (<= 3 words before the first '(the) (correct) answer is'; whole text if absent) [reasoning_analysis.classify]",
+  "objective": "max fraction of questions with mixed correctness across the 4 samples",
+  "tie_break": "higher stage-2 accuracy, then alphabetical",
+  "fallback": "b, flagged NONE_ELIGIBLE"
+ },
+ "rule_text": "(fixed in this docstring and in lto_q/queue_step1b.sh before any step-1b data existed;\ncopied verbatim into choice.json). Applied to the qwen15 Stage-A runs b, c, d, e (same 90 items, k=4, max_new 768):\n  real reasoning (per sample) = cot_len > 16 tokens AND not \"answer_only\" under the profile analyst's split rule\n                                (reasoning_analysis.classify: <= 3 words before the first \"(the) (correct) answer is\";\n                                a text without that phrase is judged on all its words)\n  eligible  iff  real-reasoning share >= 60%  AND  cap-hit rate (stop_reason == cap at 768) <= 5%\n                 AND  loop rate (stop_reason == loop) <= 5%\n                 AND  stage-2 accuracy (forced readout, mean over samples) >= stage-2 accuracy of variant b - 3 points\n                      (same items)\n  choice    among eligible variants: the highest fraction of questions with mixed correctness across their 4 samples;\n            tie -> higher stage-2 accuracy; remaining tie -> alphabetical order.\n            If none is eligible: b, flagged NONE_ELIGIBLE.\n(b itself is a candidate if it meets the rule.) Thresholds compared with a 1e-9 float tolerance.",
+ "table": {
+  "b": {
+   "real_reasoning": 0.2777777777777778,
+   "cap_hit": 0.0,
+   "loop": 0.019444444444444445,
+   "acc": 0.36944444444444446,
+   "acc_minus_b_pts": 0.0,
+   "mixed_q": 0.4888888888888889,
+   "criteria": {
+    "real_reasoning": false,
+    "cap_hit": true,
+    "loop": true,
+    "acc_vs_b": true
+   },
+   "eligible": false
+  },
+  "c": {
+   "real_reasoning": 0.9972222222222222,
+   "cap_hit": 0.002777777777777778,
+   "loop": 0.11944444444444445,
+   "acc": 0.3888888888888889,
+   "acc_minus_b_pts": 1.944444444444443,
+   "mixed_q": 0.5666666666666667,
+   "criteria": {
+    "real_reasoning": true,
+    "cap_hit": true,
+    "loop": false,
+    "acc_vs_b": true
+   },
+   "eligible": false
+  },
+  "d": {
+   "real_reasoning": 0.9055555555555556,
+   "cap_hit": 0.002777777777777778,
+   "loop": 0.027777777777777776,
+   "acc": 0.4305555555555556,
+   "acc_minus_b_pts": 6.111111111111112,
+   "mixed_q": 0.45555555555555555,
+   "criteria": {
+    "real_reasoning": true,
+    "cap_hit": true,
+    "loop": true,
+    "acc_vs_b": true
+   },
+   "eligible": true
+  },
+  "e": {
+   "real_reasoning": 1.0,
+   "cap_hit": 0.011111111111111112,
+   "loop": 0.05,
+   "acc": 0.3972222222222222,
+   "acc_minus_b_pts": 2.7777777777777732,
+   "mixed_q": 0.5777777777777777,
+   "criteria": {
+    "real_reasoning": true,
+    "cap_hit": true,
+    "loop": true,
+    "acc_vs_b": true
+   },
+   "eligible": true
+  }
+ },
+ "runs": {
+  "b": "results/lto_q/gen/qwen15/pilot_b_m768_k4_nps10",
+  "c": "results/lto_q/gen/qwen15/pilot_c_m768_k4_nps10",
+  "d": "results/lto_q/gen/qwen15/pilot_d_m768_k4_nps10",
+  "e": "results/lto_q/gen/qwen15/pilot_e_m768_k4_nps10"
+ },
+ "created": "2026-12-16 18:51:35"
+}

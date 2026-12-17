@@ -1,0 +1,281 @@
+{
+ "qwen05/a": {
+  "b0conf_auc": 0.5472516166960611,
+  "b0conf_auc_ci": [
+   0.48321508327775464,
+   0.6133413232028976
+  ],
+  "demeaned_pooled_auc": 0.42831422692533805,
+  "demeaned_within_auc": 0.43243243243243246,
+  "n_mixed_q": 74,
+  "demeaned_within_ci": [
+   0.32432432432432434,
+   0.5408783783783766
+  ],
+  "demeaned_select": {
+   "select": 0.2722222222222222,
+   "random": 0.3,
+   "mv": 0.3,
+   "oracle": 0.5055555555555555
+  },
+  "conf_within_auc": 0.5,
+  "latent_predicts_short_auc": 1.0,
+  "mixed_pair_length_mix": {
+   "short_short": 11,
+   "long_long": 30,
+   "short_long": 33
+  },
+  "short_correct_in_short_long_pairs": [
+   0.45454545454545453,
+   33
+  ]
+ },
+ "qwen05/b": {
+  "b0conf_auc": 0.5727902641482888,
+  "b0conf_auc_ci": [
+   0.4920638145452543,
+   0.6434541468994526
+  ],
+  "demeaned_pooled_auc": 0.5353487390524427,
+  "demeaned_within_auc": 0.5970149253731343,
+  "n_mixed_q": 67,
+  "demeaned_within_ci": [
+   0.47761194029850745,
+   0.7164179104477612
+  ],
+  "demeaned_select": {
+   "select": 0.3611111111111111,
+   "random": 0.325,
+   "mv": 0.325,
+   "oracle": 0.5111111111111111
+  },
+  "conf_within_auc": 0.582089552238806,
+  "latent_predicts_short_auc": 0.9964177978883861,
+  "mixed_pair_length_mix": {
+   "short_short": 17,
+   "long_long": 21,
+   "short_long": 29
+  },
+  "short_correct_in_short_long_pairs": [
+   0.5517241379310345,
+   29
+  ]
+ },
+ "qwen05/ab": {
+  "b0conf_auc": 0.5602783389450057,
+  "b0conf_auc_ci": [
+   0.5029815960563496,
+   0.616839159063976
+  ],
+  "demeaned_pooled_auc": 0.4893153759820427,
+  "demeaned_within_auc": 0.47472677595628415,
+  "n_mixed_q": 122,
+  "demeaned_within_ci": [
+   0.4077868852459016,
+   0.5409836065573771
+  ],
+  "demeaned_select": {
+   "select": 0.2611111111111111,
+   "random": 0.3125,
+   "mv": 0.325,
+   "oracle": 0.7055555555555556
+  },
+  "conf_within_auc": 0.532103825136612,
+  "latent_predicts_short_auc": 0.9980139581256232,
+  "mixed_pair_length_mix": {
+   "short_short": 0,
+   "long_long": 0,
+   "short_long": 0
+  },
+  "short_correct_in_short_long_pairs": [
+   null,
+   0
+  ]
+ },
+ "qwen15/a": {
+  "b0conf_auc": 0.6936848442599576,
+  "b0conf_auc_ci": [
+   0.6234806926909879,
+   0.75627436093844
+  ],
+  "demeaned_pooled_auc": 0.47135523939288315,
+  "demeaned_within_auc": 0.45098039215686275,
+  "n_mixed_q": 51,
+  "demeaned_within_ci": [
+   0.3137254901960784,
+   0.5882352941176471
+  ],
+  "demeaned_select": {
+   "select": 0.40555555555555556,
+   "random": 0.41944444444444445,
+   "mv": 0.41944444444444445,
+   "oracle": 0.5611111111111111
+  },
+  "conf_within_auc": 0.5490196078431373,
+  "latent_predicts_short_auc": 1.0,
+  "mixed_pair_length_mix": {
+   "short_short": 10,
+   "long_long": 19,
+   "short_long": 22
+  },
+  "short_correct_in_short_long_pairs": [
+   0.4090909090909091,
+   22
+  ]
+ },
+ "qwen15/b": {
+  "b0conf_auc": 0.6867301587301587,
+  "b0conf_auc_ci": [
+   0.6210276957081305,
+   0.7557416492944575
+  ],
+  "demeaned_pooled_auc": 0.4550793650793651,
+  "demeaned_within_auc": 0.4107142857142857,
+  "n_mixed_q": 56,
+  "demeaned_within_ci": [
+   0.2857142857142857,
+   0.5357142857142857
+  ],
+  "demeaned_select": {
+   "select": 0.3888888888888889,
+   "random": 0.4166666666666667,
+   "mv": 0.4166666666666667,
+   "oracle": 0.5722222222222222
+  },
+  "conf_within_auc": 0.5,
+  "latent_predicts_short_auc": 1.0,
+  "mixed_pair_length_mix": {
+   "short_short": 22,
+   "long_long": 11,
+   "short_long": 23
+  },
+  "short_correct_in_short_long_pairs": [
+   0.5217391304347826,
+   23
+  ]
+ },
+ "qwen15/ab": {
+  "b0conf_auc": 0.6900704889826275,
+  "b0conf_auc_ci": [
+   0.6276334805357301,
+   0.7447473825159577
+  ],
+  "demeaned_pooled_auc": 0.5299558353618408,
+  "demeaned_within_auc": 0.5588235294117647,
+  "n_mixed_q": 102,
+  "demeaned_within_ci": [
+   0.48609068627450974,
+   0.6339869281045752
+  ],
+  "demeaned_select": {
+   "select": 0.46111111111111114,
+   "random": 0.41805555555555557,
+   "mv": 0.43333333333333335,
+   "oracle": 0.7333333333333333
+  },
+  "conf_within_auc": 0.5171568627450981,
+  "latent_predicts_short_auc": 1.0,
+  "mixed_pair_length_mix": {
+   "short_short": 0,
+   "long_long": 0,
+   "short_long": 0
+  },
+  "short_correct_in_short_long_pairs": [
+   null,
+   0
+  ]
+ },
+ "qwen3/a": {
+  "b0conf_auc": 0.790821375556655,
+  "b0conf_auc_ci": [
+   0.7121481543447978,
+   0.8640619206525769
+  ],
+  "demeaned_pooled_auc": 0.5181840672934191,
+  "demeaned_within_auc": 0.5,
+  "n_mixed_q": 22,
+  "demeaned_within_ci": [
+   0.3181818181818182,
+   0.7272727272727273
+  ],
+  "demeaned_select": {
+   "select": 0.4777777777777778,
+   "random": 0.4777777777777778,
+   "mv": 0.4777777777777778,
+   "oracle": 0.6
+  },
+  "conf_within_auc": 0.4090909090909091,
+  "latent_predicts_short_auc": 1.0,
+  "mixed_pair_length_mix": {
+   "short_short": 12,
+   "long_long": 4,
+   "short_long": 6
+  },
+  "short_correct_in_short_long_pairs": [
+   0.6666666666666666,
+   6
+  ]
+ },
+ "qwen3/b": {
+  "b0conf_auc": 0.7775012444001991,
+  "b0conf_auc_ci": [
+   0.7005505282227297,
+   0.8514497433841958
+  ],
+  "demeaned_pooled_auc": 0.539820806371329,
+  "demeaned_within_auc": 0.5714285714285714,
+  "n_mixed_q": 28,
+  "demeaned_within_ci": [
+   0.39285714285714285,
+   0.75
+  ],
+  "demeaned_select": {
+   "select": 0.5666666666666667,
+   "random": 0.5444444444444444,
+   "mv": 0.5444444444444444,
+   "oracle": 0.7
+  },
+  "conf_within_auc": 0.5714285714285714,
+  "latent_predicts_short_auc": 0.9905111336032388,
+  "mixed_pair_length_mix": {
+   "short_short": 5,
+   "long_long": 13,
+   "short_long": 10
+  },
+  "short_correct_in_short_long_pairs": [
+   0.4,
+   10
+  ]
+ },
+ "qwen3/ab": {
+  "b0conf_auc": 0.7829792490118577,
+  "b0conf_auc_ci": [
+   0.7172136411323762,
+   0.8450264697297104
+  ],
+  "demeaned_pooled_auc": 0.5020226037549407,
+  "demeaned_within_auc": 0.5561594202898551,
+  "n_mixed_q": 46,
+  "demeaned_within_ci": [
+   0.45828804347826085,
+   0.6558423913043476
+  ],
+  "demeaned_select": {
+   "select": 0.5222222222222223,
+   "random": 0.5111111111111111,
+   "mv": 0.5416666666666666,
+   "oracle": 0.7666666666666667
+  },
+  "conf_within_auc": 0.5253623188405797,
+  "latent_predicts_short_auc": 0.9978865578865579,
+  "mixed_pair_length_mix": {
+   "short_short": 0,
+   "long_long": 0,
+   "short_long": 0
+  },
+  "short_correct_in_short_long_pairs": [
+   null,
+   0
+  ]
+ }
+}

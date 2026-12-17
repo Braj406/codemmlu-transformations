@@ -1,0 +1,33 @@
+{
+ "name": "qwen15_e_readout_lrm_lrmtrain1500_v1",
+ "role": "primary",
+ "position": "readout",
+ "layers": "hidden_states[1..28] (all 28)",
+ "input_dim": 1536,
+ "n_layers_in": 28,
+ "lrm_cfg": {
+  "d_model": 128,
+  "heads": 4,
+  "ff": 256,
+  "layers": 2,
+  "dropout": 0.1,
+  "lr": 0.001,
+  "wd": 0.01,
+  "bs": 64,
+  "epochs": 10
+ },
+ "epochs": 10,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "labels": "true",
+ "shuffle_seed": null,
+ "ensemble_rule": "score of a sample = mean over the seeds of that seed's rank of the sample among all scored samples (lq_scale_analysis._rank01 = scipy rankdata / n); per question pick the highest-scored sample, ties -> expectation over tied samples",
+ "standardise": "x_std = (x - mu) / sd, mu / sd per (layer, dim) over all training samples; sd = std + 1e-5 (stored)",
+ "torch_threads": 1,
+ "smoke": false
+}

@@ -1,0 +1,470 @@
+== 2026-12-17 09:31:51 START dev test
+d27182131e0f9f3b26b4cd11bd45f45bed7d2ad1b06f168d5f9260daad8151b2  results/lto_q/LTO_PREREG_P1.json
+0cdef62ca0866a94380ebbaa1829d9b2b13deab5bcd1f5aee33eca5585673a41  results/lto_q/plan.json
+6e0a0a32afb2ffa691abec9ef90672afac779b358fa7984b9889e24f715f8fe9  lto_q/lq_train_classifiers.py
+ff296cb07802129e0d1665a3bd485fc30364faf64376ff535007a73ad064aeb8  lto_q/lq_dev_eval.py
+647ab77a04ef1e35a7b072a788a468d274a7047d59ef7fdbe3d39837812a95e0  lto_q/lq_generate.py
+5f99832e85348189309a4baa2a683d1d17fb71c73d0893414675bb5c4a04b845  lto_q/lq_capture.py
+2ecd84431c6f89a8a0751a9b091c85b1eed3006dd6865eec1d9ea757b611ab31  lto_q/lq_scale_analysis.py
+24411a186875f6d253f915c9a8d91e4bdba36fbec1bd4908a2354d8126812b91  lto_q/lq_common.py
+9db5d05195d585af25ed9a0bcfe1c9f15c4d9d712f9b0441180342ab10c3b2c9  lto_q/queue_dev.sh
+torch 2.5.1+cu121
+== 2026-12-17 09:31:54 (a) train + save + freeze classifiers (CPU)
+loaded 6000 samples / 1500 q, acc 0.5160, parity {'median_cos': 1.0, 'min_cos': 0.9954565878287892, 'frac_minlayer_gt_0.99': 1.0}, control labels changed 0.2030 (13s)
+hashing inputs ...
+20 fits (4 classifiers x seeds [0, 1, 2, 3, 4], 10 epochs) on 20 processes
+[Parallel(n_jobs=20)]: Using backend LokyBackend with 20 concurrent workers.
+[Parallel(n_jobs=20)]: Done   6 out of  20 | elapsed:  2.0min remaining:  4.6min
+[Parallel(n_jobs=20)]: Done  11 out of  20 | elapsed:  2.0min remaining:  1.7min
+[Parallel(n_jobs=20)]: Done  16 out of  20 | elapsed:  2.1min remaining:   31.0s
+[Parallel(n_jobs=20)]: Done  20 out of  20 | elapsed:  2.1min finished
+fits done (179s); max fit 125s
+[saved] /home/diversity_project/codemmlu/results/lto_q/classifiers/qwen15_e_readout_lrm_lrmtrain1500_v1: in-sample ensemble within-q AUC 0.8726 (labels used 0.8726)
+[saved] /home/diversity_project/codemmlu/results/lto_q/classifiers/qwen15_e_stated_letter_lrm_lrmtrain1500_v1: in-sample ensemble within-q AUC 0.8111 (labels used 0.8111)
+[saved] /home/diversity_project/codemmlu/results/lto_q/classifiers/qwen15_e_full_mean_lrm_lrmtrain1500_v1: in-sample ensemble within-q AUC 0.9819 (labels used 0.9819)
+[saved] /home/diversity_project/codemmlu/results/lto_q/classifiers/qwen15_e_readout_lrm_lrmtrain1500_SHUFFLED_ctrl_v1: in-sample ensemble within-q AUC 0.5601 (labels used 0.7584)
+FROZEN /home/diversity_project/codemmlu/results/lto_q/classifiers/FROZEN_DEV_P1.json sha256 f260f0c2c47f5b33424b00c7847e4bc507b9bcec8212f149cadae300c13c4866 (256s)
+f260f0c2c47f5b33424b00c7847e4bc507b9bcec8212f149cadae300c13c4866  results/lto_q/classifiers/FROZEN_DEV_P1.json
+== 2026-12-17 09:36:12 (b) DEV generation
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+`torch_dtype` is deprecated! Use `dtype` instead!
+== qwen15 dev_e_m768_k4: 953 items x k=4, caps [], L=28 d=1536 -> /home/diversity_project/codemmlu/results/lto_q/gen/qwen15/dev_e_m768_k4
+[shard 000 batch 000] 16 seqs 124 steps 7.4s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(8), np.str_('loop'): np.int64(1)}
+[shard 000 batch 001] 16 seqs 189 steps 10.5s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 002] 16 seqs 318 steps 18.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 003] 16 seqs 132 steps 7.5s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 004] 16 seqs 220 steps 12.4s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 005] 16 seqs 298 steps 16.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 006] 16 seqs 245 steps 13.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 007] 16 seqs 126 steps 7.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 008] 16 seqs 314 steps 18.0s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(8), np.str_('loop'): np.int64(1)}
+[shard 000 batch 009] 16 seqs 200 steps 11.4s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 010] 16 seqs 227 steps 12.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 011] 16 seqs 451 steps 26.9s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 000 batch 012] 16 seqs 179 steps 10.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 013] 16 seqs 192 steps 11.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 014] 16 seqs 201 steps 11.6s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 015] 16 seqs 213 steps 12.4s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 000 batch 016] 16 seqs 228 steps 13.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 017] 16 seqs 270 steps 15.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 000 batch 018] 16 seqs 136 steps 8.2s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 019] 16 seqs 278 steps 16.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 000 batch 020] 16 seqs 268 steps 15.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 000 batch 021] 16 seqs 317 steps 18.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 022] 16 seqs 322 steps 19.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 023] 16 seqs 367 steps 22.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 024] 16 seqs 353 steps 21.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 025] 16 seqs 172 steps 10.4s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 026] 16 seqs 243 steps 14.6s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 027] 16 seqs 271 steps 16.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 028] 16 seqs 268 steps 16.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 000 batch 029] 16 seqs 401 steps 25.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 030] 16 seqs 346 steps 21.6s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 031] 16 seqs 310 steps 19.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 032] 16 seqs 462 steps 30.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 000 batch 033] 16 seqs 265 steps 16.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 034] 16 seqs 396 steps 25.9s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 000 batch 035] 16 seqs 500 steps 34.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 036] 16 seqs 465 steps 31.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 037] 16 seqs 518 steps 36.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 000 batch 038] 16 seqs 424 steps 29.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 000 batch 039] 16 seqs 290 steps 20.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 040] 16 seqs 592 steps 43.6s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 041] 16 seqs 600 steps 44.9s reasons {np.str_('answer'): np.int64(14), np.str_('loop'): np.int64(2)}
+[shard 000 batch 042] 16 seqs 461 steps 34.5s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 043] 16 seqs 738 steps 59.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 044] 16 seqs 591 steps 47.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 000 batch 045] 16 seqs 613 steps 49.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(2)}
+[shard 000 batch 046] 16 seqs 625 steps 52.1s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 000 batch 047] 16 seqs 522 steps 43.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 000 batch 048] 16 seqs 422 steps 35.2s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 000 batch 049] 16 seqs 476 steps 41.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 000 batch 050] 16 seqs 741 steps 66.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 051] 16 seqs 537 steps 47.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 052] 16 seqs 473 steps 42.5s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 000 batch 053] 16 seqs 447 steps 41.0s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 000 batch 054] 16 seqs 768 steps 74.6s reasons {np.str_('answer'): np.int64(13), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(2)}
+[shard 000 batch 055] 16 seqs 524 steps 49.9s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 000 batch 056] 16 seqs 597 steps 59.1s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(1)}
+[shard 000 batch 057] 16 seqs 428 steps 43.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 000 batch 058] 16 seqs 601 steps 61.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 059] 16 seqs 751 steps 80.0s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 000 batch 060] 16 seqs 423 steps 45.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 000 batch 061] 16 seqs 768 steps 86.3s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1)}
+[shard 000 batch 062] 16 seqs 768 steps 92.3s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1)}
+[shard 000 batch 063] 16 seqs 545 steps 74.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 000] 1024 samples in 2294s (gen 2023 score 264 prefix 0) = 2.24 s/sample | stage-2 acc nan | {'answer': 735, 'cap': 3, 'eos': 255, 'loop': 31} | median cot 118
+[shard 001 batch 000] 16 seqs 226 steps 14.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 001 batch 001] 16 seqs 274 steps 17.4s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 001 batch 002] 16 seqs 261 steps 17.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 003] 16 seqs 400 steps 27.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 004] 16 seqs 768 steps 59.3s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 001 batch 005] 16 seqs 583 steps 44.0s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 006] 16 seqs 364 steps 27.0s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 001 batch 007] 16 seqs 445 steps 34.0s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 001 batch 008] 16 seqs 512 steps 40.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 001 batch 009] 16 seqs 433 steps 34.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 010] 16 seqs 446 steps 35.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 011] 16 seqs 369 steps 29.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 001 batch 012] 16 seqs 499 steps 41.2s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 013] 16 seqs 524 steps 43.9s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 014] 16 seqs 403 steps 33.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 015] 16 seqs 636 steps 55.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 016] 16 seqs 768 steps 69.2s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(5)}
+[shard 001 batch 017] 16 seqs 292 steps 25.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 018] 16 seqs 364 steps 31.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 001 batch 019] 16 seqs 503 steps 44.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 020] 16 seqs 348 steps 30.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 021] 16 seqs 434 steps 38.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 022] 16 seqs 556 steps 50.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 001 batch 023] 16 seqs 478 steps 43.0s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 001 batch 024] 16 seqs 768 steps 72.3s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 001 batch 025] 16 seqs 454 steps 41.2s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 001 batch 026] 16 seqs 612 steps 56.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 027] 16 seqs 499 steps 46.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 001 batch 028] 16 seqs 345 steps 31.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 029] 16 seqs 559 steps 52.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 030] 16 seqs 402 steps 37.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 031] 16 seqs 513 steps 48.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(3)}
+[shard 001 batch 032] 16 seqs 436 steps 41.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 001 batch 033] 16 seqs 414 steps 39.0s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 034] 16 seqs 599 steps 57.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 035] 16 seqs 340 steps 33.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 036] 16 seqs 429 steps 41.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 037] 16 seqs 382 steps 36.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 038] 16 seqs 583 steps 56.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 039] 16 seqs 496 steps 48.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 001 batch 040] 16 seqs 391 steps 38.4s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 041] 16 seqs 367 steps 36.7s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 001 batch 042] 16 seqs 609 steps 60.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 043] 16 seqs 319 steps 32.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 044] 16 seqs 371 steps 37.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 045] 16 seqs 490 steps 49.6s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 001 batch 046] 16 seqs 452 steps 45.8s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 001 batch 047] 16 seqs 604 steps 62.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 048] 16 seqs 505 steps 52.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 001 batch 049] 16 seqs 308 steps 32.7s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 050] 16 seqs 397 steps 41.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 051] 16 seqs 413 steps 43.5s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 001 batch 052] 16 seqs 435 steps 46.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 053] 16 seqs 657 steps 71.7s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 001 batch 054] 16 seqs 300 steps 34.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(2)}
+[shard 001 batch 055] 16 seqs 768 steps 86.2s reasons {np.str_('answer'): np.int64(12), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(3)}
+[shard 001 batch 056] 16 seqs 603 steps 67.5s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 057] 16 seqs 326 steps 38.4s reasons {np.str_('answer'): np.int64(16)}
+[shard 001 batch 058] 16 seqs 768 steps 89.8s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 001 batch 059] 16 seqs 644 steps 78.9s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(4)}
+[shard 001 batch 060] 16 seqs 594 steps 73.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 061] 16 seqs 475 steps 62.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 062] 16 seqs 449 steps 66.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 063] 16 seqs 411 steps 70.2s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 001] 1024 samples in 3388s (gen 2947 score 431 prefix 0) = 3.31 s/sample | stage-2 acc nan | {'answer': 791, 'cap': 5, 'eos': 182, 'loop': 46} | median cot 161
+[shard 002 batch 000] 16 seqs 184 steps 10.5s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 001] 16 seqs 221 steps 12.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 002] 16 seqs 214 steps 12.2s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 002 batch 003] 16 seqs 256 steps 14.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 004] 16 seqs 297 steps 17.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 005] 16 seqs 227 steps 13.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 006] 16 seqs 158 steps 9.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 007] 16 seqs 211 steps 12.3s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(8), np.str_('loop'): np.int64(2)}
+[shard 002 batch 008] 16 seqs 280 steps 16.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 009] 16 seqs 224 steps 13.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 002 batch 010] 16 seqs 190 steps 11.2s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(2)}
+[shard 002 batch 011] 16 seqs 333 steps 19.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 002 batch 012] 16 seqs 369 steps 22.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 013] 16 seqs 314 steps 18.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 002 batch 014] 16 seqs 266 steps 15.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 015] 16 seqs 299 steps 18.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 016] 16 seqs 251 steps 15.1s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 002 batch 017] 16 seqs 247 steps 14.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 018] 16 seqs 206 steps 12.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 019] 16 seqs 546 steps 35.3s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 002 batch 020] 16 seqs 217 steps 13.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 021] 16 seqs 217 steps 13.3s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(1)}
+[shard 002 batch 022] 16 seqs 194 steps 12.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 023] 16 seqs 412 steps 26.0s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 002 batch 024] 16 seqs 334 steps 20.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 025] 16 seqs 232 steps 14.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 026] 16 seqs 287 steps 17.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 027] 16 seqs 339 steps 21.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 028] 16 seqs 455 steps 29.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 029] 16 seqs 195 steps 12.4s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 002 batch 030] 16 seqs 272 steps 17.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 002 batch 031] 16 seqs 446 steps 29.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 032] 16 seqs 289 steps 18.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 033] 16 seqs 327 steps 21.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 034] 16 seqs 267 steps 17.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 035] 16 seqs 510 steps 34.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 036] 16 seqs 574 steps 39.4s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 037] 16 seqs 297 steps 19.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 038] 16 seqs 205 steps 13.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 039] 16 seqs 768 steps 56.1s reasons {np.str_('answer'): np.int64(12), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 002 batch 040] 16 seqs 363 steps 24.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 002 batch 041] 16 seqs 314 steps 20.7s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 042] 16 seqs 486 steps 33.2s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 002 batch 043] 16 seqs 430 steps 29.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 002 batch 044] 16 seqs 272 steps 18.2s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 045] 16 seqs 214 steps 14.5s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 046] 16 seqs 271 steps 18.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 047] 16 seqs 272 steps 18.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 048] 16 seqs 607 steps 43.9s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 049] 16 seqs 309 steps 21.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 050] 16 seqs 227 steps 16.0s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(1)}
+[shard 002 batch 051] 16 seqs 253 steps 17.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 052] 16 seqs 249 steps 17.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 002 batch 053] 16 seqs 273 steps 19.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 054] 16 seqs 397 steps 28.4s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 055] 16 seqs 556 steps 41.1s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 056] 16 seqs 213 steps 15.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 057] 16 seqs 372 steps 27.1s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 058] 16 seqs 443 steps 32.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(2)}
+[shard 002 batch 059] 16 seqs 442 steps 33.4s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 060] 16 seqs 407 steps 31.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 061] 16 seqs 585 steps 47.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 062] 16 seqs 564 steps 46.9s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 002 batch 063] 16 seqs 310 steps 28.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002] 1024 samples in 1612s (gen 1406 score 202 prefix 0) = 1.57 s/sample | stage-2 acc nan | {'answer': 703, 'cap': 1, 'eos': 284, 'loop': 36} | median cot 105
+[shard 003 batch 000] 16 seqs 259 steps 15.0s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(8), np.str_('loop'): np.int64(1)}
+[shard 003 batch 001] 16 seqs 262 steps 15.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 002] 16 seqs 278 steps 16.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 003 batch 003] 16 seqs 224 steps 13.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 004] 16 seqs 335 steps 19.8s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 003 batch 005] 16 seqs 212 steps 12.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 006] 16 seqs 243 steps 14.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 007] 16 seqs 156 steps 9.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 003 batch 008] 16 seqs 377 steps 23.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 003 batch 009] 16 seqs 351 steps 21.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 010] 16 seqs 274 steps 16.6s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 003 batch 011] 16 seqs 352 steps 21.8s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 003 batch 012] 16 seqs 268 steps 16.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 013] 16 seqs 236 steps 14.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 014] 16 seqs 316 steps 19.7s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 003 batch 015] 16 seqs 345 steps 21.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(3)}
+[shard 003 batch 016] 16 seqs 552 steps 36.8s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(3)}
+[shard 003 batch 017] 16 seqs 220 steps 13.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 003 batch 018] 16 seqs 481 steps 31.7s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 019] 16 seqs 317 steps 20.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 020] 16 seqs 486 steps 32.4s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 003 batch 021] 16 seqs 410 steps 27.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 022] 16 seqs 368 steps 24.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 003 batch 023] 16 seqs 288 steps 18.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 003 batch 024] 16 seqs 416 steps 27.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 025] 16 seqs 310 steps 20.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 026] 16 seqs 508 steps 35.1s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 027] 16 seqs 212 steps 14.4s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 028] 16 seqs 768 steps 57.5s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 029] 16 seqs 320 steps 21.7s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 030] 16 seqs 367 steps 25.2s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 003 batch 031] 16 seqs 768 steps 58.2s reasons {np.str_('answer'): np.int64(13), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(2)}
+[shard 003 batch 032] 16 seqs 367 steps 25.5s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(2)}
+[shard 003 batch 033] 16 seqs 441 steps 30.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(4)}
+[shard 003 batch 034] 16 seqs 218 steps 15.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 035] 16 seqs 418 steps 29.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 036] 16 seqs 339 steps 24.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 037] 16 seqs 447 steps 32.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 003 batch 038] 16 seqs 473 steps 34.6s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(2)}
+[shard 003 batch 039] 16 seqs 364 steps 26.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 003 batch 040] 16 seqs 619 steps 48.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 041] 16 seqs 410 steps 30.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 042] 16 seqs 356 steps 27.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 003 batch 043] 16 seqs 371 steps 29.5s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 003 batch 044] 16 seqs 557 steps 46.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 003 batch 045] 16 seqs 503 steps 45.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 046] 4 seqs 252 steps 9.7s reasons {np.str_('answer'): np.int64(4)}
+[shard 003] 740 samples in 1356s (gen 1192 score 161 prefix 0) = 1.83 s/sample | stage-2 acc nan | {'answer': 538, 'cap': 2, 'eos': 163, 'loop': 37} | median cot 118
+[done] /home/diversity_project/codemmlu/results/lto_q/gen/qwen15/dev_e_m768_k4
+== 2026-12-17 12:00:37 (c) DEV capture
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+`torch_dtype` is deprecated! Use `dtype` instead!
+[shard_000] 1024 rows fwd 247s (0.242 s/sample) | cot_len match 1020/1024 | stated {'no_stated': 289, 'ok': 735} | parity median 1.000000 min 0.9996 frac>0.99 1.000 ok=True
+[shard_001] 1024 rows fwd 412s (0.403 s/sample) | cot_len match 1020/1024 | stated {'ok': 791, 'no_stated': 233} | parity median 1.000000 min 0.9990 frac>0.99 1.000 ok=True
+[shard_002] 1024 rows fwd 187s (0.183 s/sample) | cot_len match 1015/1024 | stated {'ok': 703, 'no_stated': 321} | parity median 1.000000 min 0.9929 frac>0.99 1.000 ok=True
+[shard_003] 740 rows fwd 149s (0.202 s/sample) | cot_len match 737/740 | stated {'no_stated': 202, 'ok': 538} | parity median 1.000000 min 0.9986 frac>0.99 1.000 ok=True
+{
+ "n": 3812,
+ "cot_len_match_rate": 0.9947534102833159,
+ "stated_flags": {
+  "no_stated": 1045,
+  "ok": 2767
+ },
+ "parity": {
+  "n": 3812,
+  "median_cos": 1.0,
+  "mean_cos": 0.9999982714653015,
+  "min_cos": 0.9928837418556213,
+  "frac_minlayer_gt_0.99": 1.0,
+  "p01_minlayer": 1.0,
+  "ok": true
+ },
+ "s_per_sample": 0.263582473098919
+}
+[done] /home/diversity_project/codemmlu/results/lto_q/dev_test/capture_qwen15_dev_e
+== 2026-12-17 12:17:35 (d) DEV evaluation (one shot)
+integrity: 40 files, problems 0, frozen before DEV gen True, prereg sha match True
+device=cpu dtype=torch.float16 gpu=cpu
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+DEV: 3812 samples / 953 q (complete True), acc 0.4638 (21s)
+capture parity {'median_cos': 1.0, 'min_cos': 0.9928837197939565, 'frac_minlayer_gt_0.99': 1.0, 'ok': True}
+  scored qwen15_e_readout_lrm_lrmtrain1500_v1 (5 seeds)
+  scored qwen15_e_stated_letter_lrm_lrmtrain1500_v1 (5 seeds)
+  scored qwen15_e_full_mean_lrm_lrmtrain1500_v1 (5 seeds)
+  scored qwen15_e_readout_lrm_lrmtrain1500_SHUFFLED_ctrl_v1 (5 seeds)
+# P1 DEV test: frozen readout classifier on unseen DEV questions (qwen15, variant e, k=4)
+
+**VERDICT: GO** - within-q AUC 0.6424 >= 0.55 and selection - MV CI lower bound +0.0184 > 0
+
+Rule (`results/lto_q/LTO_PREREG_P1.json`, sha256 `d27182131e0f9f3b...`, written before any DEV generation): GO if primary within-q AUC >= 0.55 AND (selection - MV) 95% CI lower bound > 0; WEAK if primary within-q AUC >= 0.55 but (selection - MV) CI includes 0 or is below 0; NO_GO if primary within-q AUC < 0.55. secondary classifiers and per-subset results are exploratory and cannot change the verdict.
+
+Data: `results/lto_q/gen/qwen15/dev_e_m768_k4` + capture `results/lto_q/dev_test/capture_qwen15_dev_e`; 3812 samples / 953 DEV questions (523 with mixed correctness); stage-2 accuracy 46.4 [44.1, 48.7]%; all correct 21.1%, all wrong 24.0%; CoT median 125 tokens; stop reasons answer 72.6%, cap 0.3%, eos 23.2%, loop 3.9%.
+
+Integrity: 40 classifier files re-hashed against `FROZEN_DEV_P1.json` (frozen 2026-12-17 09:36:10 CST): OK; frozen before DEV generation started (2026-12-17 09:36:25): True; prereg unchanged since freeze: True; classifier code unchanged since freeze: True {'lto_q/lq_train_classifiers.py': True, 'lto_q/lq_scale_analysis.py': True, 'lto_q/lq_common.py': True, 'lto/lto_analyze.py': True}. Capture parity (full_mean vs saved latents): median cos 1.000000, min-layer cos > 0.99 for 100.0% -> OK. Gold: lq_common.load_gold_train() (results/boost/gold_train.json), agrees with B0 gold: True, dataset items mismatches: 0.
+
+## Primary: qwen15_e_readout_lrm_lrmtrain1500_v1 (5-seed rank-mean ensemble, frozen)
+
+- within-question AUC: **0.642 [0.611, 0.675]** over 523 mixed questions (threshold 0.55)
+- selection accuracy 53.5 [50.4, 56.9]%; selection - MV **+4.2 [+1.8, +6.8] pts**; selection - random +7.1 [+4.9, +9.4] pts; selection - CWV +4.2 [+1.4, +6.9] pts
+- pooled AUC 0.756 [0.734, 0.777]
+- TRAIN-CV reference (capture test, readout/lrm): within-q AUC 0.605 [0.575, 0.633], selection - MV +1.3 [-0.6, +3.1] pts
+
+## Baselines (question level, %)
+
+| random | MV | CWV | oracle | B0 direct | MV - random pts | CWV - MV pts |
+|---|---|---|---|---|---|---|
+| 46.4 [44.1, 48.7] | 49.3 [46.4, 52.3] | 49.3 [46.2, 52.5] | 76.0 [73.3, 78.8] | 49.8 [46.9, 53.2] | +2.9 [+1.7, +4.2] | +0.0 [-1.0, +1.1] |
+
+## All scorers (primary, secondaries / control / non-latent are exploratory)
+
+| scorer | within-q AUC [CI] | select % [CI] | select - MV pts [CI] | select - random pts [CI] | pooled AUC [CI] |
+|---|---|---|---|---|---|
+| readout/lrm (PRIMARY) | 0.642 [0.611, 0.675] | 53.5 [50.4, 56.9] | +4.2 [+1.8, +6.8] | +7.1 [+4.9, +9.4] | 0.756 [0.734, 0.777] |
+| stated_letter/lrm (secondary) | 0.628 [0.595, 0.661] | 52.7 [49.6, 55.9] | +3.4 [+0.8, +5.9] | +6.3 [+4.1, +8.5] | 0.731 [0.710, 0.754] |
+| full_mean/lrm (secondary) | 0.517 [0.486, 0.548] | 48.0 [44.7, 51.2] | -1.3 [-3.9, +1.1] | +1.6 [-0.6, +3.6] | 0.647 [0.622, 0.669] |
+| readout/lrm SHUFFLED labels (neg. control) | 0.595 [0.563, 0.627] | 49.8 [46.5, 53.0] | +0.5 [-2.2, +3.0] | +3.4 [+1.2, +5.6] | 0.720 [0.697, 0.742] |
+| conf | 0.508 [0.476, 0.538] | 45.6 [42.6, 48.8] | -3.6 [-6.2, -1.2] | -0.7 [-2.8, +1.3] | 0.577 [0.555, 0.598] |
+| mean_tok_lp | 0.508 [0.478, 0.538] | 46.5 [43.4, 49.5] | -2.8 [-5.4, -0.3] | +0.1 [-2.0, +2.2] | 0.481 [0.461, 0.502] |
+| cot_len | 0.480 [0.450, 0.511] | 43.4 [40.2, 46.6] | -5.8 [-8.5, -3.4] | -2.9 [-5.1, -0.8] | 0.392 [0.371, 0.414] |
+| b0_conf | 0.500 [0.500, 0.500] | 46.4 [44.1, 48.7] | -2.9 [-4.2, -1.7] | +0.0 [+0.0, +0.0] | 0.715 [0.691, 0.739] |
+
+**Negative control** (labels shuffled within question at training): within-q AUC 0.595 [0.563, 0.627]; CI contains 0.5: False **(control deviates from 0.5 - interpret the primary with care)**
+
+b0_conf is constant within a question (within-q AUC 0.5, selection = random by construction).
+
+## Leak check
+
+| check | count |
+|---|---|
+| n_dev_q | 953 |
+| n_dev_groups | 824 |
+| dev_uids_in_lrm_train | 0 |
+| dev_groups_in_lrm_train_groups | 0 |
+| n_demo_uids_in_dev_prompts | 3016 |
+| dev_uids_in_dev_prompt_demos | 0 |
+| dev_groups_in_dev_prompt_demo_groups | 0 |
+| n_demo_uids_in_lrm_train_prompts | 3517 |
+| dev_uids_in_lrm_train_prompt_demos | 0 |
+| dev_groups_in_lrm_train_prompt_demo_groups | 0 |
+| dev_uids_in_test_or_testsub | 0 |
+| dev_q_sharing_a_group_with_lrm_train_or_demos | 0 |
+| info_dev_prompt_demos_that_are_lrm_train_questions | 637 |
+
+Leak free: **True**; DEV prompt demos match plan: True. demos are TRAIN questions shown with their gold in the prompt; a DEV-prompt demo that is also an lrm_train question is not a DEV leak (no DEV question / group is involved).
+
+Sensitivity row: no DEV question shares a near-duplicate group with lrm_train or any demo: no sensitivity row needed.
+
+## Seed robustness (each seed's rank alone; point estimates)
+
+| classifier | within-q AUC per seed | select - MV pts per seed |
+|---|---|---|
+| readout/lrm (PRIMARY) | 0.626, 0.626, 0.618, 0.595, 0.613 | +3.4, +1.9, +1.9, +2.4, +3.7 |
+| stated_letter/lrm (secondary) | 0.616, 0.589, 0.618, 0.593, 0.602 | +2.3, +1.5, +3.6, +1.7, +1.0 |
+| full_mean/lrm (secondary) | 0.497, 0.548, 0.529, 0.509, 0.520 | -3.9, +1.4, -0.2, -1.0, -2.5 |
+| readout/lrm SHUFFLED labels (neg. control) | 0.586, 0.563, 0.582, 0.570, 0.583 | +0.3, -0.1, -0.1, -0.3, +0.8 |
+
+## Per subset (exploratory)
+
+| subset | n q | mixed q | readout/lrm (PRIMARY) wq-AUC | stated_letter/lrm (secondary) wq-AUC | full_mean/lrm (secondary) wq-AUC | readout/lrm SHUFFLED labels (neg. control) wq-AUC | conf wq-AUC | primary select - MV pts |
+|---|---|---|---|---|---|---|---|---|
+| api_frameworks | 106 | 46 | 0.611 [0.496, 0.720] | 0.639 [0.515, 0.754] | 0.587 [0.482, 0.680] | 0.572 [0.456, 0.690] | 0.589 [0.478, 0.698] | -3.3 [-8.0, +1.4] |
+| code_completion | 25 | 16 | 0.578 [0.385, 0.759] | 0.599 [0.400, 0.778] | 0.531 [0.358, 0.693] | 0.646 [0.462, 0.819] | 0.432 [0.244, 0.616] | +10.0 [-4.0, +25.0] |
+| code_repair | 12 | 7 | 0.619 [0.333, 0.905] | 0.583 [0.259, 0.917] | 0.476 [0.179, 0.792] | 0.440 [0.177, 0.704] | 0.369 [0.135, 0.633] | +8.3 [-8.3, +27.1] |
+| dbms_sql | 59 | 25 | 0.690 [0.530, 0.838] | 0.530 [0.368, 0.682] | 0.490 [0.337, 0.633] | 0.543 [0.385, 0.701] | 0.550 [0.402, 0.702] | +3.0 [-7.6, +12.7] |
+| execution_prediction | 150 | 111 | 0.687 [0.617, 0.754] | 0.680 [0.605, 0.753] | 0.524 [0.454, 0.594] | 0.650 [0.583, 0.717] | 0.535 [0.466, 0.602] | +14.2 [+6.7, +21.8] |
+| fill_in_the_middle | 150 | 90 | 0.844 [0.777, 0.904] | 0.787 [0.722, 0.846] | 0.452 [0.384, 0.522] | 0.711 [0.640, 0.782] | 0.521 [0.449, 0.598] | +17.2 [+10.5, +23.7] |
+| others | 146 | 74 | 0.489 [0.402, 0.574] | 0.511 [0.429, 0.593] | 0.547 [0.457, 0.637] | 0.463 [0.375, 0.555] | 0.470 [0.391, 0.549] | -5.3 [-11.0, +0.2] |
+| programming_syntax | 153 | 70 | 0.650 [0.562, 0.734] | 0.583 [0.508, 0.662] | 0.480 [0.390, 0.564] | 0.596 [0.507, 0.685] | 0.511 [0.430, 0.589] | +1.0 [-5.4, +7.4] |
+| software_principles | 152 | 84 | 0.514 [0.428, 0.594] | 0.563 [0.486, 0.645] | 0.551 [0.475, 0.624] | 0.543 [0.474, 0.613] | 0.460 [0.386, 0.536] | -1.5 [-6.7, +4.1] |
+
+## Notes
+
+- Scores: per classifier and seed, the frozen model's logit on every DEV sample is ranked among all DEV samples; the ensemble score is the mean rank over seeds (prereg). Selection = top-scored of the 4 samples (ties: expectation). MV / CWV ties: expectation over tied letters. Within-q AUC = pairwise AUC averaged over questions with mixed correctness. CIs: question-level bootstrap (lq_scale_analysis.Ctx, B = 2000, rng 12345; per-subset rng 7).
+- Correctness = forced-readout letter == gold (gold from gold_train.json; DEV = lora_dev subset of TRAIN).
+- Wall time 1.8 min.
+
+VERDICT: GO
+== 2026-12-17 12:19:27 done
+== DEV_EXIT=0

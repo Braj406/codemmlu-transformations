@@ -1,0 +1,12 @@
+{
+ "name": "LTO scale test (go/no-go before P1 pre-registration)",
+ "written": "2026-12-16, before any scale-test data existed; approved by user ('Yes')",
+ "data": "qwen15, plan lrm_train (1,500 POOL/TRAIN items, disjoint from pilot), variant e, k=4, max_new 768, T=0.7; no DEV/TEST",
+ "evaluation": "grouped-by-uid 5-fold CV (x5 seeds) on these 1,500 questions; classifier = LRM (2-layer transformer over all-layer latents, as lto/lto_analyze.py) and PCA logistic probes (plain and within-question demeaned); best latent scorer chosen by inner CV only, never by the outer test folds",
+ "primary": ["within-question AUC of the chosen latent scorer over questions with mixed correctness", "selection accuracy (top-scored of 4) minus majority vote, paired question bootstrap 95% CI"],
+ "GO_if": "within-question AUC >= 0.55 AND (selection - MV) 95% CI lower bound > 0",
+ "WEAK_if": "within-question AUC >= 0.55 but selection - MV CI includes 0 -> report to user/Ravishka, no automatic go",
+ "NO_GO_if": "within-question AUC < 0.55",
+ "required_baselines": ["majority vote", "random pick", "oracle", "conf (forced-readout confidence)", "mean_tok_lp", "B0 direct accuracy", "conf-weighted vote"],
+ "notes": "variant e chosen by the pre-set step-1b rule; variant d (most accurate on qwen15 pilot) noted as an alternative, not tested here"
+}

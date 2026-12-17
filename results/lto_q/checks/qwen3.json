@@ -1,0 +1,307 @@
+{
+ "started": "2026-12-16 13:07:21",
+ "cpu": {
+  "criterion_cases": [
+   {
+    "text": "Let me think. The answer is (B). More text after.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "B",
+    "n": 10,
+    "ok": true
+   },
+   {
+    "text": "Hmm, so the answer is C.\nThen more.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "C",
+    "n": 8,
+    "ok": true
+   },
+   {
+    "text": "Final Answer: D\nbla",
+    "want": "answer",
+    "got": "answer",
+    "stated": "D",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "text": "**Answer:** (A) is right",
+    "want": "answer",
+    "got": "answer",
+    "stated": "A",
+    "n": 6,
+    "ok": true
+   },
+   {
+    "text": "The answer is: **B**.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "B",
+    "n": 7,
+    "ok": true
+   },
+   {
+    "text": "The answer is (F). Since F is not a label we conti",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "I will finish with: The answer is (X). ok",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "The answer is Always the first one",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "the answer is (J).",
+    "want": "answer",
+    "got": "answer",
+    "stated": "J",
+    "n": 6,
+    "ok": true
+   },
+   {
+    "text": "**Answer**: C\nmore",
+    "want": "answer",
+    "got": "answer",
+    "stated": "C",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "text": "So the answer is $\\boxed{B}$.",
+    "want": "answer",
+    "got": "answer",
+    "stated": "B",
+    "n": 9,
+    "ok": true
+   },
+   {
+    "text": "the value of x is 5 and the value of x is 5 and th",
+    "want": "loop",
+    "got": "loop",
+    "stated": null,
+    "n": 33,
+    "ok": true
+   },
+   {
+    "text": "Step: compute the sum now\nStep: compute the sum no",
+    "want": "loop",
+    "got": "loop",
+    "stated": null,
+    "n": 21,
+    "ok": true
+   },
+   {
+    "text": "line one\n\n\n\nline two\n",
+    "want": null,
+    "got": null,
+    "stated": null,
+    "n": null,
+    "ok": true
+   },
+   {
+    "text": "eos",
+    "want": "eos",
+    "got": "eos",
+    "n": 5,
+    "ok": true
+   },
+   {
+    "text": "mixed batch",
+    "got": [
+     "answer",
+     "loop",
+     null,
+     "answer"
+    ],
+    "n": [
+     6,
+     15,
+     null,
+     4
+    ],
+    "ok": true
+   },
+   {
+    "text": "parse_stated",
+    "ok": true
+   }
+  ],
+  "criterion_ok": true,
+  "tiny_generate": {
+   "reasons": [
+    "answer",
+    "loop",
+    "cap",
+    "eos"
+   ],
+   "n_steps": [
+    10,
+    9,
+    30,
+    4
+   ],
+   "processors": [
+    "Forced",
+    "TemperatureLogitsWarper"
+   ],
+   "default_processors_without_override": [
+    "RepetitionPenaltyLogitsProcessor",
+    "TopKLogitsWarper",
+    "TopPLogitsWarper"
+   ],
+   "ok": true
+  },
+  "CPU_PASS": true
+ },
+ "gpu": {
+  "model": "qwen3",
+  "items": [
+   "api_frameworks/k00001",
+   "api_frameworks/k00003",
+   "api_frameworks/k00008",
+   "api_frameworks/k00009",
+   "code_completion/rt00001",
+   "code_completion/rt00002",
+   "code_completion/rt00005",
+   "code_completion/rt00008",
+   "code_repair/rt00168",
+   "code_repair/rt00171",
+   "code_repair/rt00176",
+   "code_repair/rt00178",
+   "dbms_sql/k07823",
+   "dbms_sql/k07824",
+   "dbms_sql/k07825",
+   "dbms_sql/k07826",
+   "execution_prediction/rt02375",
+   "execution_prediction/rt02376",
+   "execution_prediction/rt02377",
+   "execution_prediction/rt02378",
+   "fill_in_the_middle/rt00241",
+   "fill_in_the_middle/rt00242",
+   "fill_in_the_middle/rt00243",
+   "fill_in_the_middle/rt00244",
+   "others/k10168",
+   "others/k10169",
+   "others/k10171",
+   "others/k10174",
+   "programming_syntax/k00713",
+   "programming_syntax/k00715",
+   "programming_syntax/k00718",
+   "programming_syntax/k00719",
+   "software_principles/k06922",
+   "software_principles/k06923",
+   "software_principles/k06925",
+   "software_principles/k06927"
+  ],
+  "reader": {
+   "paren": [
+    320
+   ],
+   "sp": {
+    "A": 362,
+    "B": 425,
+    "C": 356,
+    "D": 422,
+    "E": 468,
+    "F": 434,
+    "G": 479,
+    "H": 472,
+    "I": 358,
+    "J": 619
+   },
+   "bare": {
+    "A": 32,
+    "B": 33,
+    "C": 34,
+    "D": 35,
+    "E": 36,
+    "F": 37,
+    "G": 38,
+    "H": 39,
+    "I": 40,
+    "J": 41
+   },
+   "trigger_tail": " answer is"
+  },
+  "parity_max_abs_dlogp": 3.159914792982832e-05,
+  "parity_ids_mismatch": 0,
+  "mirror_max_abs_dprob": 1.1102230246251565e-16,
+  "mirror_max_rel_dlatent": 1.87462501344271e-05,
+  "latent_shape": [
+   36,
+   2048
+  ],
+  "latent_expected": [
+   36,
+   2048
+  ],
+  "batched_max_abs_dlogp": 3.2766941209683154e-05,
+  "batched_max_rel_dlatent": 3.7069989048177376e-05,
+  "batched_max_abs_dmean_tok_lp": 5.245208740234375e-06,
+  "greedy_identical": "8/8",
+  "greedy_divergences": [],
+  "snapshot_repetition_penalty": 1.05,
+  "sampled_processors": [
+   "TemperatureLogitsWarper"
+  ],
+  "sampled_reasons": [
+   "answer",
+   "answer",
+   "answer",
+   "answer",
+   "answer",
+   "answer",
+   "answer",
+   "answer"
+  ],
+  "sampled_n_steps": [
+   6,
+   6,
+   6,
+   7,
+   6,
+   6,
+   6,
+   6
+  ],
+  "sampled_stated": [
+   "A",
+   "B",
+   "A",
+   "C",
+   "C",
+   "A",
+   "C",
+   "D"
+  ],
+  "checks": {
+   "reader": true,
+   "parity": true,
+   "mirror": true,
+   "batched": true,
+   "greedy": true,
+   "rp": true,
+   "latent": true,
+   "stopping": true
+  },
+  "GPU_PASS": true
+ },
+ "PASS": true,
+ "wall_s": 83.59972071647644
+}

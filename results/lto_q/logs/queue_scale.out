@@ -1,0 +1,416 @@
+== 2026-12-16 19:57:06 START scale gen
+12cdd08ebdbfde325ee943e4d7d95cda1eea282b3629b7b6336c9206afa951c3  results/lto_q/scale_test/RULE.json
+bd5d0fae0b0112ab0d6eb52570f2763057303cd1a743b6f9a99e9352fdfa6b78  lto_q/lq_check.py
+24411a186875f6d253f915c9a8d91e4bdba36fbec1bd4908a2354d8126812b91  lto_q/lq_common.py
+647ab77a04ef1e35a7b072a788a468d274a7047d59ef7fdbe3d39837812a95e0  lto_q/lq_generate.py
+fb57f5f98ac9776724141753e29520d48a8d1ecf7ef2c598955b53fbc2337c10  lto_q/lq_make_plan.py
+8718a65c294213720a9a0dae5de8d14db2ece5eba1b75d737c4a73fefa5fef9f  lto_q/lq_pilot_report.py
+b87e0999ea45dc1b322b94592a31f1b568a6c931e30700846fb76130d92e22ef  lto_q/lq_prompt_hash.py
+device=cuda dtype=torch.bfloat16 gpu=Quadro P6000
+torch=2.5.1+cu121 transformers=4.57.6 python=3.11.18
+Metrics loaded.
+CodeMMLU loader, verbatim templates, and v4 answer extraction loaded.
+Model loader loaded.
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'api_frameworks' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/api_frameworks/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:22 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_completion' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_completion/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:42:08 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'code_repair' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/code_repair/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:25 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'dbms_sql' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/dbms_sql/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:40:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'execution_prediction' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/execution_prediction/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:59 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'fill_in_the_middle' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/fill_in_the_middle/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:24 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'others' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/others/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:50 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'programming_syntax' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/programming_syntax/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 19:41:52 2026).
+Using the latest cached version of the dataset since Fsoft-AIC/CodeMMLU couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'software_principles' at /home/diversity_project/.cache/huggingface/datasets/Fsoft-AIC___code_mmlu/software_principles/0.0.0/f7c1221269df3609eb5c3023770126839e24e608 (last modified on Mon Dec 14 20:28:20 2026).
+`torch_dtype` is deprecated! Use `dtype` instead!
+== qwen15 pool_e_m768_k4: 1500 items x k=4, caps [], L=28 d=1536 -> /home/diversity_project/codemmlu/results/lto_q/gen/qwen15/pool_e_m768_k4
+[shard 000 batch 000] 16 seqs 214 steps 12.2s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 001] 16 seqs 173 steps 9.6s reasons {np.str_('answer'): np.int64(5), np.str_('eos'): np.int64(11)}
+[shard 000 batch 002] 16 seqs 246 steps 13.6s reasons {np.str_('answer'): np.int64(5), np.str_('eos'): np.int64(11)}
+[shard 000 batch 003] 16 seqs 214 steps 11.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 004] 16 seqs 184 steps 10.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 005] 16 seqs 260 steps 14.5s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 006] 16 seqs 175 steps 9.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 007] 16 seqs 768 steps 50.9s reasons {np.str_('answer'): np.int64(9), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(6)}
+[shard 000 batch 008] 16 seqs 143 steps 8.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 009] 16 seqs 156 steps 8.8s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 010] 16 seqs 186 steps 10.5s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 011] 16 seqs 166 steps 9.4s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(1)}
+[shard 000 batch 012] 16 seqs 362 steps 21.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 013] 16 seqs 121 steps 7.0s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 014] 16 seqs 205 steps 11.6s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 015] 16 seqs 137 steps 7.8s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 016] 16 seqs 153 steps 8.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 017] 16 seqs 191 steps 11.0s reasons {np.str_('answer'): np.int64(4), np.str_('eos'): np.int64(12)}
+[shard 000 batch 018] 16 seqs 175 steps 10.1s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 019] 16 seqs 151 steps 8.8s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 020] 16 seqs 182 steps 10.5s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 021] 16 seqs 192 steps 11.1s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 022] 16 seqs 170 steps 9.9s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 023] 16 seqs 339 steps 19.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 024] 16 seqs 132 steps 7.8s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 025] 16 seqs 173 steps 9.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 026] 16 seqs 216 steps 12.4s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 027] 16 seqs 201 steps 11.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 028] 16 seqs 229 steps 13.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 029] 16 seqs 160 steps 9.3s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 030] 16 seqs 217 steps 12.6s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(1)}
+[shard 000 batch 031] 16 seqs 201 steps 11.6s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 032] 16 seqs 261 steps 15.3s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 033] 16 seqs 169 steps 10.0s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 034] 16 seqs 230 steps 13.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 035] 16 seqs 368 steps 22.6s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 036] 16 seqs 191 steps 11.5s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 000 batch 037] 16 seqs 128 steps 7.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 038] 16 seqs 229 steps 13.5s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 039] 16 seqs 257 steps 15.5s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 040] 16 seqs 241 steps 14.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 000 batch 041] 16 seqs 117 steps 7.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 042] 16 seqs 265 steps 15.7s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 043] 16 seqs 246 steps 14.5s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 044] 16 seqs 263 steps 15.7s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 045] 16 seqs 163 steps 9.7s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 046] 16 seqs 185 steps 11.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 047] 16 seqs 252 steps 15.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 000 batch 048] 16 seqs 359 steps 21.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 049] 16 seqs 162 steps 9.7s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 050] 16 seqs 265 steps 15.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 000 batch 051] 16 seqs 211 steps 12.6s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 052] 16 seqs 243 steps 14.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 000 batch 053] 16 seqs 112 steps 7.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 000 batch 054] 16 seqs 153 steps 9.3s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 055] 16 seqs 200 steps 12.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 000 batch 056] 16 seqs 195 steps 11.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 000 batch 057] 16 seqs 183 steps 11.2s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 000 batch 058] 16 seqs 768 steps 53.8s reasons {np.str_('answer'): np.int64(9), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(6)}
+[shard 000 batch 059] 16 seqs 176 steps 10.9s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 000 batch 060] 16 seqs 230 steps 14.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 000 batch 061] 16 seqs 221 steps 13.8s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 062] 16 seqs 208 steps 13.2s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 000 batch 063] 16 seqs 212 steps 14.6s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 000] 1024 samples in 1010s (gen 854 score 147 prefix 0) = 0.99 s/sample | stage-2 acc 0.743 | {'answer': 546, 'cap': 2, 'eos': 469, 'loop': 7} | median cot 74
+[shard 001 batch 000] 16 seqs 210 steps 12.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 001] 16 seqs 124 steps 7.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 002] 16 seqs 142 steps 8.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 001 batch 003] 16 seqs 127 steps 7.5s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 004] 16 seqs 137 steps 8.1s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(1)}
+[shard 001 batch 005] 16 seqs 163 steps 9.6s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 006] 16 seqs 185 steps 10.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 007] 16 seqs 241 steps 13.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 008] 16 seqs 347 steps 20.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 009] 16 seqs 280 steps 16.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 010] 16 seqs 244 steps 14.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 011] 16 seqs 217 steps 12.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 012] 16 seqs 203 steps 12.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 013] 16 seqs 227 steps 13.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 014] 16 seqs 208 steps 12.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 015] 16 seqs 193 steps 11.5s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 016] 16 seqs 207 steps 12.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 017] 16 seqs 205 steps 12.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 018] 16 seqs 130 steps 7.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 019] 16 seqs 272 steps 16.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 020] 16 seqs 116 steps 7.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 021] 16 seqs 198 steps 11.8s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 001 batch 022] 16 seqs 153 steps 9.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 023] 16 seqs 297 steps 18.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 024] 16 seqs 184 steps 11.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 025] 16 seqs 146 steps 9.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 026] 16 seqs 215 steps 13.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 027] 16 seqs 167 steps 10.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 001 batch 028] 16 seqs 351 steps 21.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 001 batch 029] 16 seqs 278 steps 16.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 030] 16 seqs 154 steps 9.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 001 batch 031] 16 seqs 280 steps 17.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 032] 16 seqs 262 steps 16.3s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 001 batch 033] 16 seqs 284 steps 17.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 034] 16 seqs 113 steps 7.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 001 batch 035] 16 seqs 219 steps 13.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 036] 16 seqs 160 steps 10.5s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 037] 16 seqs 222 steps 15.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 001 batch 038] 16 seqs 286 steps 22.2s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 001 batch 039] 16 seqs 337 steps 27.7s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 040] 16 seqs 406 steps 33.8s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 041] 16 seqs 459 steps 38.6s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 042] 16 seqs 517 steps 44.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 001 batch 043] 16 seqs 437 steps 37.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 001 batch 044] 16 seqs 418 steps 36.2s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 001 batch 045] 16 seqs 522 steps 46.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(4)}
+[shard 001 batch 046] 16 seqs 427 steps 38.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 047] 16 seqs 473 steps 43.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 001 batch 048] 16 seqs 527 steps 48.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 049] 16 seqs 408 steps 38.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 001 batch 050] 16 seqs 469 steps 44.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(3)}
+[shard 001 batch 051] 16 seqs 439 steps 42.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 052] 16 seqs 452 steps 44.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 001 batch 053] 16 seqs 357 steps 35.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(2)}
+[shard 001 batch 054] 16 seqs 433 steps 43.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 001 batch 055] 16 seqs 431 steps 43.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 001 batch 056] 16 seqs 395 steps 40.7s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 001 batch 057] 16 seqs 637 steps 66.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 001 batch 058] 16 seqs 474 steps 49.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 001 batch 059] 16 seqs 530 steps 57.2s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 001 batch 060] 16 seqs 545 steps 60.4s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(7), np.str_('loop'): np.int64(2)}
+[shard 001 batch 061] 16 seqs 629 steps 71.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(3)}
+[shard 001 batch 062] 16 seqs 499 steps 59.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 001 batch 063] 16 seqs 424 steps 55.5s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 001] 1024 samples in 1928s (gen 1643 score 275 prefix 0) = 1.88 s/sample | stage-2 acc 0.569 | {'answer': 726, 'eos': 265, 'loop': 33} | median cot 108
+[shard 002 batch 000] 16 seqs 232 steps 13.1s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 002 batch 001] 16 seqs 222 steps 12.5s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 002] 16 seqs 544 steps 33.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 002 batch 003] 16 seqs 409 steps 24.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 002 batch 004] 16 seqs 250 steps 14.4s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 002 batch 005] 16 seqs 211 steps 12.2s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 002 batch 006] 16 seqs 228 steps 13.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 007] 16 seqs 206 steps 12.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 002 batch 008] 16 seqs 260 steps 15.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 009] 16 seqs 362 steps 21.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 002 batch 010] 16 seqs 277 steps 16.5s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 011] 16 seqs 290 steps 17.5s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 002 batch 012] 16 seqs 516 steps 32.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 013] 16 seqs 182 steps 11.1s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 002 batch 014] 16 seqs 229 steps 14.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 002 batch 015] 16 seqs 442 steps 28.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 002 batch 016] 16 seqs 768 steps 53.9s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4)}
+[shard 002 batch 017] 16 seqs 348 steps 21.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 002 batch 018] 16 seqs 418 steps 26.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 002 batch 019] 16 seqs 347 steps 22.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 020] 16 seqs 323 steps 20.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 021] 16 seqs 348 steps 22.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 022] 16 seqs 359 steps 23.1s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 023] 16 seqs 768 steps 55.6s reasons {np.str_('answer'): np.int64(9), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 002 batch 024] 16 seqs 409 steps 26.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 025] 16 seqs 444 steps 29.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(3)}
+[shard 002 batch 026] 16 seqs 601 steps 41.9s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(3)}
+[shard 002 batch 027] 16 seqs 375 steps 24.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 002 batch 028] 16 seqs 540 steps 37.5s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 002 batch 029] 16 seqs 328 steps 21.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 030] 16 seqs 326 steps 21.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 002 batch 031] 16 seqs 249 steps 16.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 002 batch 032] 16 seqs 530 steps 37.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 033] 16 seqs 176 steps 12.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 002 batch 034] 16 seqs 340 steps 23.5s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 035] 16 seqs 332 steps 23.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 002 batch 036] 16 seqs 467 steps 33.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(3)}
+[shard 002 batch 037] 16 seqs 500 steps 36.1s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 038] 16 seqs 405 steps 28.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(3)}
+[shard 002 batch 039] 16 seqs 664 steps 50.4s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 040] 16 seqs 473 steps 34.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 041] 16 seqs 421 steps 30.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 042] 16 seqs 341 steps 24.8s reasons {np.str_('answer'): np.int64(14), np.str_('loop'): np.int64(2)}
+[shard 002 batch 043] 16 seqs 451 steps 33.6s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 044] 16 seqs 549 steps 41.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 002 batch 045] 16 seqs 768 steps 61.8s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(5)}
+[shard 002 batch 046] 16 seqs 481 steps 36.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 002 batch 047] 16 seqs 455 steps 35.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 002 batch 048] 16 seqs 696 steps 56.7s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 002 batch 049] 16 seqs 654 steps 53.4s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 002 batch 050] 16 seqs 498 steps 39.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 002 batch 051] 16 seqs 586 steps 48.4s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 002 batch 052] 16 seqs 768 steps 66.7s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 002 batch 053] 16 seqs 484 steps 40.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 002 batch 054] 16 seqs 607 steps 52.9s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 002 batch 055] 16 seqs 509 steps 44.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 002 batch 056] 16 seqs 768 steps 71.2s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 002 batch 057] 16 seqs 649 steps 60.4s reasons {np.str_('answer'): np.int64(14), np.str_('loop'): np.int64(2)}
+[shard 002 batch 058] 16 seqs 483 steps 45.5s reasons {np.str_('answer'): np.int64(16)}
+[shard 002 batch 059] 16 seqs 686 steps 68.1s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 002 batch 060] 16 seqs 768 steps 80.4s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1)}
+[shard 002 batch 061] 16 seqs 499 steps 55.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 002 batch 062] 16 seqs 484 steps 57.7s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 002 batch 063] 16 seqs 768 steps 99.4s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4)}
+[shard 002] 1024 samples in 2521s (gen 2244 score 273 prefix 0) = 2.46 s/sample | stage-2 acc 0.425 | {'answer': 758, 'cap': 7, 'eos': 207, 'loop': 52} | median cot 136
+[shard 003 batch 000] 16 seqs 213 steps 12.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 001] 16 seqs 276 steps 16.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 002] 16 seqs 209 steps 13.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 003] 16 seqs 243 steps 15.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 004] 16 seqs 214 steps 14.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 003 batch 005] 16 seqs 362 steps 24.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 006] 16 seqs 359 steps 25.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 007] 16 seqs 382 steps 27.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 003 batch 008] 16 seqs 366 steps 27.2s reasons {np.str_('answer'): np.int64(16)}
+[shard 003 batch 009] 16 seqs 558 steps 43.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(2)}
+[shard 003 batch 010] 16 seqs 768 steps 64.0s reasons {np.str_('answer'): np.int64(13), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 003 batch 011] 16 seqs 412 steps 32.7s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 012] 16 seqs 403 steps 32.0s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 013] 16 seqs 381 steps 31.0s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 014] 16 seqs 338 steps 27.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 015] 16 seqs 309 steps 25.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 016] 16 seqs 468 steps 39.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 017] 16 seqs 524 steps 44.6s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 018] 16 seqs 364 steps 31.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 003 batch 019] 16 seqs 586 steps 51.3s reasons {np.str_('answer'): np.int64(15), np.str_('loop'): np.int64(1)}
+[shard 003 batch 020] 16 seqs 403 steps 35.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 021] 16 seqs 393 steps 34.3s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(3)}
+[shard 003 batch 022] 16 seqs 417 steps 36.8s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 023] 16 seqs 439 steps 39.1s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 024] 16 seqs 293 steps 26.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 003 batch 025] 16 seqs 768 steps 71.6s reasons {np.str_('answer'): np.int64(13), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(2)}
+[shard 003 batch 026] 16 seqs 729 steps 67.8s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 003 batch 027] 16 seqs 352 steps 32.1s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 003 batch 028] 16 seqs 349 steps 31.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 029] 16 seqs 664 steps 62.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 030] 16 seqs 768 steps 73.1s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4)}
+[shard 003 batch 031] 16 seqs 362 steps 33.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 032] 16 seqs 398 steps 37.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 033] 16 seqs 657 steps 62.9s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 003 batch 034] 16 seqs 343 steps 32.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 035] 16 seqs 370 steps 35.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 036] 16 seqs 325 steps 31.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 037] 16 seqs 348 steps 33.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 003 batch 038] 16 seqs 563 steps 55.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 003 batch 039] 16 seqs 460 steps 44.7s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 040] 16 seqs 446 steps 43.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 003 batch 041] 16 seqs 394 steps 38.7s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 003 batch 042] 16 seqs 447 steps 43.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 043] 16 seqs 523 steps 52.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 003 batch 044] 16 seqs 522 steps 52.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 045] 16 seqs 670 steps 68.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 046] 16 seqs 409 steps 41.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 003 batch 047] 16 seqs 768 steps 79.9s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 003 batch 048] 16 seqs 480 steps 49.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 049] 16 seqs 537 steps 55.5s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 003 batch 050] 16 seqs 394 steps 41.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 051] 16 seqs 372 steps 39.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 003 batch 052] 16 seqs 404 steps 42.8s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 003 batch 053] 16 seqs 368 steps 39.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 054] 16 seqs 768 steps 84.1s reasons {np.str_('answer'): np.int64(12), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(2)}
+[shard 003 batch 055] 16 seqs 477 steps 51.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 056] 16 seqs 389 steps 43.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 003 batch 057] 16 seqs 768 steps 87.6s reasons {np.str_('answer'): np.int64(9), np.str_('cap'): np.int64(2), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 003 batch 058] 16 seqs 449 steps 52.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 003 batch 059] 16 seqs 578 steps 68.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 003 batch 060] 16 seqs 578 steps 69.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 003 batch 061] 16 seqs 768 steps 95.6s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 003 batch 062] 16 seqs 453 steps 59.9s reasons {np.str_('answer'): np.int64(14), np.str_('loop'): np.int64(2)}
+[shard 003 batch 063] 16 seqs 768 steps 106.5s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1)}
+[shard 003] 1024 samples in 3315s (gen 2882 score 420 prefix 0) = 3.24 s/sample | stage-2 acc 0.407 | {'answer': 801, 'cap': 9, 'eos': 174, 'loop': 40} | median cot 166
+[shard 004 batch 000] 16 seqs 100 steps 6.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 001] 16 seqs 303 steps 17.4s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 002] 16 seqs 181 steps 10.4s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 004 batch 003] 16 seqs 260 steps 15.0s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 004 batch 004] 16 seqs 148 steps 8.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 004 batch 005] 16 seqs 117 steps 7.1s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 004 batch 006] 16 seqs 280 steps 16.5s reasons {np.str_('answer'): np.int64(7), np.str_('eos'): np.int64(9)}
+[shard 004 batch 007] 16 seqs 418 steps 25.4s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 008] 16 seqs 194 steps 11.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 009] 16 seqs 136 steps 8.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 004 batch 010] 16 seqs 179 steps 10.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 004 batch 011] 16 seqs 266 steps 15.9s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 004 batch 012] 16 seqs 210 steps 12.6s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 004 batch 013] 16 seqs 193 steps 11.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 014] 16 seqs 372 steps 23.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 015] 16 seqs 259 steps 15.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 004 batch 016] 16 seqs 297 steps 18.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 004 batch 017] 16 seqs 219 steps 13.5s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 004 batch 018] 16 seqs 174 steps 10.9s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 019] 16 seqs 362 steps 22.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 020] 16 seqs 228 steps 14.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 004 batch 021] 16 seqs 242 steps 15.1s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 004 batch 022] 16 seqs 768 steps 54.3s reasons {np.str_('answer'): np.int64(15), np.str_('cap'): np.int64(1)}
+[shard 004 batch 023] 16 seqs 199 steps 12.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 024] 16 seqs 618 steps 42.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 004 batch 025] 16 seqs 199 steps 12.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 004 batch 026] 16 seqs 226 steps 14.3s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 027] 16 seqs 216 steps 13.8s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 004 batch 028] 16 seqs 260 steps 16.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 004 batch 029] 16 seqs 315 steps 20.2s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 004 batch 030] 16 seqs 241 steps 15.5s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 004 batch 031] 16 seqs 249 steps 16.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 032] 16 seqs 282 steps 18.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 004 batch 033] 16 seqs 260 steps 16.8s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 034] 16 seqs 234 steps 15.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 035] 16 seqs 304 steps 19.8s reasons {np.str_('answer'): np.int64(6), np.str_('eos'): np.int64(10)}
+[shard 004 batch 036] 16 seqs 221 steps 14.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 037] 16 seqs 198 steps 13.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 038] 16 seqs 302 steps 19.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 039] 16 seqs 276 steps 18.1s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 040] 16 seqs 226 steps 14.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 041] 16 seqs 262 steps 17.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 004 batch 042] 16 seqs 205 steps 13.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 043] 16 seqs 377 steps 25.3s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 004 batch 044] 16 seqs 251 steps 16.8s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 045] 16 seqs 387 steps 26.1s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 004 batch 046] 16 seqs 345 steps 23.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 004 batch 047] 16 seqs 226 steps 15.4s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 048] 16 seqs 247 steps 16.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(2)}
+[shard 004 batch 049] 16 seqs 255 steps 17.4s reasons {np.str_('answer'): np.int64(8), np.str_('eos'): np.int64(8)}
+[shard 004 batch 050] 16 seqs 364 steps 25.0s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 004 batch 051] 16 seqs 349 steps 24.0s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 052] 16 seqs 208 steps 14.9s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 053] 16 seqs 247 steps 17.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 004 batch 054] 16 seqs 298 steps 20.9s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 004 batch 055] 16 seqs 193 steps 13.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 056] 16 seqs 276 steps 19.6s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 004 batch 057] 16 seqs 361 steps 25.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 004 batch 058] 16 seqs 649 steps 49.6s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 004 batch 059] 16 seqs 768 steps 61.0s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 004 batch 060] 16 seqs 309 steps 22.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 004 batch 061] 16 seqs 328 steps 24.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 004 batch 062] 16 seqs 768 steps 63.9s reasons {np.str_('answer'): np.int64(14), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(1)}
+[shard 004 batch 063] 16 seqs 617 steps 56.7s reasons {np.str_('answer'): np.int64(16)}
+[shard 004] 1024 samples in 1500s (gen 1291 score 202 prefix 0) = 1.47 s/sample | stage-2 acc 0.442 | {'answer': 696, 'cap': 3, 'eos': 305, 'loop': 20} | median cot 108
+[shard 005 batch 000] 16 seqs 281 steps 16.2s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 005 batch 001] 16 seqs 189 steps 10.8s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 005 batch 002] 16 seqs 309 steps 18.0s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 005 batch 003] 16 seqs 276 steps 16.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 005 batch 004] 16 seqs 263 steps 15.3s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 005 batch 005] 16 seqs 235 steps 13.7s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 005 batch 006] 16 seqs 309 steps 18.2s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 005 batch 007] 16 seqs 282 steps 16.7s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(6)}
+[shard 005 batch 008] 16 seqs 302 steps 18.0s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 005 batch 009] 16 seqs 354 steps 21.4s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 005 batch 010] 16 seqs 166 steps 10.0s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 005 batch 011] 16 seqs 532 steps 34.0s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(2)}
+[shard 005 batch 012] 16 seqs 292 steps 17.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 005 batch 013] 16 seqs 291 steps 17.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 005 batch 014] 16 seqs 232 steps 14.2s reasons {np.str_('answer'): np.int64(16)}
+[shard 005 batch 015] 16 seqs 703 steps 48.1s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(7)}
+[shard 005 batch 016] 16 seqs 272 steps 16.8s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 005 batch 017] 16 seqs 229 steps 14.2s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 005 batch 018] 16 seqs 297 steps 18.5s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 005 batch 019] 16 seqs 228 steps 14.2s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 005 batch 020] 16 seqs 302 steps 18.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 005 batch 021] 16 seqs 768 steps 54.5s reasons {np.str_('answer'): np.int64(7), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(8)}
+[shard 005 batch 022] 16 seqs 443 steps 28.7s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 005 batch 023] 16 seqs 272 steps 17.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 005 batch 024] 16 seqs 389 steps 25.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 005 batch 025] 16 seqs 268 steps 17.1s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 005 batch 026] 16 seqs 346 steps 22.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 005 batch 027] 16 seqs 768 steps 55.5s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4)}
+[shard 005 batch 028] 16 seqs 275 steps 17.8s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 005 batch 029] 16 seqs 631 steps 44.1s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 005 batch 030] 16 seqs 235 steps 15.3s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 005 batch 031] 16 seqs 274 steps 17.9s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 005 batch 032] 16 seqs 592 steps 41.3s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(2)}
+[shard 005 batch 033] 16 seqs 686 steps 49.4s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 005 batch 034] 16 seqs 479 steps 32.8s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 005 batch 035] 16 seqs 768 steps 57.1s reasons {np.str_('answer'): np.int64(9), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(1)}
+[shard 005 batch 036] 16 seqs 400 steps 27.2s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 005 batch 037] 16 seqs 453 steps 31.3s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(3)}
+[shard 005 batch 038] 16 seqs 253 steps 17.2s reasons {np.str_('answer'): np.int64(14), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(1)}
+[shard 005 batch 039] 16 seqs 768 steps 57.9s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4)}
+[shard 005 batch 040] 16 seqs 273 steps 18.7s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 005 batch 041] 16 seqs 298 steps 20.6s reasons {np.str_('answer'): np.int64(15), np.str_('eos'): np.int64(1)}
+[shard 005 batch 042] 16 seqs 328 steps 22.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(4)}
+[shard 005 batch 043] 16 seqs 299 steps 20.8s reasons {np.str_('answer'): np.int64(12), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 005 batch 044] 16 seqs 768 steps 59.7s reasons {np.str_('answer'): np.int64(11), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(1)}
+[shard 005 batch 045] 16 seqs 306 steps 21.9s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(6), np.str_('loop'): np.int64(1)}
+[shard 005 batch 046] 16 seqs 768 steps 60.3s reasons {np.str_('answer'): np.int64(10), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(4), np.str_('loop'): np.int64(1)}
+[shard 005 batch 047] 16 seqs 412 steps 30.1s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 005 batch 048] 16 seqs 376 steps 27.5s reasons {np.str_('answer'): np.int64(13), np.str_('eos'): np.int64(2), np.str_('loop'): np.int64(1)}
+[shard 005 batch 049] 16 seqs 397 steps 29.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(1), np.str_('loop'): np.int64(4)}
+[shard 005 batch 050] 16 seqs 461 steps 35.3s reasons {np.str_('answer'): np.int64(10), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(3)}
+[shard 005 batch 051] 16 seqs 376 steps 29.1s reasons {np.str_('answer'): np.int64(9), np.str_('eos'): np.int64(5), np.str_('loop'): np.int64(2)}
+[shard 005 batch 052] 16 seqs 372 steps 29.5s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(5)}
+[shard 005 batch 053] 16 seqs 500 steps 41.7s reasons {np.str_('answer'): np.int64(11), np.str_('eos'): np.int64(3), np.str_('loop'): np.int64(2)}
+[shard 005 batch 054] 16 seqs 768 steps 71.8s reasons {np.str_('answer'): np.int64(8), np.str_('cap'): np.int64(1), np.str_('eos'): np.int64(7)}
+[shard 005] 880 samples in 1728s (gen 1538 score 186 prefix 0) = 1.96 s/sample | stage-2 acc 0.508 | {'answer': 640, 'cap': 7, 'eos': 193, 'loop': 40} | median cot 111
+[done] /home/diversity_project/codemmlu/results/lto_q/gen/qwen15/pool_e_m768_k4
+== 2026-12-16 23:17:22 SCALE_EXIT=0

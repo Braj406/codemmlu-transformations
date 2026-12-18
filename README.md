@@ -93,3 +93,9 @@ git add results/*.csv results/*.json
 git commit -m "Results: <model> <stage>"
 git push
 ```
+
+---
+
+## AI usage notice
+
+Parts of the code, analysis scripts and documentation in this repository were written with the help of AI coding assistants (Anthropic's Claude, through Claude Code). The authors directed the research and are responsible for all content, experimental decisions and reported results. All results come from the scripts and logged runs in this repository.

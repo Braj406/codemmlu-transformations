@@ -1,0 +1,290 @@
+{
+ "created": "2026-12-17 23:55:40 CST",
+ "prereg_p2": {
+  "path": "results/lto_q/LTO_PREREG_P2.json",
+  "sha256": "adcb000d3ef06ebd6c851e55fdd3b92ef0d1495bd736413b7642aac03aaeeb9b"
+ },
+ "rule_text": "report all three models (qwen15 from P1) side by side; the method is said to 'hold across models' only if all three are GO; otherwise report exactly which sizes pass. No re-runs or recipe changes to rescue a model.",
+ "models": [
+  {
+   "model": "qwen05",
+   "llm": "Qwen2.5-Coder-0.5B-Instruct",
+   "prereg": "P2",
+   "report": "results/lto_q/dev_test_qwen05/report.json",
+   "report_sha256": "7d3606302d5e81424041d297b4f5d0cedc8f67be7facdde081aace7a3d6f7408",
+   "prereg_sha256_matches": true,
+   "integrity_ok": true,
+   "frozen_before_dev_generation": true,
+   "official": true,
+   "status": "OK",
+   "verdict": "GO",
+   "verdict_reason": "within-q AUC 0.5693 >= 0.55 and selection - MV CI lower bound +0.0100 > 0",
+   "n_q": 953,
+   "n_samples": 3812,
+   "n_mixed_q": 678,
+   "acc": [
+    0.2935466946484785,
+    0.27806269674711437,
+    0.309286463798531
+   ],
+   "primary_within_auc": [
+    0.5693215339233039,
+    0.541349362083664,
+    0.5974301177968799
+   ],
+   "primary_select": [
+    0.34942287513116477,
+    0.3200419727177335,
+    0.378803777544596
+   ],
+   "primary_select_minus_mv": [
+    0.038037775445960126,
+    0.009968520461699895,
+    0.0674186778593914
+   ],
+   "majority_vote": [
+    0.3113850996852046,
+    0.28383394543546697,
+    0.3378803777544596
+   ],
+   "random": [
+    0.2935466946484785,
+    0.27806269674711437,
+    0.309286463798531
+   ],
+   "oracle": [
+    0.7261280167890871,
+    0.6967471143756558,
+    0.7523609653725079
+   ],
+   "b0_direct": [
+    0.2990556138509968,
+    0.27177334732423925,
+    0.32948583420776495
+   ],
+   "primary_select_minus_b0_point": 0.05036726128016794,
+   "control_within_auc": [
+    0.5344149459193707,
+    0.5061526482746594,
+    0.5621906646501221
+   ],
+   "primary_minus_control_within_auc_point": 0.0349065880039332,
+   "primary_minus_control_within_auc": [
+    0.034906588003933134,
+    0.0035181321964595554,
+    0.06573241105796772
+   ],
+   "full_mean_within_auc": [
+    0.5170845624385447,
+    0.48997192438848447,
+    0.5450372784995502
+   ],
+   "full_mean_select_minus_mv": [
+    -0.010230849947534103,
+    -0.04224160545645331,
+    0.019681269674711403
+   ],
+   "conf_within_auc": [
+    0.49889380530973454,
+    0.4698029877915498,
+    0.5269467553442734
+   ],
+   "conf_select_minus_mv": [
+    -0.024921301154249738,
+    -0.05430876180482686,
+    0.00472193074501574
+   ],
+   "leak_free": true
+  },
+  {
+   "model": "qwen15",
+   "llm": "Qwen2.5-Coder-1.5B-Instruct",
+   "prereg": "P1",
+   "report": "results/lto_q/dev_test/report.json",
+   "report_sha256": "e6252998a16b51fe42b51212e394e6e7601be5e7fad4d780f905500bcb765e8c",
+   "prereg_sha256_matches": true,
+   "integrity_ok": true,
+   "frozen_before_dev_generation": true,
+   "official": true,
+   "status": "OK",
+   "verdict": "GO",
+   "verdict_reason": "within-q AUC 0.6424 >= 0.55 and selection - MV CI lower bound +0.0184 > 0",
+   "n_q": 953,
+   "n_samples": 3812,
+   "n_mixed_q": 523,
+   "acc": [
+    0.46379853095487933,
+    0.44123819517313745,
+    0.48714585519412384
+   ],
+   "primary_within_auc": [
+    0.6424474187380497,
+    0.6105503811345453,
+    0.6749866616232385
+   ],
+   "primary_select": [
+    0.5351521511017838,
+    0.5036726128016789,
+    0.5687303252885625
+   ],
+   "primary_select_minus_mv": [
+    0.04223504721930745,
+    0.01835650577124869,
+    0.0676810073452256
+   ],
+   "majority_vote": [
+    0.4929171038824764,
+    0.46406086044071354,
+    0.5230849947534103
+   ],
+   "random": [
+    0.46379853095487933,
+    0.44123819517313745,
+    0.48714585519412384
+   ],
+   "oracle": [
+    0.7597061909758657,
+    0.7334732423924449,
+    0.7880377754459601
+   ],
+   "b0_direct": [
+    0.49842602308499473,
+    0.4690188877229801,
+    0.5320041972717734
+   ],
+   "primary_select_minus_b0_point": 0.036726128016789095,
+   "control_within_auc": [
+    0.5947259400892289,
+    0.562652428371768,
+    0.6269323927446311
+   ],
+   "primary_minus_control_within_auc_point": 0.047721478648820814,
+   "primary_minus_control_within_auc": null,
+   "full_mean_within_auc": [
+    0.5167304015296367,
+    0.48577079123392397,
+    0.5476893301228529
+   ],
+   "full_mean_select_minus_mv": [
+    -0.013378803777544596,
+    -0.03908709338929696,
+    0.011017838405036727
+   ],
+   "conf_within_auc": [
+    0.5082855321861057,
+    0.47634692273135665,
+    0.5379807692307692
+   ],
+   "conf_select_minus_mv": [
+    -0.036463798530954876,
+    -0.06165398740818468,
+    -0.01180482686253935
+   ],
+   "leak_free": true
+  },
+  {
+   "model": "qwen3",
+   "llm": "Qwen2.5-Coder-3B-Instruct",
+   "prereg": "P2",
+   "report": "results/lto_q/dev_test_qwen3/report.json",
+   "report_sha256": "fb566c7c4414f5516dfb825c74287c6581425f02e1e1f41c6d95788cea40a924",
+   "prereg_sha256_matches": true,
+   "integrity_ok": true,
+   "frozen_before_dev_generation": true,
+   "official": true,
+   "status": "OK",
+   "verdict": "GO",
+   "verdict_reason": "within-q AUC 0.6569 >= 0.55 and selection - MV CI lower bound +0.0121 > 0",
+   "n_q": 953,
+   "n_samples": 3812,
+   "n_mixed_q": 469,
+   "acc": [
+    0.5584994753410283,
+    0.5348898216159497,
+    0.5821156873032528
+   ],
+   "primary_within_auc": [
+    0.6568941009239516,
+    0.6195027506495133,
+    0.6931675492503486
+   ],
+   "primary_select": [
+    0.6243441762854145,
+    0.5939139559286464,
+    0.6547743966421826
+   ],
+   "primary_select_minus_mv": [
+    0.03515215110178384,
+    0.012060598111227701,
+    0.0569320566631689
+   ],
+   "majority_vote": [
+    0.5891920251836307,
+    0.5595487932843651,
+    0.6183171563483735
+   ],
+   "random": [
+    0.5584994753410283,
+    0.5348898216159497,
+    0.5821156873032528
+   ],
+   "oracle": [
+    0.8069254984260231,
+    0.7817418677859391,
+    0.832109129066107
+   ],
+   "b0_direct": [
+    0.5991605456453305,
+    0.5687303252885625,
+    0.6306400839454355
+   ],
+   "primary_select_minus_b0_point": 0.025183630640083998,
+   "control_within_auc": [
+    0.5591684434968017,
+    0.5258489021620685,
+    0.5922690325138779
+   ],
+   "primary_minus_control_within_auc_point": 0.09772565742714989,
+   "primary_minus_control_within_auc": [
+    0.09772565742714999,
+    0.062152040491168715,
+    0.13675213675213677
+   ],
+   "full_mean_within_auc": [
+    0.5431769722814498,
+    0.509277946310108,
+    0.5759097748919657
+   ],
+   "full_mean_select_minus_mv": [
+    -0.008919202518363064,
+    -0.030954879328436515,
+    0.01285414480587618
+   ],
+   "conf_within_auc": [
+    0.5678749111584933,
+    0.5333316361167685,
+    0.6030682929811689
+   ],
+   "conf_select_minus_mv": [
+    -0.008919202518363064,
+    -0.03122376705141658,
+    0.015215110178384051
+   ],
+   "leak_free": true
+  }
+ ],
+ "rule_result": {
+  "holds_across_models": true,
+  "go_models": [
+   "qwen05",
+   "qwen15",
+   "qwen3"
+  ],
+  "not_counted": [],
+  "statement": "The method HOLDS ACROSS MODELS: all three sizes (0.5B, 1.5B, 3B) are GO."
+ },
+ "code_sha256": {
+  "lto_q/lq_cross_model.py": "db1c970a68ae8c4d6d475ee9ac6e9c38838bb202e8f57a8c271695ac17a526ed",
+  "lto_q/lq_models.py": "81d151b355de878ff35b2bff7f3ee6c72252a43c3bc8e880197391b861edbfad"
+ }
+}

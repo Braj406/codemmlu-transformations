@@ -1,4 +1,4 @@
-# LTO on CodeMMLU: frozen latent classifiers, DEV tests (Qwen2.5-Coder 0.5B and 1.5B; 3B running)
+# LTO on CodeMMLU: frozen latent classifiers, DEV tests (Qwen2.5-Coder 0.5B, 1.5B and 3B)
 
 The LLM is frozen and never fine-tuned. For each question it samples 4 chain-of-thought answers (prompt variant e). A latent reward model (LRM), a small transformer over the per-layer hidden states, scores each answer, and the top-scored answer is selected.
 
@@ -23,14 +23,18 @@ The LLM is frozen and never fine-tuned. For each question it samples 4 chain-of-
 |---|---|---|---|---|---|---|---|---|
 | 0.5B (qwen05) | P2 | **GO** | 0.569 [0.541, 0.597] | +3.8 [+1.0, +6.7] pts | 34.9% | 31.1% | 29.9% | 72.6% |
 | 1.5B (qwen15) | P1 | **GO** | 0.642 [0.611, 0.675] | +4.2 [+1.8, +6.8] pts | 53.5% | 49.3% | 49.8% | 76.0% |
-| 3B (qwen3) | P2 | running | | | | | | |
+| 3B (qwen3) | P2 | **GO** | 0.657 [0.620, 0.693] | +3.5 [+1.2, +5.7] pts | 62.4% | 58.9% | 59.9% | 80.7% |
+
+**All three sizes are GO, so by the pre-registered rule the method holds across models (DEV).** Cross-model summary: `results/lto_q/dev_test_summary/summary.md`.
 
 - **0.5B, original LTO latent (full_mean):** within-question AUC 0.517, -1.0 pts vs majority vote.
 - **0.5B, primary vs shuffled-label reference:** +2.9 [+0.0, +5.9] pts.
+- **3B, original LTO latent (full_mean):** within-question AUC 0.543, -0.9 pts vs majority vote.
+- **3B, primary vs shuffled-label reference:** within-question AUC +0.098 [+0.062, +0.137], selection +4.2 [+2.0, +6.5] pts.
 - **P2 files:**
   - Pre-registration: `results/lto_q/LTO_PREREG_P2.json`, written before any 0.5B/3B data existed.
-  - 0.5B classifiers: `results/lto_q/classifiers/qwen05_*`, with hashes in `FROZEN_DEV_P2_qwen05.json`.
-  - 0.5B report: `results/lto_q/dev_test_qwen05/report.md`.
+  - Classifiers: `results/lto_q/classifiers/qwen05_*` and `qwen3_*`, with hashes in `FROZEN_DEV_P2_qwen05.json` / `FROZEN_DEV_P2_qwen3.json`.
+  - Reports: `results/lto_q/dev_test_qwen05/report.md` and `results/lto_q/dev_test_qwen3/report.md`.
 - **Code:** the scripts take `--model` / `--prereg` and default to the P1 (qwen15) behaviour.
   - `lto_q/archive_p1/` holds the exact scripts that produced P1.
   - `queue_p2.sh` runs 0.5B then 3B.
